@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>Mac.</title>
 <style>
   :root {
@@ -14,6 +17,8 @@
     --line: rgba(0, 0, 0, 0.08);
     --accent: #0071e3;
     --accent-press: #0062c4;
+    --accent-fill: #0071e3;
+    --accent-fill-press: #0062c4;
     --pill: #e8e8ed;
     --badge-bg: #1d1d1f;
     --badge-ink: #ffffff;
@@ -29,6 +34,8 @@
       --line: rgba(255, 255, 255, 0.12);
       --accent: #2997ff;
       --accent-press: #0077ed;
+      --accent-fill: #0071e3;
+      --accent-fill-press: #0062c4;
       --pill: #2c2c2e;
       --badge-bg: #f5f5f7;
       --badge-ink: #000000;
@@ -103,7 +110,7 @@
     height: 20px;
     padding: 0 6px;
     border-radius: 999px;
-    background: var(--accent);
+    background: var(--accent-fill);
     color: #fff;
     font-size: 12px;
     font-weight: 700;
@@ -143,14 +150,14 @@
     padding: 0 24px;
     border-radius: 999px;
     border: none;
-    background: var(--accent);
+    background: var(--accent-fill);
     color: #fff;
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
     transition: transform .12s ease, background .12s ease;
   }
-  .hero-cta:active { transform: scale(0.97); background: var(--accent-press); }
+  .hero-cta:active { transform: scale(0.97); background: var(--accent-fill-press); }
 
   /* Tabs */
   .tabs {
@@ -278,13 +285,13 @@
     padding: 0 16px;
     border-radius: 999px;
     border: none;
-    background: var(--accent);
+    background: var(--accent-fill);
     color: #fff;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
   }
-  .p-add:active { background: var(--accent-press); transform: scale(0.96); }
+  .p-add:active { background: var(--accent-fill-press); transform: scale(0.96); }
 
   /* Info strip */
   .info-strip {
@@ -340,17 +347,25 @@
     width: 100%;
     max-width: 520px;
     max-height: 88vh;
+    max-height: 88dvh;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
     background: var(--card);
     border-radius: 26px 26px 0 0;
-    padding: 20px 20px calc(24px + env(safe-area-inset-bottom));
+    padding: 0 20px calc(24px + env(safe-area-inset-bottom));
     box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25);
   }
   .sheet-head {
+    position: sticky;
+    top: 0;
+    z-index: 3;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 14px;
+    padding: 18px 0 12px;
+    margin-bottom: 8px;
+    background: var(--card);
   }
   .sheet-head h2 {
     margin: 0;
@@ -441,13 +456,13 @@
     margin-top: 18px;
     border-radius: 14px;
     border: none;
-    background: var(--accent);
+    background: var(--accent-fill);
     color: #fff;
     font-size: 16px;
     font-weight: 700;
     cursor: pointer;
   }
-  .primary-btn:active { background: var(--accent-press); transform: scale(0.99); }
+  .primary-btn:active { background: var(--accent-fill-press); transform: scale(0.99); }
   .secondary-btn {
     width: 100%;
     min-height: 46px;
@@ -503,15 +518,23 @@
     border-top: 1px solid var(--line);
   }
   .order-box {
+    display: block;
     width: 100%;
     margin-top: 12px;
     padding: 12px;
     border-radius: 12px;
     border: 1px solid var(--line);
     background: var(--bg-sub);
+    color: var(--ink);
     font-size: 13px;
-    line-height: 1.5;
+    line-height: 1.55;
     resize: none;
+    height: auto;
+    overflow-y: hidden;
+  }
+  .order-box:focus {
+    outline: 2px solid color-mix(in srgb, var(--accent) 65%, transparent);
+    outline-offset: 1px;
   }
   .toast {
     position: fixed;
@@ -619,6 +642,7 @@
   .bank-row {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 10px;
   }
   .bank-row + .bank-row {
@@ -637,7 +661,7 @@
     font-weight: 700;
   }
   .bank-account {
-    flex: 1;
+    flex: 1 1 150px;
     min-width: 0;
     padding: 8px 10px;
     border-radius: 10px;
@@ -657,13 +681,13 @@
     padding: 0 14px;
     border-radius: 999px;
     border: none;
-    background: var(--accent);
+    background: var(--accent-fill);
     color: #fff;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
   }
-  .copy-chip:active { background: var(--accent-press); transform: scale(0.96); }
+  .copy-chip:active { background: var(--accent-fill-press); transform: scale(0.96); }
   .bank-amount {
     display: flex;
     align-items: baseline;
@@ -1366,6 +1390,39 @@
     return lines.join("\n");
   }
 
+  function fitOrderBox() {
+    if (orderPreview.style.display === "none" || !orderPreview.value) return;
+    orderPreview.style.height = "auto";
+    orderPreview.style.overflowY = "hidden";
+    const border = orderPreview.offsetHeight - orderPreview.clientHeight;
+    const full = orderPreview.scrollHeight + border;
+    const cap = Math.max(120, Math.round(window.innerHeight * 0.42));
+    if (full > cap) {
+      orderPreview.style.height = cap + "px";
+      orderPreview.style.overflowY = "auto";
+    } else {
+      orderPreview.style.height = full + "px";
+    }
+    orderPreview.scrollTop = 0;
+  }
+
+  // Scroll only the sheet (never the page behind it) so el is fully visible below the sticky header.
+  function revealInSheet(el, pad) {
+    const sheet = el && el.closest ? el.closest(".sheet") : null;
+    if (!sheet) return;
+    pad = pad == null ? 14 : pad;
+    const s = sheet.getBoundingClientRect();
+    const e = el.getBoundingClientRect();
+    const head = sheet.querySelector(".sheet-head");
+    const topInset = s.top + (head ? head.offsetHeight : 0) + pad;
+    const bottomInset = s.bottom - pad;
+    if (e.bottom > bottomInset) {
+      sheet.scrollTo({ top: sheet.scrollTop + (e.bottom - bottomInset), behavior: "smooth" });
+    } else if (e.top < topInset) {
+      sheet.scrollTo({ top: Math.max(0, sheet.scrollTop - (topInset - e.top)), behavior: "smooth" });
+    }
+  }
+
   function renderCart() {
     const items = getCartItems();
     if (items.length === 0) {
@@ -1409,6 +1466,7 @@
     `;
     orderPreview.value = buildOrderText(items);
     orderPreview.style.display = "block";
+    fitOrderBox();
   }
 
   document.getElementById("openCartBtn").addEventListener("click", () => {
@@ -1429,7 +1487,7 @@
     setPayPanel(willOpen);
     if (willOpen) {
       updateBankAmount();
-      setTimeout(() => payPanel.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
+      setTimeout(() => revealInSheet(payPanel), 60);
     }
   });
 
@@ -1438,7 +1496,7 @@
     setBankPanel(willOpen);
     if (willOpen) {
       updateBankAmount();
-      setTimeout(() => bankPanel.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
+      setTimeout(() => revealInSheet(bankPanel), 60);
     }
   });
 
@@ -1464,11 +1522,21 @@
     const text = buildOrderText(items);
     orderPreview.value = text;
     orderPreview.style.display = "block";
-    orderPreview.focus();
-    orderPreview.select();
-    try { orderPreview.setSelectionRange(0, text.length); } catch (e) {}
+    fitOrderBox();
+    try { orderPreview.focus({ preventScroll: true }); } catch (e) { orderPreview.focus(); }
+    try {
+      orderPreview.select();
+      orderPreview.setSelectionRange(0, text.length);
+    } catch (e) {}
+    // select() can pull the textarea scroll to the end and clip the first line; keep it at the top.
+    orderPreview.scrollTop = 0;
+    requestAnimationFrame(() => { orderPreview.scrollTop = 0; });
+    setTimeout(() => { orderPreview.scrollTop = 0; }, 80);
+    revealInSheet(orderPreview);
     showToast("주문서를 아래에 띄웠어요! 길게 눌러 복사하세요");
   });
+
+  window.addEventListener("resize", () => { fitOrderBox(); });
 
   document.getElementById("clearCartBtn").addEventListener("click", () => {
     getCartItems().forEach(it => localStorage.removeItem(it.key));
