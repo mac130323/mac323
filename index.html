@@ -424,6 +424,16 @@
     border-radius: 999px;
     border: 1px solid rgba(0, 0, 0, 0.2);
   }
+  .fixed-spec {
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .fixed-spec strong {
+    margin-left: 6px;
+    color: var(--ink);
+    font-weight: 700;
+  }
   .qty-row {
     display: flex;
     align-items: center;
@@ -1349,8 +1359,11 @@
     </div>
     <img id="dImg" class="detail-img" alt="">
     <div id="dDesc" style="font-size:14px;color:var(--muted);line-height:1.5"></div>
-    <div class="label">필라멘트 컬러</div>
-    <div class="colors" id="dColors"></div>
+    <div id="dColorOptions">
+      <div class="label">필라멘트 컬러</div>
+      <div class="colors" id="dColors"></div>
+    </div>
+    <div class="fixed-spec" id="dFixedSpec" hidden></div>
     <div class="qty-row">
       <div class="qty-box">
         <button class="qty-btn" id="dMinus" type="button">−</button>
@@ -1464,15 +1477,24 @@
 
 <script>
 (function() {
+  // Only products that offer a choice list `colors`. A product without `colors`
+  // (Mac. Bit) is sold in its single fixedColor spec, with no color selector UI.
+  const COLORS = [
+    { name: "매트 그레이 (기본)", hex: "#8e8e93" },
+    { name: "매트 화이트", hex: "#f2f2f0" },
+    { name: "매트 블랙", hex: "#1d1d1f" }
+  ];
+
   const PRODUCTS = [
     {
       id: "macbit",
       cat: "keychain",
       tag: "SIGNATURE 01",
       name: "Mac. Bit (._. )",
-      desc: "회색 무광 단색 레트로 CRT 미니 키링. 무심하고 시크한 ._. 표정과 옆면 노브, Mac. 음각 포인트. (약 3.5cm)",
+      desc: "매트 그레이 무광 단색 레트로 CRT 미니 키링. 무심하고 시크한 ._. 표정과 옆면 노브, Mac. 음각 포인트. (약 3.5cm)",
       price: 8000,
-      img: "macdot.png"
+      img: "macdot.png",
+      fixedColor: "매트 그레이"
     },
     {
       id: "custom",
@@ -1481,14 +1503,9 @@
       name: "커스텀 3D 출력대행",
       desc: "STL 파일만 보내 주시면 A1 mini로 깔끔하게 뽑아 드려요. (예약금은 시간 단위 견적 안내)",
       price: 1000,
-      img: ""
+      img: "",
+      colors: COLORS
     }
-  ];
-
-  const COLORS = [
-    { name: "매트 그레이 (기본)", hex: "#8e8e93" },
-    { name: "매트 화이트", hex: "#f2f2f0" },
-    { name: "매트 블랙", hex: "#1d1d1f" }
   ];
 
   const KEY_PREFIX = "macstore_item_";
@@ -1498,10 +1515,17 @@
 
   let activeCat = "all";
   let currentProd = null;
-  let currentColor = COLORS[0].name;
+  let currentColor = "";
   let currentQty = 1;
 
   function fmt(n) { return n.toLocaleString("ko-KR") + "원"; }
+  function colorOptions(p) { return (p && Array.isArray(p.colors)) ? p.colors : []; }
+  function defaultColor(p) {
+    const opts = colorOptions(p);
+    if (opts.length) return opts[0].name;
+    return (p && p.fixedColor) ? p.fixedColor : "";
+  }
+  function cartKey(id, color) { return KEY_PREFIX + id + "_" + encodeURIComponent(color || ""); }
 
   function showToast(msg) {
     toastEl.textContent = msg;
@@ -1527,6 +1551,33 @@
   function updateCartBadge() {
     const totalQty = getCartItems().reduce((s, it) => s + it.qty, 0);
     cartCountEl.textContent = String(totalQty);
+  }
+
+  // Earlier carts saved Mac. Bit with one of the three color chips. It is now sold
+  // only as "매트 그레이", so fold those entries into the single fixed-color item.
+  function migrateFixedColorCartItems() {
+    const keys = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(KEY_PREFIX)) keys.push(k);
+    }
+    const merged = {};
+    keys.forEach(k => {
+      let val;
+      try { val = JSON.parse(localStorage.getItem(k)); } catch (e) { return; }
+      if (!val || !val.id) return;
+      const prod = PRODUCTS.find(p => p.id === val.id);
+      if (!prod || !prod.fixedColor || colorOptions(prod).length) return;
+      const target = cartKey(prod.id, prod.fixedColor);
+      const cur = merged[target] || { id: prod.id, name: prod.name || val.name, color: prod.fixedColor, price: val.price || prod.price, qty: 0 };
+      cur.qty += Number(val.qty) || 0;
+      merged[target] = cur;
+      if (k !== target || val.color !== prod.fixedColor) localStorage.removeItem(k);
+    });
+    Object.keys(merged).forEach(k => {
+      if (merged[k].qty > 0) localStorage.setItem(k, JSON.stringify(merged[k]));
+      else localStorage.removeItem(k);
+    });
   }
 
   function renderGrid() {
@@ -1563,12 +1614,14 @@
   const dImg = document.getElementById("dImg");
   const dDesc = document.getElementById("dDesc");
   const dColors = document.getElementById("dColors");
+  const dColorOptions = document.getElementById("dColorOptions");
+  const dFixedSpec = document.getElementById("dFixedSpec");
   const dQty = document.getElementById("dQty");
   const dTotal = document.getElementById("dTotal");
 
   function openDetail(p) {
     currentProd = p;
-    currentColor = COLORS[0].name;
+    currentColor = defaultColor(p);
     currentQty = 1;
     dTitle.textContent = p.name;
     if (p.img) {
@@ -1579,14 +1632,29 @@
       dImg.style.display = "none";
     }
     dDesc.textContent = p.desc;
-    renderColors();
+    const hasOptions = colorOptions(p).length > 0;
+    dColorOptions.hidden = !hasOptions;
+    dFixedSpec.hidden = hasOptions || !p.fixedColor;
+    if (hasOptions || !p.fixedColor) {
+      dFixedSpec.textContent = "";
+    } else {
+      dFixedSpec.innerHTML = "";
+      const specLabel = document.createElement("span");
+      specLabel.textContent = "색상";
+      const specValue = document.createElement("strong");
+      specValue.textContent = p.fixedColor;
+      dFixedSpec.appendChild(specLabel);
+      dFixedSpec.appendChild(specValue);
+    }
+    if (hasOptions) renderColors();
+    else dColors.innerHTML = "";
     updateDetailQty();
     detailBackdrop.classList.add("open");
   }
 
   function renderColors() {
     dColors.innerHTML = "";
-    COLORS.forEach(c => {
+    colorOptions(currentProd).forEach(c => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "color-chip" + (c.name === currentColor ? " active" : "");
@@ -1616,7 +1684,7 @@
   });
 
   document.getElementById("dAddBtn").addEventListener("click", () => {
-    const key = KEY_PREFIX + currentProd.id + "_" + encodeURIComponent(currentColor);
+    const key = cartKey(currentProd.id, currentColor);
     let prevQty = 0;
     try {
       const old = JSON.parse(localStorage.getItem(key));
@@ -1862,6 +1930,7 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
+  migrateFixedColorCartItems();
   renderGrid();
   updateCartBadge();
 
