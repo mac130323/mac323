@@ -43,6 +43,7 @@
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
   html, body {
     margin: 0;
     padding: 0;
@@ -1253,6 +1254,126 @@
   @media (max-width: 430px) {
     .admin-grid { grid-template-columns: 1fr; }
   }
+
+  /* ── 1:1 문의 (고객) + 관리자 페이지 ── */
+  .inq-gate { text-align: center; padding: 14px 4px 10px; }
+  .inq-gate p { margin: 0 0 16px; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
+  .inq-input, .inq-select, .inq-textarea {
+    display: block;
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--bg-sub);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .inq-input, .inq-select { min-height: 46px; }
+  .inq-textarea { resize: vertical; min-height: 96px; }
+  .inq-input:focus, .inq-select:focus, .inq-textarea:focus {
+    outline: 2px solid color-mix(in srgb, var(--accent) 65%, transparent);
+    outline-offset: 1px;
+  }
+  .inq-submit { margin-top: 14px; }
+  .inq-list-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 22px 0 10px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .inq-list-head h3 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+  .inq-meta-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .inq-cat {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 14%, var(--card));
+    color: var(--accent);
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .inq-order {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .inq-title { margin: 10px 0 4px; font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; word-break: break-word; }
+  .inq-msg { margin: 0; font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; color: var(--ink); }
+  .inq-writer { margin-top: 8px; font-size: 12px; color: var(--muted); line-height: 1.5; word-break: break-all; }
+  .reply-box {
+    margin-top: 10px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--accent) 10%, var(--card));
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+  }
+  .reply-head { font-size: 11.5px; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
+  .reply-body { font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
+  .inq-reply-edit { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+  .inq-reply-label { display: block; margin-bottom: 6px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .inq-actions { display: flex; align-items: stretch; gap: 8px; margin-top: 10px; }
+  .inq-actions .admin-save { flex: 1 1 auto; width: auto; margin-top: 0; min-height: 44px; }
+  .inq-actions .ghost-btn { min-height: 44px; padding: 0 16px; }
+  .danger-btn { color: #d70015; border-color: color-mix(in srgb, #d70015 35%, var(--line)); }
+  @media (prefers-color-scheme: dark) {
+    .danger-btn { color: #ff6961; border-color: color-mix(in srgb, #ff6961 35%, var(--line)); }
+  }
+
+  /* Admin page */
+  body.admin-mode { padding-bottom: 36px; }
+  body.admin-mode #openCartBtn { display: none; }
+  .admin-page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 26px 20px 40px;
+  }
+  .admin-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .admin-title { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; }
+  .admin-sub { margin: 6px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+  .admin-refresh { flex: 0 0 auto; min-height: 42px; }
+  .admin-refresh:disabled { opacity: .6; cursor: default; }
+  .admin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
+  .astat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: var(--bg-sub);
+    min-width: 0;
+  }
+  .astat-lbl { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .astat-num { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .admin-tabs { display: flex; gap: 8px; margin-top: 18px; overflow-x: auto; scrollbar-width: none; }
+  .admin-tabs::-webkit-scrollbar { display: none; }
+  .admin-panel { margin-top: 14px; }
+  .admin-page .admin-count { margin: 0; }
+  .inq-admin-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .inq-sort-btn { min-height: 38px; }
+  .inq-sort-btn.active {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, var(--card));
+    color: var(--accent);
+  }
+  @media (max-width: 600px) {
+    .admin-stats { grid-template-columns: repeat(2, 1fr); }
+    .admin-title { font-size: 24px; }
+    .admin-page { padding: 20px 16px 32px; }
+    .astat-num { font-size: 24px; }
+  }
 </style>
 </head>
 <body>
@@ -1303,7 +1424,8 @@
       <span class="name" id="accountName"></span>
     </span>
     <button class="pill-btn" id="ordersBtn" type="button" hidden>주문내역</button>
-    <button class="pill-btn" id="adminBtn" type="button" hidden>관리</button>
+    <button class="pill-btn" id="inquiryBtn" type="button">문의하기</button>
+    <button class="pill-btn" id="viewToggleBtn" type="button" hidden>관리자 페이지</button>
     <button class="pill-btn" id="logoutBtn" type="button" hidden>로그아웃</button>
     <button class="cart-btn" id="openCartBtn" type="button">
       <span>장바구니</span>
@@ -1312,7 +1434,7 @@
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="storeMain">
   <section class="hero">
     <h1>작은 책상을 바꾸는<br>3D 오브제.</h1>
     <p>직접 설계하고 뱀부랩 A1 mini로 출력하는 미니멀 테크 가젯 스토어.</p>
@@ -1347,8 +1469,44 @@
     모든 제품은 주문 제작(FDM 3D 프린팅) 방식으로 소량의 적층 결이 있을 수 있어요.<br>
     데모 프로토타입 스토어 · 정식 사업화 시 상표권 검토 및 통신판매 절차 안내 필요<br>
     <button class="replay-link" id="replayLaunchBtn" type="button">런칭 카운트다운 / 오픈 그래픽 보기</button>
+    <button class="replay-link" id="footerInquiryBtn" type="button">1:1 문의하기</button>
   </footer>
 </main>
+
+<!-- Admin Page (관리자 전용) -->
+<section class="admin-page" id="adminPage" hidden aria-label="관리자 페이지">
+  <div class="admin-head">
+    <div>
+      <h1 class="admin-title">관리자 페이지</h1>
+      <p class="admin-sub">주문과 고객 문의를 한 곳에서 관리하세요.</p>
+    </div>
+    <button class="ghost-btn admin-refresh" id="adminRefreshBtn" type="button">새로고침</button>
+  </div>
+
+  <div class="admin-stats" aria-label="요약">
+    <div class="astat"><span class="astat-lbl">전체 주문</span><span class="astat-num" id="statOrders">0</span></div>
+    <div class="astat"><span class="astat-lbl">입금 확인 대기</span><span class="astat-num" id="statWait">0</span></div>
+    <div class="astat"><span class="astat-lbl">미답변 문의</span><span class="astat-num" id="statUnanswered">0</span></div>
+    <div class="astat"><span class="astat-lbl">발송 완료</span><span class="astat-num" id="statShipped">0</span></div>
+  </div>
+
+  <div class="admin-tabs" role="tablist" aria-label="관리자 메뉴">
+    <button class="tab active atab" id="atabOrders" data-atab="orders" type="button" role="tab" aria-selected="true">주문 관리</button>
+    <button class="tab atab" id="atabInquiries" data-atab="inquiries" type="button" role="tab" aria-selected="false">문의 관리</button>
+  </div>
+
+  <div class="admin-panel" id="adminOrdersPanel" role="tabpanel" aria-labelledby="atabOrders">
+    <div id="adminOrdersBody"><p class="empty-note">전체 주문을 불러오는 중…</p></div>
+  </div>
+
+  <div class="admin-panel" id="adminInquiriesPanel" role="tabpanel" aria-labelledby="atabInquiries" hidden>
+    <div class="inq-admin-bar">
+      <button class="ghost-btn inq-sort-btn active" id="inqSortBtn" type="button" aria-pressed="true">미답변 우선</button>
+      <span class="admin-count" id="inqAdminCount"></span>
+    </div>
+    <div id="adminInquiriesBody"><p class="empty-note">전체 문의를 불러오는 중…</p></div>
+  </div>
+</section>
 
 <!-- Product Detail Sheet -->
 <div class="backdrop" id="detailBackdrop">
@@ -1462,14 +1620,44 @@
   </div>
 </div>
 
-<!-- Admin Sheet -->
-<div class="backdrop" id="adminBackdrop">
-  <div class="sheet wide" role="dialog" aria-modal="true" aria-label="관리자 주문 관리">
+<!-- Inquiry Sheet (1:1 문의) -->
+<div class="backdrop" id="inquiryBackdrop">
+  <div class="sheet wide" role="dialog" aria-modal="true" aria-label="1:1 문의">
     <div class="sheet-head">
-      <h2>주문 관리</h2>
-      <button class="close-btn" id="aClose" type="button" aria-label="닫기">×</button>
+      <h2>1:1 문의</h2>
+      <button class="close-btn" id="iqClose" type="button" aria-label="닫기">×</button>
     </div>
-    <div id="adminBody"><p class="empty-note">전체 주문을 불러오는 중…</p></div>
+
+    <div class="inq-gate" id="inquiryAuthGate" hidden>
+      <p>Google 로그인 후 문의를 남기고 답변을 확인할 수 있어요.</p>
+      <button class="primary-btn" id="inqLoginBtn" type="button">Google 로그인</button>
+    </div>
+
+    <div id="inquiryAuthed" hidden>
+      <form id="inquiryForm" novalidate>
+        <div class="label">문의 유형</div>
+        <div class="colors" id="inquiryCategories" role="group" aria-label="문의 유형 선택"></div>
+
+        <div class="label">관련 주문 (선택)</div>
+        <select class="inq-select" id="inquiryOrderSelect" aria-label="관련 주문번호 선택">
+          <option value="">관련 주문 없음 (선택)</option>
+        </select>
+
+        <div class="label">제목</div>
+        <input class="inq-input" id="inquiryTitle" type="text" maxlength="80" autocomplete="off" placeholder="문의 제목을 적어 주세요">
+
+        <div class="label">내용</div>
+        <textarea class="inq-textarea" id="inquiryMessage" rows="4" maxlength="1000" placeholder="궁금한 점을 자세히 적어 주세요"></textarea>
+
+        <button class="order-save-btn inq-submit" id="inquirySubmitBtn" type="submit">문의 등록</button>
+      </form>
+
+      <div class="inq-list-head" id="myInqHead">
+        <h3>내 문의 내역</h3>
+        <button class="ghost-btn" id="inquiryRefreshBtn" type="button">새로고침</button>
+      </div>
+      <div id="inquiryList" class="orders-list"></div>
+    </div>
   </div>
 </div>
 
@@ -1492,7 +1680,7 @@
       tag: "SIGNATURE 01",
       name: "Mac. Bit (._. )",
       desc: "매트 그레이 무광 단색 레트로 CRT 미니 키링. 무심하고 시크한 ._. 표정과 옆면 노브, Mac. 음각 포인트. (약 3.5cm)",
-      price: 8000,
+      price: 5000,
       img: "macdot.png",
       fixedColor: "매트 그레이"
     },
@@ -1541,7 +1729,15 @@
       if (k && k.startsWith(KEY_PREFIX)) {
         try {
           const val = JSON.parse(localStorage.getItem(k));
-          if (val && val.qty > 0) items.push({ key: k, ...val });
+          if (val && val.qty > 0) {
+            // 가격이 바뀐 상품은 장바구니에 남아 있는 옛 가격도 최신 상품 가격으로 맞춥니다.
+            const prod = PRODUCTS.find(p => p.id === val.id);
+            if (prod && val.price !== prod.price) {
+              val.price = prod.price;
+              try { localStorage.setItem(k, JSON.stringify(val)); } catch (e2) {}
+            }
+            items.push({ key: k, ...val });
+          }
         } catch (e) {}
       }
     }
@@ -2087,6 +2283,18 @@
     }
   });
 
+  function hideLaunchGate() {
+    clearInterval(cdTimer);
+    launchGate.classList.add("hidden");
+    launchGate.classList.remove("opening", "exit");
+  }
+
+  // 관리자 페이지에서 스토어 화면으로 돌아올 때: 오픈 전이면 손님과 똑같이 카운트다운 게이트를 다시 보여 줍니다.
+  function enterStoreGate() {
+    if (Date.now() < LAUNCH_AT) showGate();
+    else hideLaunchGate();
+  }
+
   if (Date.now() < LAUNCH_AT) {
     showGate();
   } else {
@@ -2094,7 +2302,7 @@
   }
 
   // Expose store helpers for the Firebase (auth/orders) module below
-  window.MacStore = { getCartItems, fmt, buildOrderText, showToast, revealInSheet };
+  window.MacStore = { getCartItems, fmt, buildOrderText, showToast, revealInSheet, hideLaunchGate, enterStoreGate };
 })();
 </script>
 
@@ -2106,7 +2314,7 @@ import {
   signOut, onAuthStateChanged, setPersistence, browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {
-  getFirestore, collection, addDoc, doc, updateDoc, getDocs, query, where, serverTimestamp
+  getFirestore, collection, addDoc, doc, updateDoc, deleteDoc, getDocs, query, where, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -2121,6 +2329,9 @@ const firebaseConfig = {
 // 관리자 판별용(서버 보안 규칙이 실제 접근을 강제합니다). 페이지 소스에 주소가 그대로 노출되지 않도록 인코딩해서 둡니다.
 const ADMIN_EMAIL = atob("b3l1YW4xNzFAZ21haWwuY29t");
 const STATUSES = ["입금 확인 대기", "제작 중", "발송 완료", "배송 완료"];
+const INQUIRY_CATEGORIES = ["상품 문의", "주문·입금", "배송", "출력대행", "기타"];
+const INQ_WAIT = "답변 대기";
+const INQ_DONE = "답변 완료";
 const STATUS_CLASS = {
   "입금 확인 대기": "st-wait",
   "제작 중": "st-making",
@@ -2176,7 +2387,7 @@ function fmtDate(ts) {
   const p = (n) => String(n).padStart(2, "0");
   return d.getFullYear() + "." + p(d.getMonth() + 1) + "." + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
 }
-function genOrderNo() {
+function genNo(prefix) {
   const d = new Date();
   const p = (n) => String(n).padStart(2, "0");
   const ymd = "" + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate());
@@ -2185,10 +2396,12 @@ function genOrderNo() {
   (window.crypto || window.msCrypto).getRandomValues(buf);
   let tail = "";
   for (let i = 0; i < 4; i++) tail += chars[buf[i] % chars.length];
-  return "MAC-" + ymd + "-" + tail;
+  return prefix + "-" + ymd + "-" + tail;
 }
+function genOrderNo() { return genNo("MAC"); }
+function genInquiryNo() { return genNo("INQ"); }
 function isAdmin(u) {
-  return !!(u && u.email && u.email === ADMIN_EMAIL && u.emailVerified !== false);
+  return !!(u && u.email && u.email.toLowerCase() === ADMIN_EMAIL.toLowerCase() && u.emailVerified !== false);
 }
 
 /* ── Auth UI ── */
@@ -2198,21 +2411,71 @@ const avatarImg = $("accountAvatarImg");
 const avatarFallback = $("accountAvatarFallback");
 const accountName = $("accountName");
 const ordersBtn = $("ordersBtn");
-const adminBtn = $("adminBtn");
+const inquiryBtn = $("inquiryBtn");
+const footerInquiryBtn = $("footerInquiryBtn");
+const viewToggleBtn = $("viewToggleBtn");
 const logoutBtn = $("logoutBtn");
 const ordersBackdrop = $("ordersBackdrop");
 const ordersBody = $("ordersBody");
-const adminBackdrop = $("adminBackdrop");
-const adminBody = $("adminBody");
+const storeMain = $("storeMain");
+const adminPage = $("adminPage");
+const adminOrdersBody = $("adminOrdersBody");
+const adminInquiriesBody = $("adminInquiriesBody");
+const adminOrdersPanel = $("adminOrdersPanel");
+const adminInquiriesPanel = $("adminInquiriesPanel");
+const adminRefreshBtn = $("adminRefreshBtn");
+const inqSortBtn = $("inqSortBtn");
+const inquiryBackdrop = $("inquiryBackdrop");
+const inquiryAuthGate = $("inquiryAuthGate");
+const inquiryAuthed = $("inquiryAuthed");
+const inquiryForm = $("inquiryForm");
+const inquiryCategoriesEl = $("inquiryCategories");
+const inquiryOrderSelect = $("inquiryOrderSelect");
+const inquiryTitle = $("inquiryTitle");
+const inquiryMessage = $("inquiryMessage");
+const inquirySubmitBtn = $("inquirySubmitBtn");
+const inquiryList = $("inquiryList");
+
+let adminViewActive = false;
+let adminInitialAutoDone = false;
+
+function updateNavForView() {
+  const loggedIn = !!currentUser;
+  const admin = isAdmin(currentUser);
+  ordersBtn.hidden = !loggedIn || adminViewActive;
+  inquiryBtn.hidden = adminViewActive;
+  viewToggleBtn.hidden = !admin;
+  viewToggleBtn.textContent = adminViewActive ? "스토어 보기" : "관리자 페이지";
+  adminPage.hidden = !adminViewActive;
+  storeMain.hidden = adminViewActive;
+  document.body.classList.toggle("admin-mode", adminViewActive);
+}
+
+function setAdminView(on) {
+  const want = !!on && isAdmin(currentUser);
+  if (want === adminViewActive) {
+    updateNavForView();
+    if (want) loadAdminData(true);
+    return;
+  }
+  adminViewActive = want;
+  updateNavForView();
+  if (want) {
+    if (store.hideLaunchGate) store.hideLaunchGate();
+    window.scrollTo({ top: 0 });
+    loadAdminData(true);
+  } else {
+    if (store.enterStoreGate) store.enterStoreGate();
+  }
+}
 
 function renderAuthUI(user) {
   currentUser = user || null;
   const loggedIn = !!currentUser;
+  const admin = isAdmin(currentUser);
   loginBtn.hidden = loggedIn;
   accountChip.hidden = !loggedIn;
-  ordersBtn.hidden = !loggedIn;
   logoutBtn.hidden = !loggedIn;
-  adminBtn.hidden = !isAdmin(currentUser);
   if (loggedIn) {
     const nm = currentUser.displayName || (currentUser.email ? currentUser.email.split("@")[0] : "고객");
     accountName.textContent = nm;
@@ -2229,8 +2492,15 @@ function renderAuthUI(user) {
   }
   if (!loggedIn) {
     ordersBackdrop.classList.remove("open");
-    adminBackdrop.classList.remove("open");
+    adminInitialAutoDone = false;
+    if (adminViewActive) setAdminView(false);
+  } else if (admin && !adminInitialAutoDone) {
+    // 관리자 계정으로 로그인하면 카운트다운/스토어 대신 관리자 페이지를 먼저 보여 줍니다.
+    adminInitialAutoDone = true;
+    setAdminView(true);
   }
+  updateNavForView();
+  if (inquiryBackdrop.classList.contains("open")) syncInquiryModal();
 }
 
 async function signInWithGoogle() {
@@ -2417,13 +2687,26 @@ ordersBtn.addEventListener("click", openOrders);
 $("oClose").addEventListener("click", () => ordersBackdrop.classList.remove("open"));
 ordersBackdrop.addEventListener("click", (e) => { if (e.target === ordersBackdrop) ordersBackdrop.classList.remove("open"); });
 
-/* ── 관리자: 전체 주문 · 상태/운송장 관리 ── */
-function renderAdmin(list) {
+/* ── 관리자 페이지: 주문·문의 관리 ── */
+let adminOrders = [];
+let adminInquiries = [];
+let adminOrdersOk = true;
+let adminInquiriesOk = true;
+let adminLoading = false;
+let adminInqSortUnansweredFirst = true;
+
+function updateAdminStats() {
+  $("statOrders").textContent = adminOrdersOk ? String(adminOrders.length) : "–";
+  $("statWait").textContent = adminOrdersOk ? String(adminOrders.filter(o => o.status === STATUSES[0]).length) : "–";
+  $("statUnanswered").textContent = adminInquiriesOk ? String(adminInquiries.filter(i => i.status !== INQ_DONE).length) : "–";
+  $("statShipped").textContent = adminOrdersOk ? String(adminOrders.filter(o => o.status === "발송 완료").length) : "–";
+}
+
+function adminOrdersHtml(list) {
   if (!list.length) {
-    adminBody.innerHTML = '<p class="empty-note">아직 들어온 주문이 없어요.</p>';
-    return;
+    return '<p class="admin-count">전체 주문 0건 · 최신순</p><p class="empty-note">아직 들어온 주문이 없어요.</p>';
   }
-  adminBody.innerHTML = '<p class="admin-count">전체 주문 ' + list.length + '건 · 최신순</p>' +
+  return '<p class="admin-count">전체 주문 ' + list.length + '건 · 최신순</p>' +
   '<div class="orders-list">' + list.map(o => {
     const st = STATUSES.indexOf(o.status) >= 0 ? o.status : STATUSES[0];
     return '<article class="order-card" data-order-id="' + esc(o.id) + '">' +
@@ -2444,27 +2727,143 @@ function renderAdmin(list) {
     '</article>';
   }).join("") + '</div>';
 }
-async function openAdmin() {
-  if (!isAdmin(currentUser)) return;
-  adminBackdrop.classList.add("open");
-  adminBody.innerHTML = '<p class="empty-note">전체 주문을 불러오는 중…</p>';
-  try {
-    const snap = await getDocs(collection(db, "orders"));
-    const list = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
-    list.sort((a, b) => toMs(b.createdAt) - toMs(a.createdAt));
-    renderAdmin(list);
-  } catch (err) {
-    console.error("[Mac.] 전체 주문 불러오기 실패", err);
-    adminBody.innerHTML = '<p class="empty-note">주문을 불러오지 못했어요.<br>관리자 권한을 확인해 주세요.</p>';
-  }
-}
-adminBtn.addEventListener("click", openAdmin);
-$("aClose").addEventListener("click", () => adminBackdrop.classList.remove("open"));
-adminBackdrop.addEventListener("click", (e) => { if (e.target === adminBackdrop) adminBackdrop.classList.remove("open"); });
 
-adminBody.addEventListener("click", async (e) => {
+function renderAdminOrdersPanel() {
+  if (!adminOrdersOk) {
+    adminOrdersBody.innerHTML = '<p class="empty-note">주문을 불러오지 못했어요.<br>관리자 권한을 확인해 주세요.</p>';
+    return;
+  }
+  adminOrdersBody.innerHTML = adminOrdersHtml(adminOrders);
+}
+
+function inqMetaHtml(i) {
+  return '<div class="inq-meta-row">' +
+    '<span class="inq-cat">' + esc(i.category || "기타") + '</span>' +
+    (i.orderNo ? '<span class="inq-order">주문 ' + esc(i.orderNo) + '</span>' : "") +
+    '</div>';
+}
+
+function adminInquiriesHtml(list) {
+  if (!list.length) {
+    return '<p class="empty-note">아직 들어온 문의가 없어요.</p>';
+  }
+  return '<div class="orders-list">' + list.map(i => {
+    const done = i.status === INQ_DONE;
+    return '<article class="order-card inq-card" data-inq-id="' + esc(i.id) + '">' +
+      '<div class="oc-top"><div><span class="oc-no">' + esc(i.inquiryNo || i.id) + '</span><span class="oc-date">' + esc(fmtDate(i.createdAt)) + '</span></div>' +
+      '<span class="status-badge ' + (done ? "st-done" : "st-wait") + '" data-role="inq-badge">' + (done ? INQ_DONE : INQ_WAIT) + '</span></div>' +
+      inqMetaHtml(i) +
+      '<h3 class="inq-title">' + esc(i.title || "(제목 없음)") + '</h3>' +
+      '<p class="inq-msg">' + esc(i.message || "") + '</p>' +
+      '<div class="inq-writer">작성자: ' + esc(i.name || "-") + ' · ' + esc(i.email || "-") + '</div>' +
+      '<div class="inq-reply-edit">' +
+        '<label class="inq-reply-label" data-role="reply-label">답변' + (done && toMs(i.repliedAt) ? " · " + esc(fmtDate(i.repliedAt)) + " 저장됨" : "") + '</label>' +
+        '<textarea class="inq-textarea" data-role="reply" rows="3" placeholder="고객에게 보낼 답변을 적어 주세요">' + esc(i.reply || "") + '</textarea>' +
+        '<div class="inq-actions">' +
+          '<button class="admin-save" type="button" data-role="inq-save">답변 저장</button>' +
+          '<button class="ghost-btn danger-btn" type="button" data-role="inq-delete">삭제</button>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+  }).join("") + '</div>';
+}
+
+function sortedAdminInquiries() {
+  const list = adminInquiries.slice();
+  if (adminInqSortUnansweredFirst) {
+    list.sort((a, b) => {
+      const wa = a.status === INQ_DONE ? 1 : 0;
+      const wb = b.status === INQ_DONE ? 1 : 0;
+      if (wa !== wb) return wa - wb;
+      return toMs(b.createdAt) - toMs(a.createdAt);
+    });
+  } else {
+    list.sort((a, b) => toMs(b.createdAt) - toMs(a.createdAt));
+  }
+  return list;
+}
+
+function updateInquiryAdminCount() {
+  if (!adminInquiriesOk) { $("inqAdminCount").textContent = ""; return; }
+  const unanswered = adminInquiries.filter(i => i.status !== INQ_DONE).length;
+  $("inqAdminCount").textContent = "전체 문의 " + adminInquiries.length + "건 · 답변 대기 " + unanswered + "건 · " + (adminInqSortUnansweredFirst ? "미답변 우선" : "최신순");
+}
+
+function renderAdminInquiriesPanel() {
+  if (!adminInquiriesOk) {
+    $("inqAdminCount").textContent = "";
+    adminInquiriesBody.innerHTML = '<p class="empty-note">문의를 불러오지 못했어요.<br>Firestore 보안 규칙에 inquiries 규칙이 게시됐는지 확인해 주세요.</p>';
+    return;
+  }
+  updateInquiryAdminCount();
+  adminInquiriesBody.innerHTML = adminInquiriesHtml(sortedAdminInquiries());
+}
+
+async function loadAdminData(showLoading) {
+  if (!db || !isAdmin(currentUser) || adminLoading) return;
+  adminLoading = true;
+  adminRefreshBtn.disabled = true;
+  adminRefreshBtn.textContent = "불러오는 중…";
+  if (showLoading) {
+    adminOrdersBody.innerHTML = '<p class="empty-note">전체 주문을 불러오는 중…</p>';
+    adminInquiriesBody.innerHTML = '<p class="empty-note">전체 문의를 불러오는 중…</p>';
+  }
+  const results = await Promise.allSettled([
+    getDocs(collection(db, "orders")),
+    getDocs(collection(db, "inquiries"))
+  ]);
+  if (results[0].status === "fulfilled") {
+    adminOrdersOk = true;
+    adminOrders = results[0].value.docs.map(d => Object.assign({ id: d.id }, d.data()));
+    adminOrders.sort((a, b) => toMs(b.createdAt) - toMs(a.createdAt));
+  } else {
+    adminOrdersOk = false;
+    adminOrders = [];
+    console.error("[Mac.] 전체 주문 불러오기 실패", results[0].reason);
+  }
+  if (results[1].status === "fulfilled") {
+    adminInquiriesOk = true;
+    adminInquiries = results[1].value.docs.map(d => Object.assign({ id: d.id }, d.data()));
+  } else {
+    adminInquiriesOk = false;
+    adminInquiries = [];
+    console.error("[Mac.] 전체 문의 불러오기 실패", results[1].reason);
+  }
+  adminLoading = false;
+  adminRefreshBtn.disabled = false;
+  adminRefreshBtn.textContent = "새로고침";
+  updateAdminStats();
+  renderAdminOrdersPanel();
+  renderAdminInquiriesPanel();
+}
+
+function switchAdminTab(tab) {
+  Array.from(document.querySelectorAll(".atab")).forEach(t => {
+    const on = t.dataset.atab === tab;
+    t.classList.toggle("active", on);
+    t.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  adminOrdersPanel.hidden = tab !== "orders";
+  adminInquiriesPanel.hidden = tab !== "inquiries";
+}
+Array.from(document.querySelectorAll(".atab")).forEach(t => t.addEventListener("click", () => switchAdminTab(t.dataset.atab)));
+adminRefreshBtn.addEventListener("click", () => loadAdminData(false));
+viewToggleBtn.addEventListener("click", () => {
+  if (!isAdmin(currentUser)) return;
+  setAdminView(!adminViewActive);
+});
+inqSortBtn.addEventListener("click", () => {
+  adminInqSortUnansweredFirst = !adminInqSortUnansweredFirst;
+  inqSortBtn.classList.toggle("active", adminInqSortUnansweredFirst);
+  inqSortBtn.setAttribute("aria-pressed", adminInqSortUnansweredFirst ? "true" : "false");
+  inqSortBtn.textContent = adminInqSortUnansweredFirst ? "미답변 우선" : "최신순";
+  renderAdminInquiriesPanel();
+});
+
+adminOrdersBody.addEventListener("click", async (e) => {
   const btn = e.target.closest ? e.target.closest('[data-role="save"]') : null;
   if (!btn) return;
+  if (!isAdmin(currentUser)) return;
   const card = btn.closest("[data-order-id]");
   if (!card) return;
   const id = card.getAttribute("data-order-id");
@@ -2481,11 +2880,14 @@ adminBody.addEventListener("click", async (e) => {
   btn.textContent = "저장 중…";
   try {
     await updateDoc(doc(db, "orders", id), { status: status, carrier: carrier, trackingNo: trackingNo, updatedAt: serverTimestamp() });
+    const idx = adminOrders.findIndex(o => o.id === id);
+    if (idx >= 0) { adminOrders[idx].status = status; adminOrders[idx].carrier = carrier; adminOrders[idx].trackingNo = trackingNo; }
     const badge = card.querySelector('[data-role="badge"]');
     badge.className = "status-badge " + STATUS_CLASS[status];
     badge.textContent = status;
     btn.textContent = "저장됨 ✓";
     toast("주문 상태를 업데이트했어요");
+    updateAdminStats();
     setTimeout(() => { btn.textContent = "저장"; btn.disabled = false; }, 1400);
   } catch (err) {
     console.error("[Mac.] 주문 업데이트 실패", err);
@@ -2493,6 +2895,232 @@ adminBody.addEventListener("click", async (e) => {
     btn.textContent = "저장";
     toast("저장에 실패했어요. 잠시 후 다시 시도해 주세요");
   }
+});
+
+adminInquiriesBody.addEventListener("click", async (e) => {
+  const saveBtn = e.target.closest ? e.target.closest('[data-role="inq-save"]') : null;
+  const delBtn = e.target.closest ? e.target.closest('[data-role="inq-delete"]') : null;
+  if (!saveBtn && !delBtn) return;
+  if (!isAdmin(currentUser)) return;
+  const card = e.target.closest("[data-inq-id]");
+  if (!card) return;
+  const id = card.getAttribute("data-inq-id");
+  const item = adminInquiries.find(x => x.id === id);
+  if (saveBtn) {
+    if (saveBtn.disabled) return;
+    const ta = card.querySelector('[data-role="reply"]');
+    const reply = (ta && ta.value ? ta.value : "").trim();
+    if (!reply) {
+      toast("답변 내용을 입력해 주세요");
+      if (ta) ta.focus();
+      return;
+    }
+    saveBtn.disabled = true;
+    saveBtn.textContent = "저장 중…";
+    try {
+      await updateDoc(doc(db, "inquiries", id), {
+        reply: reply,
+        status: INQ_DONE,
+        repliedAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+      if (item) { item.reply = reply; item.status = INQ_DONE; item.repliedAt = Date.now(); item.updatedAt = Date.now(); }
+      const badge = card.querySelector('[data-role="inq-badge"]');
+      if (badge) { badge.className = "status-badge st-done"; badge.textContent = INQ_DONE; }
+      const label = card.querySelector('[data-role="reply-label"]');
+      if (label) label.textContent = "답변 · 방금 저장됨";
+      if (ta) ta.value = reply;
+      saveBtn.textContent = "저장됨 ✓";
+      toast("답변을 저장했어요");
+      updateAdminStats();
+      updateInquiryAdminCount();
+    } catch (err) {
+      console.error("[Mac.] 답변 저장 실패", err);
+      saveBtn.disabled = false;
+      saveBtn.textContent = "답변 저장";
+      toast("답변 저장에 실패했어요. 잠시 후 다시 시도해 주세요");
+    }
+  } else if (delBtn) {
+    if (delBtn.disabled) return;
+    const label = (item && item.inquiryNo) || id;
+    const ok = window.confirm("문의 " + label + "을(를) 삭제할까요?\n삭제한 문의는 되돌릴 수 없어요.");
+    if (!ok) return;
+    delBtn.disabled = true;
+    delBtn.textContent = "삭제 중…";
+    try {
+      await deleteDoc(doc(db, "inquiries", id));
+      adminInquiries = adminInquiries.filter(x => x.id !== id);
+      if (card.parentNode) card.parentNode.removeChild(card);
+      if (!adminInquiries.length) renderAdminInquiriesPanel();
+      updateAdminStats();
+      updateInquiryAdminCount();
+      toast("문의를 삭제했어요");
+    } catch (err) {
+      console.error("[Mac.] 문의 삭제 실패", err);
+      delBtn.disabled = false;
+      delBtn.textContent = "삭제";
+      toast("문의 삭제에 실패했어요. 잠시 후 다시 시도해 주세요");
+    }
+  }
+});
+
+/* ── 고객: 1:1 문의 ── */
+let selectedCategory = INQUIRY_CATEGORIES[0];
+let myOrders = [];
+let myInquiries = [];
+let inquirySubmitting = false;
+let inquirySyncUid = null;
+
+INQUIRY_CATEGORIES.forEach(cat => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "method-chip inq-cat-chip" + (cat === selectedCategory ? " active" : "");
+  b.dataset.cat = cat;
+  b.textContent = cat;
+  b.addEventListener("click", () => {
+    selectedCategory = cat;
+    Array.from(inquiryCategoriesEl.children).forEach(x => x.classList.toggle("active", x.dataset.cat === cat));
+  });
+  inquiryCategoriesEl.appendChild(b);
+});
+
+function syncInquiryModal(force) {
+  const loggedIn = !!currentUser;
+  inquiryAuthGate.hidden = loggedIn;
+  inquiryAuthed.hidden = !loggedIn;
+  if (loggedIn) {
+    if (force || inquirySyncUid !== currentUser.uid) {
+      inquirySyncUid = currentUser.uid;
+      loadInquiryOrders();
+      loadMyInquiries();
+    }
+  } else {
+    inquirySyncUid = null;
+  }
+}
+
+function openInquiry() {
+  inquiryBackdrop.classList.add("open");
+  const sheet = inquiryBackdrop.querySelector(".sheet");
+  if (sheet) sheet.scrollTop = 0;
+  syncInquiryModal(true);
+}
+
+async function loadInquiryOrders() {
+  if (!currentUser || !db) return;
+  const uid = currentUser.uid;
+  try {
+    const snap = await getDocs(query(collection(db, "orders"), where("uid", "==", uid)));
+    if (!currentUser || currentUser.uid !== uid) return;
+    myOrders = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+    myOrders.sort((a, b) => toMs(b.createdAt) - toMs(a.createdAt));
+  } catch (err) {
+    console.error("[Mac.] 문의용 주문 목록 불러오기 실패", err);
+    myOrders = [];
+  }
+  const prev = inquiryOrderSelect.value;
+  inquiryOrderSelect.innerHTML = '<option value="">관련 주문 없음 (선택)</option>' +
+    myOrders.filter(o => o.orderNo).map(o => {
+      const first = (Array.isArray(o.items) && o.items[0]) ? o.items[0].name : "";
+      const dt = fmtDate(o.createdAt);
+      const label = o.orderNo + (first ? " · " + first : "") + (dt ? " · " + dt : "");
+      return '<option value="' + esc(o.orderNo) + '">' + esc(label) + '</option>';
+    }).join("");
+  if (prev) inquiryOrderSelect.value = prev;
+}
+
+function renderMyInquiries() {
+  if (!myInquiries.length) {
+    inquiryList.innerHTML = '<p class="empty-note">아직 남긴 문의가 없어요.<br>위에서 첫 문의를 남겨 보세요.</p>';
+    return;
+  }
+  inquiryList.innerHTML = myInquiries.map(i => {
+    const done = i.status === INQ_DONE;
+    return '<article class="order-card inq-card">' +
+      '<div class="oc-top"><div><span class="oc-no">' + esc(i.inquiryNo || i.id) + '</span><span class="oc-date">' + esc(fmtDate(i.createdAt)) + '</span></div>' +
+      '<span class="status-badge ' + (done ? "st-done" : "st-wait") + '">' + (done ? INQ_DONE : INQ_WAIT) + '</span></div>' +
+      inqMetaHtml(i) +
+      '<h3 class="inq-title">' + esc(i.title || "") + '</h3>' +
+      '<p class="inq-msg">' + esc(i.message || "") + '</p>' +
+      (done || (i.reply && String(i.reply).trim())
+        ? '<div class="reply-box"><div class="reply-head">Mac. 답변' + (toMs(i.repliedAt) ? " · " + esc(fmtDate(i.repliedAt)) : "") + '</div><div class="reply-body">' + esc(i.reply || "") + '</div></div>'
+        : "") +
+    '</article>';
+  }).join("");
+}
+
+async function loadMyInquiries() {
+  if (!currentUser || !db) return;
+  const uid = currentUser.uid;
+  inquiryList.innerHTML = '<p class="empty-note">문의 내역을 불러오는 중…</p>';
+  try {
+    const snap = await getDocs(query(collection(db, "inquiries"), where("uid", "==", uid)));
+    if (!currentUser || currentUser.uid !== uid) return;
+    myInquiries = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+    myInquiries.sort((a, b) => toMs(b.createdAt) - toMs(a.createdAt));
+    renderMyInquiries();
+  } catch (err) {
+    console.error("[Mac.] 내 문의 불러오기 실패", err);
+    inquiryList.innerHTML = '<p class="empty-note">문의 내역을 불러오지 못했어요.<br>잠시 후 다시 시도해 주세요.</p>';
+  }
+}
+
+inquiryForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (inquirySubmitting) return;
+  if (!currentUser) { syncInquiryModal(); return; }
+  if (!db || !auth) { toast("지금은 문의를 등록할 수 없어요. 잠시 후 다시 시도해 주세요"); return; }
+  const title = inquiryTitle.value.trim();
+  const message = inquiryMessage.value.trim();
+  if (title.length < 2) { toast("제목을 2자 이상 입력해 주세요"); inquiryTitle.focus(); return; }
+  if (message.length < 2) { toast("내용을 입력해 주세요"); inquiryMessage.focus(); return; }
+  inquirySubmitting = true;
+  inquirySubmitBtn.disabled = true;
+  inquirySubmitBtn.textContent = "등록 중…";
+  const inquiryNo = genInquiryNo();
+  try {
+    await addDoc(collection(db, "inquiries"), {
+      inquiryNo: inquiryNo,
+      uid: currentUser.uid,
+      email: currentUser.email || "",
+      name: currentUser.displayName || "",
+      category: selectedCategory,
+      orderNo: inquiryOrderSelect.value || "",
+      title: title,
+      message: message,
+      status: INQ_WAIT,
+      reply: "",
+      repliedAt: null,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+    inquiryTitle.value = "";
+    inquiryMessage.value = "";
+    inquiryOrderSelect.value = "";
+    toast("문의를 등록했어요 · " + inquiryNo);
+    loadMyInquiries();
+    const head = $("myInqHead");
+    if (head && store.revealInSheet) store.revealInSheet(head);
+  } catch (err) {
+    console.error("[Mac.] 문의 등록 실패", err);
+    const denied = err && err.code === "permission-denied";
+    toast(denied ? "문의 저장 권한이 없어요. 잠시 후 다시 시도해 주세요" : "문의 등록에 실패했어요. 잠시 후 다시 시도해 주세요");
+  } finally {
+    inquirySubmitting = false;
+    inquirySubmitBtn.disabled = false;
+    inquirySubmitBtn.textContent = "문의 등록";
+  }
+});
+
+inquiryBtn.addEventListener("click", openInquiry);
+footerInquiryBtn.addEventListener("click", openInquiry);
+$("iqClose").addEventListener("click", () => inquiryBackdrop.classList.remove("open"));
+inquiryBackdrop.addEventListener("click", (e) => { if (e.target === inquiryBackdrop) inquiryBackdrop.classList.remove("open"); });
+$("inqLoginBtn").addEventListener("click", () => { signInWithGoogle(); });
+$("inquiryRefreshBtn").addEventListener("click", () => {
+  if (!currentUser) return;
+  loadInquiryOrders();
+  loadMyInquiries();
 });
 
 /* ── 운송장 번호 복사 ── */
