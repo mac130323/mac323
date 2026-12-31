@@ -1392,6 +1392,7 @@
 
   function fitOrderBox() {
     if (orderPreview.style.display === "none" || !orderPreview.value) return;
+    if (!orderPreview.getClientRects().length) return; // not laid out yet (sheet closed)
     orderPreview.style.height = "auto";
     orderPreview.style.overflowY = "hidden";
     const border = orderPreview.offsetHeight - orderPreview.clientHeight;
@@ -1472,6 +1473,8 @@
   document.getElementById("openCartBtn").addEventListener("click", () => {
     renderCart();
     cartBackdrop.classList.add("open");
+    fitOrderBox();
+    requestAnimationFrame(fitOrderBox);
   });
   document.getElementById("cClose").addEventListener("click", closeCart);
   cartBackdrop.addEventListener("click", (e) => {
