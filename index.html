@@ -996,6 +996,253 @@
     border-radius: 50%;
     background: var(--accent);
   }
+
+  /* ── Account / Google sign-in (Firebase) ── */
+  .nav { flex-wrap: wrap; row-gap: 8px; }
+  .nav-actions { flex-wrap: wrap; justify-content: flex-end; row-gap: 8px; }
+  .pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform .12s ease, background .14s ease;
+  }
+  .pill-btn:active { transform: scale(0.96); }
+  .pill-btn.primary { background: var(--accent-fill); border-color: transparent; color: #fff; }
+  .pill-btn.primary:active { background: var(--accent-fill-press); }
+  .pill-btn[hidden] { display: none !important; }
+  .g-icon { width: 15px; height: 15px; flex: 0 0 auto; display: block; }
+  .account-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    max-width: 148px;
+    padding: 3px 12px 3px 4px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg-sub);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .account-chip[hidden] { display: none !important; }
+  .account-chip img,
+  .account-chip .avatar-fallback {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+  }
+  .account-chip img { object-fit: cover; display: block; background: var(--pill); }
+  .account-chip img[hidden] { display: none !important; }
+  .account-chip .avatar-fallback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent-fill);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .account-chip .avatar-fallback[hidden] { display: none !important; }
+  .account-chip .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* Order save box inside pay panel */
+  .order-save-box {
+    margin-top: 10px;
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px dashed color-mix(in srgb, var(--accent) 45%, var(--line));
+    background: var(--card);
+  }
+  .osb-title { margin: 0 0 4px; font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+  .osb-sub { margin: 0 0 10px; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+  .osb-method { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .method-chip {
+    min-height: 36px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: var(--bg-sub);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .method-chip.active {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, var(--card));
+    color: var(--accent);
+  }
+  .order-save-btn {
+    width: 100%;
+    min-height: 46px;
+    border-radius: 12px;
+    border: none;
+    background: var(--accent-fill);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .order-save-btn:not(:disabled):active { background: var(--accent-fill-press); transform: scale(0.99); }
+  .order-save-btn:disabled { opacity: .6; cursor: default; }
+  .order-saved-note {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: color-mix(in srgb, #34c759 16%, var(--card));
+    font-size: 13px;
+    line-height: 1.5;
+    word-break: break-word;
+  }
+  .order-saved-note.show { display: block; }
+
+  /* Orders / Admin sheets */
+  .sheet.wide { max-width: 620px; }
+  .orders-list { display: flex; flex-direction: column; gap: 12px; padding-bottom: 6px; }
+  .order-card {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--bg-sub);
+    padding: 14px 15px;
+  }
+  .oc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .oc-no {
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    word-break: break-all;
+  }
+  .oc-date { display: block; margin-top: 3px; font-size: 12px; color: var(--muted); }
+  .status-badge {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    background: var(--pill);
+    color: var(--ink);
+  }
+  .status-badge.st-wait { background: color-mix(in srgb, #ff9f0a 22%, var(--card)); color: #9a5200; }
+  .status-badge.st-making { background: color-mix(in srgb, #af52de 20%, var(--card)); color: #6b2496; }
+  .status-badge.st-shipped { background: color-mix(in srgb, #0071e3 18%, var(--card)); color: #0a55ad; }
+  .status-badge.st-done { background: color-mix(in srgb, #34c759 24%, var(--card)); color: #1a6e2e; }
+  @media (prefers-color-scheme: dark) {
+    .status-badge.st-wait { color: #ffb95e; }
+    .status-badge.st-making { color: #dba7f7; }
+    .status-badge.st-shipped { color: #79bdff; }
+    .status-badge.st-done { color: #6fe08c; }
+  }
+  .oc-items { margin: 10px 0 0; padding: 0; list-style: none; font-size: 13px; line-height: 1.55; }
+  .oc-items li { display: flex; justify-content: space-between; gap: 12px; }
+  .oc-items li span:first-child { min-width: 0; word-break: break-word; }
+  .oc-items li span:last-child { flex: 0 0 auto; color: var(--muted); }
+  .oc-totals {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+    font-weight: 800;
+  }
+  .oc-totals span:last-child { flex: 0 0 auto; }
+  .oc-meta { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; word-break: break-word; }
+  .oc-track {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .oc-track strong { font-family: "JetBrains Mono", Pretendard, monospace; }
+  .track-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 38px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--accent-fill);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .track-btn:active { background: var(--accent-fill-press); }
+  .ghost-btn {
+    min-height: 38px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ghost-btn:active { transform: scale(0.96); }
+  .empty-note {
+    margin: 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 28px 8px;
+  }
+  .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .admin-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .admin-field.full { grid-column: 1 / -1; }
+  .admin-field label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .admin-field select,
+  .admin-field input {
+    width: 100%;
+    min-height: 42px;
+    padding: 0 10px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 13.5px;
+  }
+  .admin-save {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 10px;
+    border-radius: 10px;
+    border: none;
+    background: var(--accent-fill);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .admin-save:not(:disabled):active { background: var(--accent-fill-press); }
+  .admin-save:disabled { opacity: .6; cursor: default; }
+  .admin-user-line { margin-top: 8px; font-size: 12.5px; color: var(--muted); line-height: 1.5; word-break: break-all; }
+  .admin-count { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); }
+  @media (max-width: 430px) {
+    .admin-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -1036,6 +1283,18 @@
 <header class="nav">
   <div class="brand" id="homeBtn">Mac<span class="dot">.</span><span class="nav-open-badge" id="navOpenBadge" style="display:none">OPEN</span></div>
   <div class="nav-actions">
+    <button class="pill-btn primary" id="googleLoginBtn" type="button">
+      <svg class="g-icon" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.5l6.2 5.2C37 38.4 44 33 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>
+      Google 로그인
+    </button>
+    <span class="account-chip" id="accountChip" hidden>
+      <img id="accountAvatarImg" alt="" referrerpolicy="no-referrer" hidden>
+      <span class="avatar-fallback" id="accountAvatarFallback">U</span>
+      <span class="name" id="accountName"></span>
+    </span>
+    <button class="pill-btn" id="ordersBtn" type="button" hidden>주문내역</button>
+    <button class="pill-btn" id="adminBtn" type="button" hidden>관리</button>
+    <button class="pill-btn" id="logoutBtn" type="button" hidden>로그아웃</button>
     <button class="cart-btn" id="openCartBtn" type="button">
       <span>장바구니</span>
       <span class="cart-count" id="cartCount">0</span>
@@ -1159,11 +1418,45 @@
         <span class="pay-txt"><strong>번개장터 (번개페이) 결제</strong><span>번개장터에서 안전 결제 · 주문서를 함께 보내 주세요</span></span>
         <span class="pay-arrow" aria-hidden="true">↗</span>
       </a>
+
+      <div class="order-save-box" id="orderSaveBox">
+        <p class="osb-title">주문 기록하기</p>
+        <p class="osb-sub">Google 로그인 후 이 주문을 저장하면 주문내역에서 배송상태·운송장을 확인할 수 있어요.</p>
+        <div class="osb-method" id="methodChips" role="radiogroup" aria-label="결제수단 선택">
+          <button class="method-chip" type="button" data-method="DM 결제 (인스타)">인스타 DM</button>
+          <button class="method-chip" type="button" data-method="계좌이체">계좌이체</button>
+          <button class="method-chip" type="button" data-method="번개장터 (번개페이)">번개장터</button>
+        </div>
+        <button class="order-save-btn" id="orderSaveBtn" type="button">이 주문 기록하기 (주문내역에 저장)</button>
+        <div class="order-saved-note" id="orderSavedNote" role="status"></div>
+      </div>
     </div>
 
     <textarea class="order-box" id="orderPreview" rows="4" readonly style="display:none"></textarea>
     <button class="secondary-btn" id="copyOrderBtn" type="button">주문서 만들기 (길게 눌러 복사)</button>
     <button class="secondary-btn" id="clearCartBtn" type="button">장바구니 비우기</button>
+  </div>
+</div>
+
+<!-- My Orders Sheet -->
+<div class="backdrop" id="ordersBackdrop">
+  <div class="sheet wide" role="dialog" aria-modal="true" aria-label="내 주문내역">
+    <div class="sheet-head">
+      <h2>내 주문내역</h2>
+      <button class="close-btn" id="oClose" type="button" aria-label="닫기">×</button>
+    </div>
+    <div id="ordersBody"><p class="empty-note">주문내역을 불러오는 중…</p></div>
+  </div>
+</div>
+
+<!-- Admin Sheet -->
+<div class="backdrop" id="adminBackdrop">
+  <div class="sheet wide" role="dialog" aria-modal="true" aria-label="관리자 주문 관리">
+    <div class="sheet-head">
+      <h2>주문 관리</h2>
+      <button class="close-btn" id="aClose" type="button" aria-label="닫기">×</button>
+    </div>
+    <div id="adminBody"><p class="empty-note">전체 주문을 불러오는 중…</p></div>
   </div>
 </div>
 
@@ -1433,6 +1726,7 @@
       payBtn.style.display = "none";
       setPayPanel(false);
       updateBankAmount();
+      window.dispatchEvent(new CustomEvent("mac:cart-rendered"));
       return;
     }
     payBtn.style.display = "";
@@ -1468,6 +1762,7 @@
     orderPreview.value = buildOrderText(items);
     orderPreview.style.display = "block";
     fitOrderBox();
+    window.dispatchEvent(new CustomEvent("mac:cart-rendered"));
   }
 
   document.getElementById("openCartBtn").addEventListener("click", () => {
@@ -1728,7 +2023,423 @@
   } else {
     navOpenBadge.style.display = "inline-flex";
   }
+
+  // Expose store helpers for the Firebase (auth/orders) module below
+  window.MacStore = { getCartItems, fmt, buildOrderText, showToast, revealInSheet };
 })();
+</script>
+
+<!-- ── Firebase: Google 로그인 + 주문 DB (Firestore) ── -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {
+  getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
+  signOut, onAuthStateChanged, setPersistence, browserLocalPersistence
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {
+  getFirestore, collection, addDoc, doc, updateDoc, getDocs, query, where, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCv-BcNrscHq6d7ZLftglLlGo2AgtMFcbA",
+  authDomain: "mac323-f97af.firebaseapp.com",
+  projectId: "mac323-f97af",
+  storageBucket: "mac323-f97af.firebasestorage.app",
+  messagingSenderId: "338772633848",
+  appId: "1:338772633848:web:180dc853f4000c4be5730d"
+};
+
+// 관리자 판별용(서버 보안 규칙이 실제 접근을 강제합니다). 페이지 소스에 주소가 그대로 노출되지 않도록 인코딩해서 둡니다.
+const ADMIN_EMAIL = atob("b3l1YW4xNzFAZ21haWwuY29t");
+const STATUSES = ["입금 확인 대기", "제작 중", "발송 완료", "배송 완료"];
+const STATUS_CLASS = {
+  "입금 확인 대기": "st-wait",
+  "제작 중": "st-making",
+  "발송 완료": "st-shipped",
+  "배송 완료": "st-done"
+};
+// 공식 배송조회 페이지
+const CARRIERS = {
+  "CU반값택배": () => "https://www.cupost.co.kr/postbox/delivery/all.cupost",
+  "GS반값택배": () => "https://www.cvsnet.co.kr/reservation-inquiry/delivery/index.do",
+  "CJ대한통운": () => "https://www.cjlogistics.com/ko/tool/parcel/tracking",
+  "우체국택배": (no) => "https://service.epost.go.kr/trace.RetrieveDomRigiTraceList.comm" + (no ? "?sid1=" + encodeURIComponent(no) : "")
+};
+const CARRIER_OPTIONS = ["", "CU반값택배", "GS반값택배", "CJ대한통운", "우체국택배", "기타"];
+const SAVE_LABEL = "이 주문 기록하기 (주문내역에 저장)";
+
+const $ = (id) => document.getElementById(id);
+const store = window.MacStore || {};
+
+let auth = null, db = null;
+try {
+  const app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  db = getFirestore(app);
+  setPersistence(auth, browserLocalPersistence).catch(() => {});
+} catch (err) {
+  console.error("[Mac.] Firebase 초기화 실패", err);
+}
+
+let currentUser = null;
+let selectedMethod = "";
+let savedSignature = "";
+let saving = false;
+
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function toast(msg) { if (store.showToast) store.showToast(msg); }
+function fmtWon(n) { return Number(n || 0).toLocaleString("ko-KR") + "원"; }
+function toMs(ts) {
+  if (!ts) return 0;
+  if (typeof ts.toMillis === "function") return ts.toMillis();
+  if (typeof ts.seconds === "number") return ts.seconds * 1000;
+  const t = new Date(ts).getTime();
+  return isNaN(t) ? 0 : t;
+}
+function fmtDate(ts) {
+  const ms = toMs(ts);
+  if (!ms) return "";
+  const d = new Date(ms);
+  const p = (n) => String(n).padStart(2, "0");
+  return d.getFullYear() + "." + p(d.getMonth() + 1) + "." + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+function genOrderNo() {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, "0");
+  const ymd = "" + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate());
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const buf = new Uint32Array(4);
+  (window.crypto || window.msCrypto).getRandomValues(buf);
+  let tail = "";
+  for (let i = 0; i < 4; i++) tail += chars[buf[i] % chars.length];
+  return "MAC-" + ymd + "-" + tail;
+}
+function isAdmin(u) {
+  return !!(u && u.email && u.email === ADMIN_EMAIL && u.emailVerified !== false);
+}
+
+/* ── Auth UI ── */
+const loginBtn = $("googleLoginBtn");
+const accountChip = $("accountChip");
+const avatarImg = $("accountAvatarImg");
+const avatarFallback = $("accountAvatarFallback");
+const accountName = $("accountName");
+const ordersBtn = $("ordersBtn");
+const adminBtn = $("adminBtn");
+const logoutBtn = $("logoutBtn");
+const ordersBackdrop = $("ordersBackdrop");
+const ordersBody = $("ordersBody");
+const adminBackdrop = $("adminBackdrop");
+const adminBody = $("adminBody");
+
+function renderAuthUI(user) {
+  currentUser = user || null;
+  const loggedIn = !!currentUser;
+  loginBtn.hidden = loggedIn;
+  accountChip.hidden = !loggedIn;
+  ordersBtn.hidden = !loggedIn;
+  logoutBtn.hidden = !loggedIn;
+  adminBtn.hidden = !isAdmin(currentUser);
+  if (loggedIn) {
+    const nm = currentUser.displayName || (currentUser.email ? currentUser.email.split("@")[0] : "고객");
+    accountName.textContent = nm;
+    accountChip.title = currentUser.email || nm;
+    if (currentUser.photoURL) {
+      avatarImg.src = currentUser.photoURL;
+      avatarImg.hidden = false;
+      avatarFallback.hidden = true;
+    } else {
+      avatarImg.hidden = true;
+      avatarFallback.hidden = false;
+      avatarFallback.textContent = (nm || "U").trim().charAt(0).toUpperCase();
+    }
+  }
+  if (!loggedIn) {
+    ordersBackdrop.classList.remove("open");
+    adminBackdrop.classList.remove("open");
+  }
+}
+
+async function signInWithGoogle() {
+  if (!auth) { toast("로그인 서비스를 불러오지 못했어요"); return null; }
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" });
+  try {
+    const cred = await signInWithPopup(auth, provider);
+    if (cred && cred.user) { renderAuthUI(cred.user); return cred.user; }
+    return null;
+  } catch (err) {
+    const code = (err && err.code) || "";
+    if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") return null;
+    if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
+      try { await signInWithRedirect(auth, provider); } catch (e2) { console.error(e2); toast("Google 로그인에 실패했어요"); }
+      return null;
+    }
+    console.error("[Mac.] Google 로그인 실패", err);
+    toast("Google 로그인에 실패했어요 (" + (code ? code.replace("auth/", "") : "오류") + ")");
+    return null;
+  }
+}
+
+if (auth) {
+  getRedirectResult(auth).catch((e) => {
+    if (e && e.code && e.code !== "auth/no-auth-event") console.error("[Mac.] redirect 로그인 결과", e);
+  });
+  onAuthStateChanged(auth, (user) => { renderAuthUI(user); });
+}
+loginBtn.addEventListener("click", () => { signInWithGoogle(); });
+logoutBtn.addEventListener("click", async () => {
+  if (!auth) return;
+  try { await signOut(auth); toast("로그아웃했어요"); } catch (e) { console.error(e); }
+});
+
+/* ── Payment method selection (for the order record) ── */
+const chips = Array.from(document.querySelectorAll("#methodChips .method-chip"));
+function setMethod(m) {
+  selectedMethod = m;
+  chips.forEach(c => c.classList.toggle("active", c.dataset.method === m));
+}
+chips.forEach(c => c.addEventListener("click", () => setMethod(c.dataset.method)));
+const dmLink = document.querySelector('#payPanel a[href*="instagram.com"]');
+const bgLink = document.querySelector('#payPanel a[href*="bgzt.shop"]');
+const bankToggleEl = document.getElementById("bankToggle");
+if (dmLink) dmLink.addEventListener("click", () => setMethod("DM 결제 (인스타)"));
+if (bgLink) bgLink.addEventListener("click", () => setMethod("번개장터 (번개페이)"));
+if (bankToggleEl) bankToggleEl.addEventListener("click", () => setMethod("계좌이체"));
+
+/* ── Order save (Firestore: orders) ── */
+const orderSaveBtn = $("orderSaveBtn");
+const orderSavedNote = $("orderSavedNote");
+
+function cartSnapshot() {
+  const raw = store.getCartItems ? store.getCartItems() : [];
+  const items = raw.map(it => ({ id: it.id, name: it.name, color: it.color, price: Number(it.price) || 0, qty: Number(it.qty) || 0 }));
+  const subtotal = items.reduce((s, it) => s + it.price * it.qty, 0);
+  const shipping = subtotal === 0 || subtotal >= 30000 ? 0 : 3000;
+  return { items: items, subtotal: subtotal, shipping: shipping, total: subtotal + shipping };
+}
+function cartSignature(cart) {
+  return JSON.stringify(cart.items.map(it => [it.id, it.color, it.qty, it.price]));
+}
+function resetSaveState() {
+  saving = false;
+  orderSaveBtn.disabled = false;
+  orderSaveBtn.textContent = SAVE_LABEL;
+  orderSavedNote.classList.remove("show");
+  orderSavedNote.innerHTML = "";
+  savedSignature = "";
+}
+window.addEventListener("mac:cart-rendered", () => {
+  const sig = cartSignature(cartSnapshot());
+  if (savedSignature && sig !== savedSignature) resetSaveState();
+});
+
+async function handleSaveOrder() {
+  if (saving) return;
+  const cart = cartSnapshot();
+  if (!cart.items.length) { toast("먼저 상품을 담아 주세요!"); return; }
+  if (!selectedMethod) { toast("결제 방법을 먼저 선택해 주세요"); return; }
+  if (!auth || !db) { toast("지금은 주문을 저장할 수 없어요. 잠시 후 다시 시도해 주세요"); return; }
+
+  if (!currentUser) {
+    toast("Google 로그인 후 주문을 저장할 수 있어요");
+    const u = await signInWithGoogle();
+    if (!u) return; // 닫혔거나 리다이렉트 로그인으로 넘어간 경우
+  }
+
+  saving = true;
+  orderSaveBtn.disabled = true;
+  orderSaveBtn.textContent = "저장 중…";
+  const orderNo = genOrderNo();
+  try {
+    await addDoc(collection(db, "orders"), {
+      orderNo: orderNo,
+      uid: currentUser.uid,
+      email: currentUser.email || "",
+      name: currentUser.displayName || "",
+      items: cart.items,
+      subtotal: cart.subtotal,
+      shipping: cart.shipping,
+      total: cart.total,
+      payMethod: selectedMethod,
+      status: STATUSES[0],
+      carrier: "",
+      trackingNo: "",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+    savedSignature = cartSignature(cart);
+    orderSavedNote.innerHTML = "주문 <strong>" + esc(orderNo) + "</strong>이 주문내역에 저장되었어요.<br>헤더의 <strong>주문내역</strong>에서 배송상태와 운송장을 확인할 수 있어요.";
+    orderSavedNote.classList.add("show");
+    orderSaveBtn.textContent = "저장 완료 ✓";
+    orderSaveBtn.disabled = true;
+    toast("주문을 저장했어요 · " + orderNo);
+    if (store.revealInSheet) store.revealInSheet(orderSavedNote);
+  } catch (err) {
+    console.error("[Mac.] 주문 저장 실패", err);
+    saving = false;
+    orderSaveBtn.disabled = false;
+    orderSaveBtn.textContent = SAVE_LABEL;
+    toast("주문 저장에 실패했어요. 잠시 후 다시 시도해 주세요");
+  }
+}
+orderSaveBtn.addEventListener("click", handleSaveOrder);
+
+/* ── 주문내역 (고객) ── */
+function badgeHtml(status) {
+  const st = STATUSES.indexOf(status) >= 0 ? status : STATUSES[0];
+  return '<span class="status-badge ' + STATUS_CLASS[st] + '">' + esc(st) + '</span>';
+}
+function itemsHtml(o) {
+  const items = Array.isArray(o.items) ? o.items : [];
+  return '<ul class="oc-items">' + items.map(it =>
+    '<li><span>' + esc(it.name) + (it.color ? " · " + esc(it.color) : "") + " × " + (Number(it.qty) || 1) + '개</span><span>' + fmtWon((Number(it.price) || 0) * (Number(it.qty) || 1)) + '</span></li>'
+  ).join("") + '</ul>';
+}
+function totalsHtml(o) {
+  const ship = Number(o.shipping) || 0;
+  return '<div class="oc-totals"><span>총 합계 <span style="font-weight:600;color:var(--muted);font-size:12px">(배송비 ' + (ship === 0 ? "무료" : fmtWon(ship)) + ')</span></span><span>' + fmtWon(o.total) + '</span></div>';
+}
+function trackingHtml(o) {
+  const no = String(o.trackingNo || "").trim();
+  if (!no) return "";
+  const carrier = String(o.carrier || "").trim();
+  const builder = CARRIERS[carrier];
+  const url = builder ? builder(no) : "";
+  return '<div class="oc-track">' +
+    '<span>🚚 ' + esc(carrier || "택배") + ' <strong>' + esc(no) + '</strong></span>' +
+    (url ? '<a class="track-btn" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">배송조회 ↗</a>' : "") +
+    '<button class="ghost-btn" type="button" data-copy="' + esc(no) + '">운송장 복사</button>' +
+    '</div>';
+}
+function renderOrders(list) {
+  if (!list.length) {
+    ordersBody.innerHTML = '<p class="empty-note">아직 주문내역이 없어요.<br>장바구니에서 결제 방법을 고른 뒤 <strong>이 주문 기록하기</strong>를 눌러 보세요.</p>';
+    return;
+  }
+  ordersBody.innerHTML = '<div class="orders-list">' + list.map(o =>
+    '<article class="order-card">' +
+      '<div class="oc-top"><div><span class="oc-no">' + esc(o.orderNo || o.id) + '</span><span class="oc-date">' + esc(fmtDate(o.createdAt)) + '</span></div>' + badgeHtml(o.status) + '</div>' +
+      itemsHtml(o) + totalsHtml(o) +
+      '<div class="oc-meta">결제수단: ' + esc(o.payMethod || "-") + '</div>' +
+      trackingHtml(o) +
+    '</article>'
+  ).join("") + '</div>';
+}
+async function openOrders() {
+  if (!currentUser) { toast("Google 로그인 후 주문내역을 볼 수 있어요"); return; }
+  ordersBackdrop.classList.add("open");
+  ordersBody.innerHTML = '<p class="empty-note">주문내역을 불러오는 중…</p>';
+  try {
+    const snap = await getDocs(query(collection(db, "orders"), where("uid", "==", currentUser.uid)));
+    const list = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+    list.sort((a, b) => toMs(b.createdAt) - toMs(a.createdAt));
+    renderOrders(list);
+  } catch (err) {
+    console.error("[Mac.] 주문내역 불러오기 실패", err);
+    ordersBody.innerHTML = '<p class="empty-note">주문내역을 불러오지 못했어요.<br>잠시 후 다시 시도해 주세요.</p>';
+  }
+}
+ordersBtn.addEventListener("click", openOrders);
+$("oClose").addEventListener("click", () => ordersBackdrop.classList.remove("open"));
+ordersBackdrop.addEventListener("click", (e) => { if (e.target === ordersBackdrop) ordersBackdrop.classList.remove("open"); });
+
+/* ── 관리자: 전체 주문 · 상태/운송장 관리 ── */
+function renderAdmin(list) {
+  if (!list.length) {
+    adminBody.innerHTML = '<p class="empty-note">아직 들어온 주문이 없어요.</p>';
+    return;
+  }
+  adminBody.innerHTML = '<p class="admin-count">전체 주문 ' + list.length + '건 · 최신순</p>' +
+  '<div class="orders-list">' + list.map(o => {
+    const st = STATUSES.indexOf(o.status) >= 0 ? o.status : STATUSES[0];
+    return '<article class="order-card" data-order-id="' + esc(o.id) + '">' +
+      '<div class="oc-top"><div><span class="oc-no">' + esc(o.orderNo || o.id) + '</span><span class="oc-date">' + esc(fmtDate(o.createdAt)) + '</span></div>' +
+      '<span class="status-badge ' + STATUS_CLASS[st] + '" data-role="badge">' + esc(st) + '</span></div>' +
+      itemsHtml(o) + totalsHtml(o) +
+      '<div class="oc-meta">결제수단: ' + esc(o.payMethod || "-") + ' · 주문자: ' + esc(o.name || "-") + ' (' + esc(o.email || "-") + ')</div>' +
+      '<div class="admin-grid">' +
+        '<div class="admin-field"><label>주문 상태</label><select data-role="status">' +
+          STATUSES.map(s => '<option value="' + esc(s) + '"' + (s === st ? " selected" : "") + '>' + esc(s) + '</option>').join("") +
+        '</select></div>' +
+        '<div class="admin-field"><label>택배사</label><select data-role="carrier">' +
+          CARRIER_OPTIONS.map(c => '<option value="' + esc(c) + '"' + (c === (o.carrier || "") ? " selected" : "") + '>' + esc(c || "선택 안 함") + '</option>').join("") +
+        '</select></div>' +
+        '<div class="admin-field full"><label>운송장 번호</label><input data-role="tracking" type="text" inputmode="numeric" autocomplete="off" placeholder="숫자만 입력" value="' + esc(o.trackingNo || "") + '"></div>' +
+      '</div>' +
+      '<button class="admin-save" type="button" data-role="save">저장</button>' +
+    '</article>';
+  }).join("") + '</div>';
+}
+async function openAdmin() {
+  if (!isAdmin(currentUser)) return;
+  adminBackdrop.classList.add("open");
+  adminBody.innerHTML = '<p class="empty-note">전체 주문을 불러오는 중…</p>';
+  try {
+    const snap = await getDocs(collection(db, "orders"));
+    const list = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+    list.sort((a, b) => toMs(b.createdAt) - toMs(a.createdAt));
+    renderAdmin(list);
+  } catch (err) {
+    console.error("[Mac.] 전체 주문 불러오기 실패", err);
+    adminBody.innerHTML = '<p class="empty-note">주문을 불러오지 못했어요.<br>관리자 권한을 확인해 주세요.</p>';
+  }
+}
+adminBtn.addEventListener("click", openAdmin);
+$("aClose").addEventListener("click", () => adminBackdrop.classList.remove("open"));
+adminBackdrop.addEventListener("click", (e) => { if (e.target === adminBackdrop) adminBackdrop.classList.remove("open"); });
+
+adminBody.addEventListener("click", async (e) => {
+  const btn = e.target.closest ? e.target.closest('[data-role="save"]') : null;
+  if (!btn) return;
+  const card = btn.closest("[data-order-id]");
+  if (!card) return;
+  const id = card.getAttribute("data-order-id");
+  const status = card.querySelector('[data-role="status"]').value;
+  const carrier = card.querySelector('[data-role="carrier"]').value;
+  const trackingNo = card.querySelector('[data-role="tracking"]').value.trim();
+  if ((status === "발송 완료" || status === "배송 완료") && !trackingNo) {
+    toast("운송장 번호를 입력해 주세요");
+    card.querySelector('[data-role="tracking"]').focus();
+    return;
+  }
+  if (!carrier && trackingNo) { toast("택배사를 선택해 주세요"); return; }
+  btn.disabled = true;
+  btn.textContent = "저장 중…";
+  try {
+    await updateDoc(doc(db, "orders", id), { status: status, carrier: carrier, trackingNo: trackingNo, updatedAt: serverTimestamp() });
+    const badge = card.querySelector('[data-role="badge"]');
+    badge.className = "status-badge " + STATUS_CLASS[status];
+    badge.textContent = status;
+    btn.textContent = "저장됨 ✓";
+    toast("주문 상태를 업데이트했어요");
+    setTimeout(() => { btn.textContent = "저장"; btn.disabled = false; }, 1400);
+  } catch (err) {
+    console.error("[Mac.] 주문 업데이트 실패", err);
+    btn.disabled = false;
+    btn.textContent = "저장";
+    toast("저장에 실패했어요. 잠시 후 다시 시도해 주세요");
+  }
+});
+
+/* ── 운송장 번호 복사 ── */
+document.addEventListener("click", async (e) => {
+  const btn = e.target.closest ? e.target.closest("[data-copy]") : null;
+  if (!btn) return;
+  const text = btn.getAttribute("data-copy") || "";
+  if (!text) return;
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("no clipboard");
+    await navigator.clipboard.writeText(text);
+    toast("운송장 번호를 복사했어요");
+  } catch (err) {
+    toast("운송장 번호: " + text);
+  }
+});
 </script>
 </body>
 </html>
