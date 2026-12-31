@@ -23,6 +23,8 @@
     --badge-bg: #1d1d1f;
     --badge-ink: #ffffff;
     --shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+    --limit-ok: #0071e3;
+    --limit-hot: #d92d20;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -40,6 +42,8 @@
       --badge-bg: #f5f5f7;
       --badge-ink: #000000;
       --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      --limit-ok: #2997ff;
+      --limit-hot: #ff6b6b;
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -293,6 +297,79 @@
     cursor: pointer;
   }
   .p-add:active { background: var(--accent-fill-press); transform: scale(0.96); }
+  .p-add.soldout, .p-add[aria-disabled="true"] { background: var(--pill); color: var(--muted); cursor: default; transform: none; }
+
+  /* Limited stock counter + meter (Mac. Bit 10개 한정) */
+  .limit-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .limit-badge.ok {
+    color: var(--limit-ok);
+    background: color-mix(in srgb, var(--limit-ok) 11%, var(--card));
+    border-color: color-mix(in srgb, var(--limit-ok) 26%, transparent);
+  }
+  .limit-badge.hot,
+  .limit-badge.soldout {
+    color: var(--limit-hot);
+    background: color-mix(in srgb, var(--limit-hot) 12%, var(--card));
+    border-color: color-mix(in srgb, var(--limit-hot) 32%, transparent);
+  }
+  .thumb .limit-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    padding: 7px 11px;
+    font-size: 12.5px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .limit-meter { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+  .limit-meter-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .limit-meter-cap { font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: -0.01em; }
+  .limit-meter-note { font-size: 11.5px; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .limit-meter.hot .limit-meter-note, .limit-meter.soldout .limit-meter-note { color: var(--limit-hot); }
+  .limit-track {
+    height: 5px;
+    border-radius: 999px;
+    background: var(--bg-sub);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .limit-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: var(--limit-ok);
+    transition: width .35s ease;
+  }
+  .limit-meter.hot .limit-fill, .limit-meter.soldout .limit-fill { background: var(--limit-hot); }
+  .limit-block {
+    margin-top: 14px;
+    padding: 12px 14px 13px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--bg-sub);
+  }
+  .limit-block.hot, .limit-block.soldout {
+    border-color: color-mix(in srgb, var(--limit-hot) 34%, var(--line));
+    background: color-mix(in srgb, var(--limit-hot) 7%, var(--card));
+  }
+  .limit-block.hot .limit-fill, .limit-block.soldout .limit-fill { background: var(--limit-hot); }
+  .limit-block.hot .limit-meter-note, .limit-block.soldout .limit-meter-note { color: var(--limit-hot); }
+  .limit-block .limit-track { margin-top: 9px; background: var(--card); }
 
   /* Info strip */
   .info-strip {
@@ -461,6 +538,7 @@
     font-weight: 600;
     cursor: pointer;
   }
+  .qty-btn:disabled { opacity: .35; cursor: default; }
   .primary-btn {
     width: 100%;
     min-height: 50px;
@@ -474,6 +552,7 @@
     cursor: pointer;
   }
   .primary-btn:active { background: var(--accent-fill-press); transform: scale(0.99); }
+  .primary-btn:disabled { background: var(--pill); color: var(--muted); cursor: default; transform: none; }
   .secondary-btn {
     width: 100%;
     min-height: 46px;
@@ -1435,6 +1514,66 @@
     .admin-page { padding: 20px 16px 32px; }
     .astat-num { font-size: 24px; }
   }
+
+  /* Mac. Bit 한정 판매 수량 카드 (관리자 · 주문 관리 탭 상단) */
+  .stock-card {
+    margin: 0 0 16px;
+    padding: 16px 18px 14px;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: var(--bg-sub);
+  }
+  .stock-card.hot, .stock-card.soldout {
+    border-color: color-mix(in srgb, var(--limit-hot) 34%, var(--line));
+    background: color-mix(in srgb, var(--limit-hot) 6%, var(--bg-sub));
+  }
+  .stock-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .stock-card-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+  .stock-card-sub { margin-top: 4px; font-size: 12px; line-height: 1.5; color: var(--muted); }
+  .stock-card-sub strong { color: var(--ink); font-weight: 700; }
+  .stock-card .limit-badge { flex: 0 0 auto; }
+  .stock-card .limit-track { margin-top: 12px; background: var(--card); }
+  .stock-card.hot .limit-fill, .stock-card.soldout .limit-fill { background: var(--limit-hot); }
+  .stock-ctl { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .stock-step {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 auto;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .stock-step:active { transform: scale(0.96); }
+  .stock-step:disabled { opacity: .4; cursor: default; }
+  .stock-input {
+    width: 72px;
+    height: 44px;
+    padding: 0 8px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 800;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .stock-total { font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .admin-save.stock-save {
+    flex: 1 1 110px;
+    width: auto;
+    margin-top: 0;
+    min-height: 44px;
+    border-radius: 12px;
+  }
+  .stock-note { margin: 10px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+  @media (max-width: 430px) {
+    .stock-save { flex-basis: 100%; }
+  }
 </style>
 </head>
 <body>
@@ -1557,6 +1696,24 @@
   </div>
 
   <div class="admin-panel" id="adminOrdersPanel" role="tabpanel" aria-labelledby="atabOrders">
+    <div class="stock-card ok" id="adminStockCard" aria-label="Mac. Bit 한정 판매 수량 관리">
+      <div class="stock-card-head">
+        <div>
+          <div class="stock-card-title">Mac. Bit 한정 판매 수량</div>
+          <div class="stock-card-sub">스토어 상품 카드에 <strong>팔린 개수 / 10</strong>으로 표시돼요. 잔여 3개 이하부터 빨간색 강조, 10/10이면 품절로 바뀝니다.</div>
+        </div>
+        <span class="limit-badge ok" id="adminStockBadge">한정 0/10</span>
+      </div>
+      <div class="limit-track" aria-hidden="true"><div class="limit-fill" id="adminStockFill"></div></div>
+      <div class="stock-ctl">
+        <button class="stock-step" id="stockMinusBtn" type="button" aria-label="1개 줄이기">−</button>
+        <input class="stock-input" id="stockSoldInput" type="number" inputmode="numeric" min="0" max="10" step="1" value="0" aria-label="Mac. Bit 팔린 개수">
+        <span class="stock-total">/ 10개</span>
+        <button class="stock-step" id="stockPlusBtn" type="button" aria-label="1개 늘리기">+</button>
+        <button class="admin-save stock-save" id="stockSaveBtn" type="button">저장</button>
+      </div>
+      <p class="stock-note">✓ 주문 확인 버튼을 누르면 그 주문의 Mac. Bit 수량만큼 자동으로 더해져요. (최대 10개)</p>
+    </div>
     <div id="adminOrdersBody"><p class="empty-note">전체 주문을 불러오는 중…</p></div>
   </div>
 
@@ -1583,6 +1740,13 @@
       <div class="colors" id="dColors"></div>
     </div>
     <div class="fixed-spec" id="dFixedSpec" hidden></div>
+    <div class="limit-block" id="dStock" hidden>
+      <div class="limit-meter-row">
+        <span class="limit-badge ok" id="dStockBadge">한정 0/10</span>
+        <span class="limit-meter-note" id="dStockNote">1st Batch · 10개 한정</span>
+      </div>
+      <div class="limit-track"><div class="limit-fill" id="dStockFill"></div></div>
+    </div>
     <div class="qty-row">
       <div class="qty-box">
         <button class="qty-btn" id="dMinus" type="button">−</button>
@@ -1772,6 +1936,47 @@
   let currentColor = "";
   let currentQty = 1;
 
+  // Mac. Bit 10개 한정 판매 수량. Firebase(public/stock)를 읽기 전까지는 0/10으로 시작합니다.
+  const QTY_HARD_MAX = 20;
+  const MACBIT_LIMIT_DEFAULT = 10;
+  let stockState = { sold: 0, limit: MACBIT_LIMIT_DEFAULT };
+
+  function clampStock(sold, limit) {
+    let lim = Number(limit);
+    if (!isFinite(lim) || lim <= 0) lim = MACBIT_LIMIT_DEFAULT;
+    lim = Math.floor(lim);
+    let s = Number(sold);
+    if (!isFinite(s)) s = 0;
+    s = Math.max(0, Math.min(lim, Math.floor(s)));
+    return { sold: s, limit: lim };
+  }
+  function stockInfo(p) {
+    if (!p || p.id !== "macbit") return null;
+    const limit = stockState.limit;
+    const sold = stockState.sold;
+    const remaining = Math.max(0, limit - sold);
+    return {
+      sold: sold,
+      limit: limit,
+      remaining: remaining,
+      hot: remaining <= 3 && remaining > 0,
+      soldout: remaining <= 0,
+      pct: limit > 0 ? Math.min(100, Math.round((sold / limit) * 100)) : 0
+    };
+  }
+  function stockTone(si) { return si.soldout ? "soldout" : (si.hot ? "hot" : "ok"); }
+  function stockBadgeText(si) {
+    if (si.soldout) return "품절 " + si.limit + "/" + si.limit;
+    if (si.hot) return "한정 " + si.sold + "/" + si.limit + " · " + si.remaining + "개 남음";
+    return "한정 " + si.sold + "/" + si.limit;
+  }
+  function cartQtyOf(id, color) {
+    try {
+      const old = JSON.parse(localStorage.getItem(cartKey(id, color)));
+      return (old && Number(old.qty) > 0) ? Math.floor(Number(old.qty)) : 0;
+    } catch (e) { return 0; }
+  }
+
   function fmt(n) { return n.toLocaleString("ko-KR") + "원"; }
   function colorOptions(p) { return (p && Array.isArray(p.colors)) ? p.colors : []; }
   function defaultColor(p) {
@@ -1848,24 +2053,38 @@
     list.forEach(p => {
       const el = document.createElement("article");
       el.className = "product";
+      const si = stockInfo(p);
+      const tone = si ? stockTone(si) : "";
       el.innerHTML = `
         <div class="thumb">
           ${p.img
             ? `<img src="${p.img}" alt="${p.name}">`
             : `<div class="thumb-custom"><div class="big">STL → Real</div><div class="sub">뱀부랩 A1 mini 출력대행</div></div>`
           }
+          ${si ? `<span class="limit-badge ${tone}" data-role="limit-badge">${stockBadgeText(si)}</span>` : ""}
         </div>
         <div class="p-body">
           <div class="p-tag">${p.tag}</div>
           <h3 class="p-name">${p.name}</h3>
           <p class="p-desc">${p.desc}</p>
+          ${si ? `<div class="limit-meter ${tone}" data-role="limit-meter" aria-label="한정판 판매 현황 ${si.sold}/${si.limit}">
+            <div class="limit-track"><div class="limit-fill" style="width:${si.pct}%"></div></div>
+            <div class="limit-meter-row">
+              <span class="limit-meter-cap">1st Batch · ${si.limit}개 한정</span>
+              <span class="limit-meter-note">${si.sold}/${si.limit}</span>
+            </div>
+          </div>` : ""}
           <div class="p-foot">
             <span class="p-price">${fmt(p.price)}</span>
-            <button class="p-add" type="button">선택하기</button>
+            <button class="p-add${si && si.soldout ? " soldout" : ""}" type="button"${si && si.soldout ? ' aria-disabled="true"' : ""}>${si && si.soldout ? "품절" : "선택하기"}</button>
           </div>
         </div>
       `;
-      el.addEventListener("click", () => openDetail(p));
+      el.addEventListener("click", () => {
+        const cur = stockInfo(p);
+        if (cur && cur.soldout) showToast("품절된 상품이에요 · Mac. Bit 10개 한정판이 모두 팔렸어요");
+        openDetail(p);
+      });
       grid.appendChild(el);
     });
   }
@@ -1880,6 +2099,13 @@
   const dFixedSpec = document.getElementById("dFixedSpec");
   const dQty = document.getElementById("dQty");
   const dTotal = document.getElementById("dTotal");
+  const dStock = document.getElementById("dStock");
+  const dStockBadge = document.getElementById("dStockBadge");
+  const dStockNote = document.getElementById("dStockNote");
+  const dStockFill = document.getElementById("dStockFill");
+  const dAddBtn = document.getElementById("dAddBtn");
+  const dMinusBtn = document.getElementById("dMinus");
+  const dPlusBtn = document.getElementById("dPlus");
 
   function openDetail(p) {
     currentProd = p;
@@ -1929,39 +2155,128 @@
     });
   }
 
-  function updateDetailQty() {
-    dQty.textContent = String(currentQty);
-    dTotal.textContent = fmt(currentProd.price * currentQty);
+  // 남은 수량에서 장바구니에 이미 담긴 개수를 뺀, 이번에 더 담을 수 있는 최대 수량
+  function detailMaxAdd(si) {
+    if (!si) return QTY_HARD_MAX;
+    const inCart = cartQtyOf(currentProd.id, currentColor);
+    return Math.max(0, Math.min(QTY_HARD_MAX, si.remaining - inCart));
   }
 
-  document.getElementById("dMinus").addEventListener("click", () => {
+  function renderDetailStock(si) {
+    if (!si) {
+      dStock.hidden = true;
+      dAddBtn.disabled = false;
+      dAddBtn.classList.remove("soldout");
+      dAddBtn.textContent = "장바구니 담기";
+      dPlusBtn.disabled = currentQty >= QTY_HARD_MAX;
+      dMinusBtn.disabled = currentQty <= 1;
+      return;
+    }
+    const tone = stockTone(si);
+    const maxAdd = detailMaxAdd(si);
+    dStock.hidden = false;
+    dStock.className = "limit-block " + tone;
+    dStockBadge.className = "limit-badge " + tone;
+    dStockBadge.textContent = stockBadgeText(si);
+    dStockNote.textContent = "1st Batch · " + si.limit + "개 한정";
+    dStockFill.style.width = si.pct + "%";
+    if (si.soldout) {
+      dAddBtn.disabled = true;
+      dAddBtn.classList.add("soldout");
+      dAddBtn.textContent = "품절되었습니다";
+      dPlusBtn.disabled = true;
+      dMinusBtn.disabled = true;
+    } else if (maxAdd <= 0) {
+      dAddBtn.disabled = true;
+      dAddBtn.classList.add("soldout");
+      dAddBtn.textContent = "남은 수량 모두 장바구니에 담았어요";
+      dPlusBtn.disabled = true;
+      dMinusBtn.disabled = true;
+    } else {
+      dAddBtn.disabled = false;
+      dAddBtn.classList.remove("soldout");
+      dAddBtn.textContent = "장바구니 담기";
+      dPlusBtn.disabled = currentQty >= maxAdd;
+      dMinusBtn.disabled = currentQty <= 1;
+    }
+  }
+
+  function updateDetailQty() {
+    const si = stockInfo(currentProd);
+    if (si) {
+      if (si.soldout) {
+        currentQty = 1;
+        dQty.textContent = "0";
+        dTotal.textContent = "품절";
+      } else {
+        const maxAdd = detailMaxAdd(si);
+        if (maxAdd >= 1 && currentQty > maxAdd) currentQty = maxAdd;
+        if (currentQty < 1) currentQty = 1;
+        dQty.textContent = String(currentQty);
+        dTotal.textContent = fmt(currentProd.price * currentQty);
+      }
+    } else {
+      if (currentQty > QTY_HARD_MAX) currentQty = QTY_HARD_MAX;
+      dQty.textContent = String(currentQty);
+      dTotal.textContent = fmt(currentProd.price * currentQty);
+    }
+    renderDetailStock(si);
+  }
+
+  dMinusBtn.addEventListener("click", () => {
     if (currentQty > 1) { currentQty--; updateDetailQty(); }
   });
-  document.getElementById("dPlus").addEventListener("click", () => {
-    if (currentQty < 20) { currentQty++; updateDetailQty(); }
+  dPlusBtn.addEventListener("click", () => {
+    const si = stockInfo(currentProd);
+    if (si) {
+      if (si.soldout) { showToast("품절된 상품이에요"); return; }
+      const maxAdd = detailMaxAdd(si);
+      if (currentQty >= maxAdd) {
+        const inCart = cartQtyOf(currentProd.id, currentColor);
+        showToast(inCart > 0
+          ? "장바구니에 " + inCart + "개가 있어 최대 " + maxAdd + "개 더 담을 수 있어요"
+          : "남은 수량은 " + si.remaining + "개예요");
+        return;
+      }
+      currentQty++;
+      updateDetailQty();
+      return;
+    }
+    if (currentQty < QTY_HARD_MAX) { currentQty++; updateDetailQty(); }
   });
   document.getElementById("dClose").addEventListener("click", () => detailBackdrop.classList.remove("open"));
   detailBackdrop.addEventListener("click", (e) => {
     if (e.target === detailBackdrop) detailBackdrop.classList.remove("open");
   });
 
-  document.getElementById("dAddBtn").addEventListener("click", () => {
+  dAddBtn.addEventListener("click", () => {
+    if (!currentProd) return;
+    const si = stockInfo(currentProd);
+    let addQty = currentQty;
+    let clamped = false;
+    if (si) {
+      if (si.soldout) { showToast("품절된 상품이에요"); updateDetailQty(); return; }
+      const inCart = cartQtyOf(currentProd.id, currentColor);
+      const allow = Math.max(0, si.remaining - inCart);
+      if (allow <= 0) {
+        showToast("남은 수량 " + si.remaining + "개가 이미 장바구니에 있어요");
+        updateDetailQty();
+        return;
+      }
+      if (addQty > allow) { addQty = allow; clamped = true; }
+    }
     const key = cartKey(currentProd.id, currentColor);
-    let prevQty = 0;
-    try {
-      const old = JSON.parse(localStorage.getItem(key));
-      if (old && old.qty) prevQty = old.qty;
-    } catch (e) {}
+    const prevQty = cartQtyOf(currentProd.id, currentColor);
     localStorage.setItem(key, JSON.stringify({
       id: currentProd.id,
       name: currentProd.name,
       color: currentColor,
       price: currentProd.price,
-      qty: prevQty + currentQty
+      qty: prevQty + addQty
     }));
     updateCartBadge();
     detailBackdrop.classList.remove("open");
-    showToast("장바구니에 담았어요!");
+    showToast(clamped ? "남은 수량이 " + si.remaining + "개라 " + addQty + "개만 담았어요" : "장바구니에 담았어요!");
   });
 
   // Cart modal
@@ -2382,8 +2697,18 @@
     navOpenBadge.style.display = "inline-flex";
   }
 
+  // Firebase(public/stock)에서 읽은 한정 판매 수량을 스토어 UI에 반영합니다.
+  function setStock(sold, limit) {
+    stockState = clampStock(sold, limit);
+    renderGrid();
+    if (detailBackdrop.classList.contains("open") && currentProd && currentProd.id === "macbit") {
+      updateDetailQty();
+    }
+  }
+  function getStock() { return { sold: stockState.sold, limit: stockState.limit }; }
+
   // Expose store helpers for the Firebase (auth/orders) module below
-  window.MacStore = { getCartItems, fmt, buildOrderText, refreshOrderText, showToast, revealInSheet, hideLaunchGate, enterStoreGate };
+  window.MacStore = { getCartItems, fmt, buildOrderText, refreshOrderText, showToast, revealInSheet, hideLaunchGate, enterStoreGate, setStock, getStock };
 })();
 </script>
 
@@ -2395,7 +2720,8 @@ import {
   signOut, onAuthStateChanged, setPersistence, browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {
-  getFirestore, collection, addDoc, doc, updateDoc, deleteDoc, getDocs, query, where, serverTimestamp
+  getFirestore, collection, addDoc, doc, updateDoc, deleteDoc, getDocs, query, where, serverTimestamp,
+  getDoc, setDoc
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -2431,6 +2757,8 @@ const CARRIERS = {
 };
 const CARRIER_OPTIONS = ["", "CU반값택배", "GS반값택배", "CJ대한통운", "우체국택배", "기타"];
 const SAVE_LABEL = "이 주문 기록하기 (주문내역에 저장)";
+const MACBIT_LIMIT = 10;
+const STOCK_LOW_LEFT = 3;
 
 const $ = (id) => document.getElementById(id);
 const store = window.MacStore || {};
@@ -2631,6 +2959,8 @@ if (auth) {
   });
   onAuthStateChanged(auth, (user) => { renderAuthUI(user); });
 }
+// 손님도 비로그인 상태로 공개 한정 수량(public/stock)을 읽어 0/10~10/10을 표시합니다.
+loadPublicStock();
 loginBtn.addEventListener("click", () => { signInWithGoogle(); });
 logoutBtn.addEventListener("click", async () => {
   if (!auth) return;
@@ -2803,6 +3133,84 @@ function updateAdminStats() {
   $("statShipped").textContent = adminOrdersOk ? String(adminOrders.filter(o => o.status === "발송 완료").length) : "–";
 }
 
+/* ── Mac. Bit 10개 한정 판매 수량 (Firestore: public/stock) ── */
+const stockState = { sold: 0, loaded: false, ok: false };
+
+function clampStockSold(n) {
+  const v = Number(n);
+  if (!isFinite(v)) return 0;
+  return Math.max(0, Math.min(MACBIT_LIMIT, Math.floor(v)));
+}
+function stockToneBySold(sold) {
+  const remaining = MACBIT_LIMIT - sold;
+  return remaining <= 0 ? "soldout" : (remaining <= STOCK_LOW_LEFT ? "hot" : "ok");
+}
+function stockBadgeBySold(sold) {
+  const remaining = MACBIT_LIMIT - sold;
+  if (remaining <= 0) return "품절 " + MACBIT_LIMIT + "/" + MACBIT_LIMIT;
+  if (remaining <= STOCK_LOW_LEFT) return "한정 " + sold + "/" + MACBIT_LIMIT + " · " + remaining + "개 남음";
+  return "한정 " + sold + "/" + MACBIT_LIMIT;
+}
+function macbitQtyOf(order) {
+  const items = (order && Array.isArray(order.items)) ? order.items : [];
+  return items.reduce((sum, it) => {
+    if (!it) return sum;
+    const isMacbit = it.id === "macbit" || /^Mac\. Bit/i.test(String(it.name || ""));
+    if (!isMacbit) return sum;
+    const q = Math.floor(Number(it.qty) || 0);
+    return sum + (q > 0 ? q : 0);
+  }, 0);
+}
+function applyStockToStore() {
+  if (store.setStock) store.setStock(stockState.sold, MACBIT_LIMIT);
+}
+function renderAdminStockPreview(sold) {
+  const s = clampStockSold(sold);
+  const badge = $("adminStockBadge");
+  const fill = $("adminStockFill");
+  const card = $("adminStockCard");
+  const minus = $("stockMinusBtn");
+  const plus = $("stockPlusBtn");
+  const tone = stockToneBySold(s);
+  if (badge) {
+    badge.className = "limit-badge " + tone;
+    badge.textContent = stockBadgeBySold(s);
+  }
+  if (fill) fill.style.width = Math.round((s / MACBIT_LIMIT) * 100) + "%";
+  if (card) {
+    card.classList.remove("ok", "hot", "soldout");
+    card.classList.add(tone);
+  }
+  if (minus) minus.disabled = s <= 0;
+  if (plus) plus.disabled = s >= MACBIT_LIMIT;
+}
+function syncAdminStockInput(sold) {
+  const s = clampStockSold(sold);
+  const input = $("stockSoldInput");
+  if (input) input.value = String(s);
+  renderAdminStockPreview(s);
+}
+function readAdminStockInput() {
+  const input = $("stockSoldInput");
+  return clampStockSold(input && input.value !== "" ? input.value : 0);
+}
+async function loadPublicStock() {
+  if (!db) { renderAdminStockPreview(stockState.sold); return; }
+  try {
+    const snap = await getDoc(doc(db, "public", "stock"));
+    const data = (snap && typeof snap.exists === "function" && snap.exists()) ? (snap.data() || {}) : {};
+    stockState.sold = clampStockSold(data.macbitSold);
+    stockState.loaded = true;
+    stockState.ok = true;
+  } catch (err) {
+    // 보안 규칙 게시 전이거나 오프라인: 조용히 기본값 0/10 유지 (콘솔/UI 오류 없음)
+    if (!stockState.loaded) stockState.sold = 0;
+    stockState.ok = false;
+  }
+  applyStockToStore();
+  syncAdminStockInput(stockState.sold);
+}
+
 function confirmSlotHtml(st) {
   if (st === STATUSES[0]) {
     return '<button class="confirm-btn" type="button" data-role="confirm">' + CONFIRM_LABEL + '</button>';
@@ -2919,7 +3327,8 @@ async function loadAdminData(showLoading) {
   }
   const results = await Promise.allSettled([
     getDocs(collection(db, "orders")),
-    getDocs(collection(db, "inquiries"))
+    getDocs(collection(db, "inquiries")),
+    getDoc(doc(db, "public", "stock"))
   ]);
   if (results[0].status === "fulfilled") {
     adminOrdersOk = true;
@@ -2938,6 +3347,15 @@ async function loadAdminData(showLoading) {
     adminInquiries = [];
     console.error("[Mac.] 전체 문의 불러오기 실패", results[1].reason);
   }
+  if (results[2] && results[2].status === "fulfilled") {
+    const snap = results[2].value;
+    stockState.sold = (snap && typeof snap.exists === "function" && snap.exists())
+      ? clampStockSold((snap.data() || {}).macbitSold) : 0;
+    stockState.loaded = true;
+    stockState.ok = true;
+    applyStockToStore();
+  }
+  syncAdminStockInput(stockState.sold);
   adminLoading = false;
   adminRefreshBtn.disabled = false;
   adminRefreshBtn.textContent = "새로고침";
@@ -2957,6 +3375,62 @@ function switchAdminTab(tab) {
 }
 Array.from(document.querySelectorAll(".atab")).forEach(t => t.addEventListener("click", () => switchAdminTab(t.dataset.atab)));
 adminRefreshBtn.addEventListener("click", () => loadAdminData(false));
+
+/* ── 관리자: Mac. Bit 한정 판매 수량 컨트롤 ── */
+const stockSoldInput = $("stockSoldInput");
+const stockMinusBtn = $("stockMinusBtn");
+const stockPlusBtn = $("stockPlusBtn");
+const stockSaveBtn = $("stockSaveBtn");
+if (stockMinusBtn) stockMinusBtn.addEventListener("click", () => {
+  const next = clampStockSold(readAdminStockInput() - 1);
+  if (stockSoldInput) stockSoldInput.value = String(next);
+  renderAdminStockPreview(next);
+});
+if (stockPlusBtn) stockPlusBtn.addEventListener("click", () => {
+  const next = clampStockSold(readAdminStockInput() + 1);
+  if (stockSoldInput) stockSoldInput.value = String(next);
+  renderAdminStockPreview(next);
+});
+if (stockSoldInput) {
+  stockSoldInput.addEventListener("input", () => {
+    renderAdminStockPreview(stockSoldInput.value === "" ? 0 : stockSoldInput.value);
+  });
+  stockSoldInput.addEventListener("blur", () => {
+    const v = readAdminStockInput();
+    stockSoldInput.value = String(v);
+    renderAdminStockPreview(v);
+  });
+}
+if (stockSaveBtn) stockSaveBtn.addEventListener("click", async () => {
+  if (stockSaveBtn.disabled) return;
+  if (!isAdmin(currentUser)) { toast("관리자만 저장할 수 있어요"); return; }
+  if (!db) { toast("지금은 저장할 수 없어요. 잠시 후 다시 시도해 주세요"); return; }
+  const v = readAdminStockInput();
+  if (stockSoldInput) stockSoldInput.value = String(v);
+  stockSaveBtn.disabled = true;
+  stockSaveBtn.textContent = "저장 중…";
+  try {
+    await setDoc(doc(db, "public", "stock"), {
+      macbitSold: v,
+      macbitLimit: MACBIT_LIMIT,
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+    stockState.sold = v;
+    stockState.loaded = true;
+    stockState.ok = true;
+    applyStockToStore();
+    syncAdminStockInput(v);
+    renderAdminStockPreview(v);
+    toast("한정 판매 수량을 " + v + "/" + MACBIT_LIMIT + "으로 저장했어요");
+  } catch (err) {
+    console.error("[Mac.] 한정 판매 수량 저장 실패", err);
+    toast("한정 판매 수량 저장에 실패했어요. 잠시 후 다시 시도해 주세요");
+  } finally {
+    stockSaveBtn.disabled = false;
+    stockSaveBtn.textContent = "저장";
+  }
+});
+renderAdminStockPreview(stockState.sold);
 viewToggleBtn.addEventListener("click", () => {
   if (!isAdmin(currentUser)) return;
   setAdminView(!adminViewActive);
@@ -3050,7 +3524,37 @@ async function handleConfirmOrder(btn) {
     const slot = card.querySelector('[data-role="confirm-slot"]');
     if (slot) slot.innerHTML = confirmSlotHtml(STATUS_CONFIRMED);
     updateAdminStats();
-    toast("주문 확인을 눌러 드렸어요 · " + label);
+    // Mac. Bit 주문이면 한정 판매 수량(public/stock)도 자동으로 올립니다. (최대 10개)
+    let stockMsg = "";
+    const macbitQty = macbitQtyOf(order);
+    if (macbitQty > 0) {
+      try {
+        let currentSold = stockState.sold;
+        try {
+          const snap = await getDoc(doc(db, "public", "stock"));
+          currentSold = (snap && typeof snap.exists === "function" && snap.exists())
+            ? clampStockSold((snap.data() || {}).macbitSold) : 0;
+        } catch (readErr) {
+          currentSold = stockState.sold;
+        }
+        const nextSold = clampStockSold(currentSold + macbitQty);
+        await setDoc(doc(db, "public", "stock"), {
+          macbitSold: nextSold,
+          macbitLimit: MACBIT_LIMIT,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        stockState.sold = nextSold;
+        stockState.loaded = true;
+        stockState.ok = true;
+        applyStockToStore();
+        syncAdminStockInput(nextSold);
+        stockMsg = " · 한정 수량 " + nextSold + "/" + MACBIT_LIMIT;
+      } catch (stockErr) {
+        console.error("[Mac.] 한정 수량 자동 반영 실패", stockErr);
+        stockMsg = " · 한정 수량은 직접 확인해 주세요";
+      }
+    }
+    toast("주문 확인을 눌러 드렸어요 · " + label + stockMsg);
   } catch (err) {
     console.error("[Mac.] 주문 확인 처리 실패", err);
     btn.disabled = false;
