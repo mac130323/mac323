@@ -532,6 +532,166 @@
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+  /* Payment methods */
+  .pay-panel {
+    display: none;
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: var(--bg-sub);
+  }
+  .pay-panel.open { display: block; animation: payIn .26s cubic-bezier(.22,1,.36,1); }
+  @keyframes payIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  .pay-title {
+    margin: 0 4px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .pay-opt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 58px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .12s ease, border-color .14s ease;
+  }
+  .pay-opt:active { transform: scale(0.985); }
+  .pay-opt.active { border-color: var(--accent); }
+  .pay-opt + .pay-opt, .bank-panel + .pay-opt { margin-top: 8px; }
+  .pay-ico {
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: color-mix(in srgb, var(--accent) 12%, var(--card));
+    color: var(--accent);
+  }
+  .pay-txt {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .pay-txt strong {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .pay-txt span {
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .pay-arrow {
+    flex: 0 0 auto;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 600;
+    transition: transform .2s ease;
+  }
+  .pay-opt.active .pay-arrow.toggle { transform: rotate(180deg); }
+  .bank-panel {
+    display: none;
+    margin-top: 8px;
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+    background: var(--card);
+  }
+  .bank-panel.open { display: block; animation: payIn .24s cubic-bezier(.22,1,.36,1); }
+  .bank-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .bank-row + .bank-row {
+    margin-top: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .bank-label {
+    flex: 0 0 62px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .bank-val {
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .bank-account {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg-sub);
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-align: left;
+    -webkit-user-select: all;
+    user-select: all;
+  }
+  .copy-chip {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .copy-chip:active { background: var(--accent-press); transform: scale(0.96); }
+  .bank-amount {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .bank-amount span {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .bank-amount strong {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .bank-note {
+    margin: 10px 0 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--bg-sub);
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
   /* Launch Countdown & Reveal Gate */
   .launch-gate {
     position: fixed;
@@ -877,7 +1037,7 @@
   <section class="info-strip">
     <div class="info-card">
       <strong>주문 방법</strong>
-      <span>원하는 옵션 선택 → 장바구니에서 주문서 복사 → 번개장터·인스타 DM으로 전송하면 바로 제작 시작!</span>
+      <span>원하는 옵션 선택 → 장바구니에서 결제 방법(DM·계좌이체·번개장터) 선택 → 주문서 전송하면 바로 제작 시작!</span>
     </div>
     <div class="info-card">
       <strong>배송 안내</strong>
@@ -929,8 +1089,56 @@
     </div>
     <div id="cartList"></div>
     <div id="cartSummary"></div>
+
+    <button class="primary-btn" id="payBtn" type="button">결제하기</button>
+
+    <div class="pay-panel" id="payPanel" aria-label="결제 방법 선택">
+      <div class="pay-title">결제 방법을 선택해 주세요</div>
+
+      <a class="pay-opt" href="https://www.instagram.com/brand._mac/" target="_blank" rel="noopener noreferrer">
+        <span class="pay-ico" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7A8.38 8.38 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.38 8.38 0 0 1 21 11.5z"/></svg>
+        </span>
+        <span class="pay-txt"><strong>DM 결제 (인스타)</strong><span>@brand._mac로 주문서를 보내 주세요</span></span>
+        <span class="pay-arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <button class="pay-opt" id="bankToggle" type="button" aria-expanded="false" aria-controls="bankPanel">
+        <span class="pay-ico" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        </span>
+        <span class="pay-txt"><strong>계좌이체 결제</strong><span>토스뱅크 계좌로 바로 입금</span></span>
+        <span class="pay-arrow toggle" aria-hidden="true">⌄</span>
+      </button>
+
+      <div class="bank-panel" id="bankPanel">
+        <div class="bank-row">
+          <span class="bank-label">은행</span>
+          <span class="bank-val">토스뱅크</span>
+        </div>
+        <div class="bank-row">
+          <span class="bank-label">계좌번호</span>
+          <input class="bank-account" id="bankAccount" type="text" readonly value="1908-1365-9358" inputmode="numeric" aria-label="입금 계좌번호">
+          <button class="copy-chip" id="bankCopyBtn" type="button">복사</button>
+        </div>
+        <div class="bank-amount">
+          <span>입금 금액</span>
+          <strong id="bankAmount">0원</strong>
+        </div>
+        <p class="bank-note">입금 후 인스타 DM으로 성함/배송 정보 남겨 주세요.</p>
+      </div>
+
+      <a class="pay-opt" href="https://go.bgzt.shop/4opmtq9" target="_blank" rel="noopener noreferrer">
+        <span class="pay-ico" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </span>
+        <span class="pay-txt"><strong>번개장터 (번개페이) 결제</strong><span>번개장터에서 안전 결제 · 주문서를 함께 보내 주세요</span></span>
+        <span class="pay-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+
     <textarea class="order-box" id="orderPreview" rows="4" readonly style="display:none"></textarea>
-    <button class="primary-btn" id="copyOrderBtn" type="button">주문서 만들기 (길게 눌러 복사)</button>
+    <button class="secondary-btn" id="copyOrderBtn" type="button">주문서 만들기 (길게 눌러 복사)</button>
     <button class="secondary-btn" id="clearCartBtn" type="button">장바구니 비우기</button>
   </div>
 </div>
@@ -1114,6 +1322,36 @@
   const cartList = document.getElementById("cartList");
   const cartSummary = document.getElementById("cartSummary");
   const orderPreview = document.getElementById("orderPreview");
+  const payBtn = document.getElementById("payBtn");
+  const payPanel = document.getElementById("payPanel");
+  const bankToggle = document.getElementById("bankToggle");
+  const bankPanel = document.getElementById("bankPanel");
+  const bankAmount = document.getElementById("bankAmount");
+  const bankAccount = document.getElementById("bankAccount");
+  const bankCopyBtn = document.getElementById("bankCopyBtn");
+
+  function setBankPanel(open) {
+    bankPanel.classList.toggle("open", open);
+    bankToggle.classList.toggle("active", open);
+    bankToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function setPayPanel(open) {
+    payPanel.classList.toggle("open", open);
+    if (!open) setBankPanel(false);
+  }
+
+  function updateBankAmount() {
+    const items = getCartItems();
+    const sub = items.reduce((s, it) => s + it.price * it.qty, 0);
+    const ship = sub >= 30000 || sub === 0 ? 0 : 3000;
+    bankAmount.textContent = fmt(sub + ship);
+  }
+
+  function closeCart() {
+    cartBackdrop.classList.remove("open");
+    setPayPanel(false);
+  }
 
   function buildOrderText(items) {
     const sub = items.reduce((s, it) => s + it.price * it.qty, 0);
@@ -1134,8 +1372,13 @@
       cartList.innerHTML = `<p style="text-align:center;color:var(--muted);padding:28px 0">장바구니가 비어 있어요.</p>`;
       cartSummary.innerHTML = "";
       orderPreview.style.display = "none";
+      payBtn.style.display = "none";
+      setPayPanel(false);
+      updateBankAmount();
       return;
     }
+    payBtn.style.display = "";
+    updateBankAmount();
     cartList.innerHTML = "";
     items.forEach(it => {
       const row = document.createElement("div");
@@ -1172,9 +1415,47 @@
     renderCart();
     cartBackdrop.classList.add("open");
   });
-  document.getElementById("cClose").addEventListener("click", () => cartBackdrop.classList.remove("open"));
+  document.getElementById("cClose").addEventListener("click", closeCart);
   cartBackdrop.addEventListener("click", (e) => {
-    if (e.target === cartBackdrop) cartBackdrop.classList.remove("open");
+    if (e.target === cartBackdrop) closeCart();
+  });
+
+  // Payment methods (DM / bank transfer / Bunjang)
+  const BANK_ACCOUNT = "1908-1365-9358";
+
+  payBtn.addEventListener("click", () => {
+    if (!getCartItems().length) { showToast("먼저 상품을 담아 주세요!"); return; }
+    const willOpen = !payPanel.classList.contains("open");
+    setPayPanel(willOpen);
+    if (willOpen) {
+      updateBankAmount();
+      setTimeout(() => payPanel.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
+    }
+  });
+
+  bankToggle.addEventListener("click", () => {
+    const willOpen = !bankPanel.classList.contains("open");
+    setBankPanel(willOpen);
+    if (willOpen) {
+      updateBankAmount();
+      setTimeout(() => bankPanel.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
+    }
+  });
+
+  bankCopyBtn.addEventListener("click", async () => {
+    const value = bankAccount.value || BANK_ACCOUNT;
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("clipboard unavailable");
+      await navigator.clipboard.writeText(value);
+      showToast("계좌번호를 복사했어요");
+    } catch (e) {
+      try {
+        bankAccount.focus();
+        bankAccount.select();
+        bankAccount.setSelectionRange(0, value.length);
+      } catch (err) {}
+      showToast("길게 눌러 계좌번호를 복사해 주세요");
+    }
   });
 
   document.getElementById("copyOrderBtn").addEventListener("click", () => {
