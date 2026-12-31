@@ -1,0 +1,1380 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mac.</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-sub: #f5f5f7;
+    --card: #ffffff;
+    --ink: #1d1d1f;
+    --muted: #6e6e73;
+    --line: rgba(0, 0, 0, 0.08);
+    --accent: #0071e3;
+    --accent-press: #0062c4;
+    --pill: #e8e8ed;
+    --badge-bg: #1d1d1f;
+    --badge-ink: #ffffff;
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000;
+      --bg-sub: #161617;
+      --card: #1c1c1e;
+      --ink: #f5f5f7;
+      --muted: #a1a1a6;
+      --line: rgba(255, 255, 255, 0.12);
+      --accent: #2997ff;
+      --accent-press: #0077ed;
+      --pill: #2c2c2e;
+      --badge-bg: #f5f5f7;
+      --badge-ink: #000000;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+  button, select, input, textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  /* Nav */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .brand .dot { color: var(--accent); }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .cart-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .12s ease;
+  }
+  .cart-btn:active { transform: scale(0.96); }
+  .cart-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  /* Container */
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 44px 12px 32px;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+  }
+  .hero p {
+    margin: 14px auto 24px;
+    max-width: 520px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 24px;
+    border-radius: 999px;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .12s ease, background .12s ease;
+  }
+  .hero-cta:active { transform: scale(0.97); background: var(--accent-press); }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 6px 0 20px;
+    scrollbar-width: none;
+    justify-content: center;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg-sub);
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .14s ease;
+  }
+  .tab.active {
+    background: var(--badge-bg);
+    color: var(--badge-ink);
+    border-color: transparent;
+  }
+  .tab:active { transform: scale(0.96); }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 18px;
+  }
+  .product {
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform .16s ease;
+  }
+  .product:active { transform: scale(0.985); }
+  .thumb {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: var(--bg-sub);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .thumb-custom {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #1d1d1f 0%, #3a3a3c 100%);
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+  }
+  .thumb-custom .big {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .thumb-custom .sub {
+    font-size: 13px;
+    opacity: 0.78;
+  }
+  .p-body {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+  .p-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .p-name {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .p-desc {
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--muted);
+    margin: 0;
+    flex: 1;
+  }
+  .p-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+  }
+  .p-price {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .p-add {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .p-add:active { background: var(--accent-press); transform: scale(0.96); }
+
+  /* Info strip */
+  .info-strip {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .info-card {
+    background: var(--bg-sub);
+    border-radius: 18px;
+    padding: 18px;
+    border: 1px solid var(--line);
+  }
+  .info-card strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .info-card span {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  /* Sheet / Modal */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(0, 0, 0, 0.45);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .backdrop.open { display: flex; }
+  @media (min-width: 680px) {
+    .backdrop { align-items: center; padding: 20px; }
+    .sheet { border-radius: 26px !important; }
+  }
+  .sheet {
+    width: 100%;
+    max-width: 520px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: var(--card);
+    border-radius: 26px 26px 0 0;
+    padding: 20px 20px calc(24px + env(safe-area-inset-bottom));
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25);
+  }
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .sheet-head h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .close-btn {
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 999px;
+    border: none;
+    background: var(--bg-sub);
+    font-size: 18px;
+    cursor: pointer;
+  }
+  .detail-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 16px;
+    background: var(--bg-sub);
+    margin-bottom: 14px;
+  }
+  .label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 14px 0 8px;
+  }
+  .colors {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .color-chip {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: var(--bg-sub);
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+  }
+  .color-chip.active {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, var(--card));
+  }
+  .swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+  }
+  .qty-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .qty-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-sub);
+    border-radius: 999px;
+    padding: 4px;
+  }
+  .qty-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: none;
+    background: var(--card);
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .primary-btn {
+    width: 100%;
+    min-height: 50px;
+    margin-top: 18px;
+    border-radius: 14px;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .primary-btn:active { background: var(--accent-press); transform: scale(0.99); }
+  .secondary-btn {
+    width: 100%;
+    min-height: 46px;
+    margin-top: 10px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--bg-sub);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Cart */
+  .cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .cart-meta strong { display: block; font-size: 15px; }
+  .cart-meta span { font-size: 13px; color: var(--muted); }
+  .cart-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .del-btn {
+    min-width: 36px;
+    min-height: 36px;
+    border-radius: 999px;
+    border: none;
+    background: var(--bg-sub);
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .sum-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+  .sum-row.total {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .order-box {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--bg-sub);
+    font-size: 13px;
+    line-height: 1.5;
+    resize: none;
+  }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: #1d1d1f;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all .22s ease;
+    z-index: 80;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Launch Countdown & Reveal Gate */
+  .launch-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #050507;
+    color: #f5f5f7;
+    padding: 28px 20px calc(28px + env(safe-area-inset-bottom));
+    overflow: hidden;
+    transition: opacity .85s cubic-bezier(.22,1,.36,1), transform .85s cubic-bezier(.22,1,.36,1);
+  }
+  .launch-gate.hidden {
+    display: none;
+  }
+  .launch-gate.exit {
+    opacity: 0;
+    transform: scale(1.04);
+    pointer-events: none;
+  }
+  .launch-glow {
+    position: absolute;
+    width: min(82vw, 560px);
+    height: min(82vw, 560px);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(41,151,255,0.22) 0%, rgba(41,151,255,0.06) 38%, transparent 70%);
+    filter: blur(20px);
+    animation: gateBreathe 4.4s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes gateBreathe {
+    0%, 100% { transform: scale(0.92); opacity: 0.72; }
+    50% { transform: scale(1.1); opacity: 1; }
+  }
+  .launch-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .launch-skip {
+    position: absolute;
+    top: max(18px, env(safe-area-inset-top));
+    right: 18px;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.06);
+    color: rgba(245,245,247,0.78);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    z-index: 5;
+  }
+  .launch-skip:active { transform: scale(0.96); }
+  .launch-inner {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 520px;
+    width: 100%;
+  }
+  .launch-brand {
+    font-size: clamp(58px, 15vw, 96px);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    margin: 0 0 18px;
+    transition: transform .8s cubic-bezier(.22,1,.36,1);
+  }
+  .launch-brand .dot {
+    display: inline-block;
+    color: #2997ff;
+    text-shadow: 0 0 28px rgba(41,151,255,0.85);
+    animation: dotPulse 2s ease-in-out infinite;
+  }
+  @keyframes dotPulse {
+    0%, 100% { transform: scale(1); filter: brightness(1); }
+    50% { transform: scale(1.12); filter: brightness(1.3); }
+  }
+  .launch-date {
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    color: rgba(245,245,247,0.58);
+    margin-bottom: 24px;
+  }
+  .countdown-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    transition: opacity .35s ease, transform .35s ease;
+  }
+  .countdown-wrap.gone {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+    pointer-events: none;
+    height: 0;
+    margin: 0;
+    overflow: hidden;
+  }
+  .cd-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 72px;
+    padding: 14px 10px 10px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+  }
+  .cd-num {
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: clamp(32px, 9vw, 48px);
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .cd-unit.urgent .cd-num {
+    color: #5eb0ff;
+    text-shadow: 0 0 22px rgba(41,151,255,0.9);
+  }
+  .cd-lbl {
+    margin-top: 6px;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: rgba(245,245,247,0.48);
+  }
+  .cd-sep {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 28px;
+    color: rgba(255,255,255,0.3);
+    padding-bottom: 16px;
+  }
+  .launch-sub {
+    margin: 12px 0 30px;
+    font-size: 15px;
+    color: rgba(245,245,247,0.68);
+    line-height: 1.5;
+  }
+  .launch-preview-btn {
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.08);
+    color: #f5f5f7;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .12s ease, background .14s ease;
+  }
+  .launch-preview-btn:active { transform: scale(0.96); background: rgba(255,255,255,0.16); }
+
+  /* Reveal sequence */
+  .reveal-block {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+    transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1);
+    pointer-events: none;
+    height: 0;
+    overflow: hidden;
+  }
+  .reveal-block.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    height: auto;
+    overflow: visible;
+    pointer-events: auto;
+  }
+  .open-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(41,151,255,0.18);
+    border: 1px solid rgba(41,151,255,0.55);
+    color: #7cc0ff;
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    margin-bottom: 14px;
+    box-shadow: 0 0 32px rgba(41,151,255,0.35);
+  }
+  .open-pill::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2997ff;
+    box-shadow: 0 0 12px #2997ff;
+  }
+  .reveal-title {
+    margin: 0;
+    font-size: clamp(22px, 5.5vw, 30px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+  }
+  .reveal-meta {
+    margin-top: 8px;
+    font-size: 14px;
+    color: rgba(245,245,247,0.68);
+  }
+  .launch-gate.opening .launch-brand {
+    transform: scale(1.16);
+    filter: drop-shadow(0 0 42px rgba(41,151,255,0.55));
+  }
+  .launch-gate.opening .launch-glow {
+    transform: scale(1.45);
+    background: radial-gradient(circle, rgba(41,151,255,0.42) 0%, rgba(41,151,255,0.12) 42%, transparent 72%);
+  }
+  .ripple {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid rgba(41,151,255,0.9);
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .launch-gate.opening .ripple.r1 { animation: rippleOut 1.3s cubic-bezier(.16,1,.3,1) forwards; }
+  .launch-gate.opening .ripple.r2 { animation: rippleOut 1.5s cubic-bezier(.16,1,.3,1) .16s forwards; border-color: rgba(255,255,255,0.55); }
+  .launch-gate.opening .ripple.r3 { animation: rippleOut 1.7s cubic-bezier(.16,1,.3,1) .32s forwards; border-color: rgba(41,151,255,0.45); }
+  @keyframes rippleOut {
+    0% { transform: translate(-50%, -50%) scale(0.4); opacity: 0.95; }
+    100% { transform: translate(-50%, -50%) scale(36); opacity: 0; }
+  }
+  .replay-link {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg-sub);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .nav-open-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: 8px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: var(--accent);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    vertical-align: middle;
+  }
+  .nav-open-badge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+</style>
+</head>
+<body>
+
+<!-- Launch Countdown & Reveal Graphic -->
+<div class="launch-gate hidden" id="launchGate" role="region" aria-label="Mac. 공식 런칭 카운트다운">
+  <div class="launch-glow"></div>
+  <div class="ripple r1"></div>
+  <div class="ripple r2"></div>
+  <div class="ripple r3"></div>
+  <canvas class="launch-canvas" id="launchCanvas"></canvas>
+  <button class="launch-skip" id="launchSkipBtn" type="button">스토어 미리보기 →</button>
+
+  <div class="launch-inner">
+    <div class="launch-date" id="launchDate">2027.01.01 · 00:00 KST</div>
+    <h1 class="launch-brand">Mac<span class="dot">.</span></h1>
+
+    <div class="countdown-wrap" id="countdownWrap">
+      <div class="cd-unit" id="cdHUnit"><span class="cd-num" id="cdH">00</span><span class="cd-lbl">HOURS</span></div>
+      <span class="cd-sep">:</span>
+      <div class="cd-unit" id="cdMUnit"><span class="cd-num" id="cdM">00</span><span class="cd-lbl">MIN</span></div>
+      <span class="cd-sep">:</span>
+      <div class="cd-unit" id="cdSUnit"><span class="cd-num" id="cdS">00</span><span class="cd-lbl">SEC</span></div>
+    </div>
+
+    <div class="launch-sub" id="launchSub">Mac. Bit (._. ) 1st Batch 공식 오픈까지</div>
+
+    <div class="reveal-block" id="revealBlock">
+      <div class="open-pill">NOW OPEN</div>
+      <div class="reveal-title">공식 스토어가 열렸습니다.</div>
+      <div class="reveal-meta">Mac. Bit (._. ) · 1st Batch Limited</div>
+    </div>
+
+    <button class="launch-preview-btn" id="launchPreviewBtn" type="button">오픈 그래픽 미리보기</button>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="brand" id="homeBtn">Mac<span class="dot">.</span><span class="nav-open-badge" id="navOpenBadge" style="display:none">OPEN</span></div>
+  <div class="nav-actions">
+    <button class="cart-btn" id="openCartBtn" type="button">
+      <span>장바구니</span>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>작은 책상을 바꾸는<br>3D 오브제.</h1>
+    <p>직접 설계하고 뱀부랩 A1 mini로 출력하는 미니멀 테크 가젯 스토어.</p>
+    <button class="hero-cta" id="scrollStoreBtn" type="button">스토어 둘러보기</button>
+  </section>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-cat="all" type="button">전체</button>
+    <button class="tab" data-cat="keychain" type="button">Mac. Bit</button>
+    <button class="tab" data-cat="custom" type="button">출력대행</button>
+  </nav>
+
+  <section class="grid" id="grid"></section>
+
+  <section class="info-strip">
+    <div class="info-card">
+      <strong>주문 방법</strong>
+      <span>원하는 옵션 선택 → 장바구니에서 주문서 복사 → 번개장터·인스타 DM으로 전송하면 바로 제작 시작!</span>
+    </div>
+    <div class="info-card">
+      <strong>배송 안내</strong>
+      <span>주문 후 1~2일 내 출력·발송 · 30,000원 이상 무료배송 (미만 3,000원 / CU반값택배 가능)</span>
+    </div>
+    <div class="info-card">
+      <strong>소재 & 품질</strong>
+      <span>PLA Matte 정품 필라멘트 사용 · 1:1 검수 후 꼼꼼히 포장해서 보내 드려요.</span>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Mac. — 3D Printed Minimal Tech Goods<br>
+    모든 제품은 주문 제작(FDM 3D 프린팅) 방식으로 소량의 적층 결이 있을 수 있어요.<br>
+    데모 프로토타입 스토어 · 정식 사업화 시 상표권 검토 및 통신판매 절차 안내 필요<br>
+    <button class="replay-link" id="replayLaunchBtn" type="button">런칭 카운트다운 / 오픈 그래픽 보기</button>
+  </footer>
+</main>
+
+<!-- Product Detail Sheet -->
+<div class="backdrop" id="detailBackdrop">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <h2 id="dTitle"></h2>
+      <button class="close-btn" id="dClose" type="button" aria-label="닫기">×</button>
+    </div>
+    <img id="dImg" class="detail-img" alt="">
+    <div id="dDesc" style="font-size:14px;color:var(--muted);line-height:1.5"></div>
+    <div class="label">필라멘트 컬러</div>
+    <div class="colors" id="dColors"></div>
+    <div class="qty-row">
+      <div class="qty-box">
+        <button class="qty-btn" id="dMinus" type="button">−</button>
+        <span id="dQty" style="min-width:24px;text-align:center;font-weight:700">1</span>
+        <button class="qty-btn" id="dPlus" type="button">+</button>
+      </div>
+      <div id="dTotal" style="font-size:19px;font-weight:800"></div>
+    </div>
+    <button class="primary-btn" id="dAddBtn" type="button">장바구니 담기</button>
+  </div>
+</div>
+
+<!-- Cart Sheet -->
+<div class="backdrop" id="cartBackdrop">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <h2>장바구니</h2>
+      <button class="close-btn" id="cClose" type="button" aria-label="닫기">×</button>
+    </div>
+    <div id="cartList"></div>
+    <div id="cartSummary"></div>
+    <textarea class="order-box" id="orderPreview" rows="4" readonly style="display:none"></textarea>
+    <button class="primary-btn" id="copyOrderBtn" type="button">주문서 만들기 (길게 눌러 복사)</button>
+    <button class="secondary-btn" id="clearCartBtn" type="button">장바구니 비우기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  const PRODUCTS = [
+    {
+      id: "macbit",
+      cat: "keychain",
+      tag: "SIGNATURE 01",
+      name: "Mac. Bit (._. )",
+      desc: "회색 무광 단색 레트로 CRT 미니 키링. 무심하고 시크한 ._. 표정과 옆면 노브, Mac. 음각 포인트. (약 3.5cm)",
+      price: 8000,
+      img: "macdot.png"
+    },
+    {
+      id: "custom",
+      cat: "custom",
+      tag: "1,000원 / 시간",
+      name: "커스텀 3D 출력대행",
+      desc: "STL 파일만 보내 주시면 A1 mini로 깔끔하게 뽑아 드려요. (예약금은 시간 단위 견적 안내)",
+      price: 1000,
+      img: ""
+    }
+  ];
+
+  const COLORS = [
+    { name: "매트 그레이 (기본)", hex: "#8e8e93" },
+    { name: "매트 화이트", hex: "#f2f2f0" },
+    { name: "매트 블랙", hex: "#1d1d1f" }
+  ];
+
+  const KEY_PREFIX = "macstore_item_";
+  const grid = document.getElementById("grid");
+  const cartCountEl = document.getElementById("cartCount");
+  const toastEl = document.getElementById("toast");
+
+  let activeCat = "all";
+  let currentProd = null;
+  let currentColor = COLORS[0].name;
+  let currentQty = 1;
+
+  function fmt(n) { return n.toLocaleString("ko-KR") + "원"; }
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toastEl.classList.remove("show"), 1800);
+  }
+
+  function getCartItems() {
+    const items = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(KEY_PREFIX)) {
+        try {
+          const val = JSON.parse(localStorage.getItem(k));
+          if (val && val.qty > 0) items.push({ key: k, ...val });
+        } catch (e) {}
+      }
+    }
+    return items;
+  }
+
+  function updateCartBadge() {
+    const totalQty = getCartItems().reduce((s, it) => s + it.qty, 0);
+    cartCountEl.textContent = String(totalQty);
+  }
+
+  function renderGrid() {
+    const list = activeCat === "all" ? PRODUCTS : PRODUCTS.filter(p => p.cat === activeCat);
+    grid.innerHTML = "";
+    list.forEach(p => {
+      const el = document.createElement("article");
+      el.className = "product";
+      el.innerHTML = `
+        <div class="thumb">
+          ${p.img
+            ? `<img src="${p.img}" alt="${p.name}">`
+            : `<div class="thumb-custom"><div class="big">STL → Real</div><div class="sub">뱀부랩 A1 mini 출력대행</div></div>`
+          }
+        </div>
+        <div class="p-body">
+          <div class="p-tag">${p.tag}</div>
+          <h3 class="p-name">${p.name}</h3>
+          <p class="p-desc">${p.desc}</p>
+          <div class="p-foot">
+            <span class="p-price">${fmt(p.price)}</span>
+            <button class="p-add" type="button">선택하기</button>
+          </div>
+        </div>
+      `;
+      el.addEventListener("click", () => openDetail(p));
+      grid.appendChild(el);
+    });
+  }
+
+  // Detail modal
+  const detailBackdrop = document.getElementById("detailBackdrop");
+  const dTitle = document.getElementById("dTitle");
+  const dImg = document.getElementById("dImg");
+  const dDesc = document.getElementById("dDesc");
+  const dColors = document.getElementById("dColors");
+  const dQty = document.getElementById("dQty");
+  const dTotal = document.getElementById("dTotal");
+
+  function openDetail(p) {
+    currentProd = p;
+    currentColor = COLORS[0].name;
+    currentQty = 1;
+    dTitle.textContent = p.name;
+    if (p.img) {
+      dImg.src = p.img;
+      dImg.alt = p.name;
+      dImg.style.display = "block";
+    } else {
+      dImg.style.display = "none";
+    }
+    dDesc.textContent = p.desc;
+    renderColors();
+    updateDetailQty();
+    detailBackdrop.classList.add("open");
+  }
+
+  function renderColors() {
+    dColors.innerHTML = "";
+    COLORS.forEach(c => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "color-chip" + (c.name === currentColor ? " active" : "");
+      btn.innerHTML = `<span class="swatch" style="background:${c.hex}"></span><span>${c.name}</span>`;
+      btn.addEventListener("click", () => {
+        currentColor = c.name;
+        renderColors();
+      });
+      dColors.appendChild(btn);
+    });
+  }
+
+  function updateDetailQty() {
+    dQty.textContent = String(currentQty);
+    dTotal.textContent = fmt(currentProd.price * currentQty);
+  }
+
+  document.getElementById("dMinus").addEventListener("click", () => {
+    if (currentQty > 1) { currentQty--; updateDetailQty(); }
+  });
+  document.getElementById("dPlus").addEventListener("click", () => {
+    if (currentQty < 20) { currentQty++; updateDetailQty(); }
+  });
+  document.getElementById("dClose").addEventListener("click", () => detailBackdrop.classList.remove("open"));
+  detailBackdrop.addEventListener("click", (e) => {
+    if (e.target === detailBackdrop) detailBackdrop.classList.remove("open");
+  });
+
+  document.getElementById("dAddBtn").addEventListener("click", () => {
+    const key = KEY_PREFIX + currentProd.id + "_" + encodeURIComponent(currentColor);
+    let prevQty = 0;
+    try {
+      const old = JSON.parse(localStorage.getItem(key));
+      if (old && old.qty) prevQty = old.qty;
+    } catch (e) {}
+    localStorage.setItem(key, JSON.stringify({
+      id: currentProd.id,
+      name: currentProd.name,
+      color: currentColor,
+      price: currentProd.price,
+      qty: prevQty + currentQty
+    }));
+    updateCartBadge();
+    detailBackdrop.classList.remove("open");
+    showToast("장바구니에 담았어요!");
+  });
+
+  // Cart modal
+  const cartBackdrop = document.getElementById("cartBackdrop");
+  const cartList = document.getElementById("cartList");
+  const cartSummary = document.getElementById("cartSummary");
+  const orderPreview = document.getElementById("orderPreview");
+
+  function buildOrderText(items) {
+    const sub = items.reduce((s, it) => s + it.price * it.qty, 0);
+    const ship = sub >= 30000 || sub === 0 ? 0 : 3000;
+    const lines = [
+      "[Mac. 주문서]",
+      ...items.map(it => `- ${it.name} (${it.color}) × ${it.qty}개 = ${fmt(it.price * it.qty)}`),
+      `배송비: ${ship === 0 ? "무료" : fmt(ship)}`,
+      `총 결제예상: ${fmt(sub + ship)}`,
+      "받으실 분 / 주소 / 연락처:"
+    ];
+    return lines.join("\n");
+  }
+
+  function renderCart() {
+    const items = getCartItems();
+    if (items.length === 0) {
+      cartList.innerHTML = `<p style="text-align:center;color:var(--muted);padding:28px 0">장바구니가 비어 있어요.</p>`;
+      cartSummary.innerHTML = "";
+      orderPreview.style.display = "none";
+      return;
+    }
+    cartList.innerHTML = "";
+    items.forEach(it => {
+      const row = document.createElement("div");
+      row.className = "cart-item";
+      row.innerHTML = `
+        <div class="cart-meta">
+          <strong>${it.name}</strong>
+          <span>${it.color} · ${it.qty}개</span>
+        </div>
+        <div class="cart-right">
+          <span>${fmt(it.price * it.qty)}</span>
+          <button class="del-btn" type="button" aria-label="삭제">×</button>
+        </div>
+      `;
+      row.querySelector(".del-btn").addEventListener("click", () => {
+        localStorage.removeItem(it.key);
+        updateCartBadge();
+        renderCart();
+      });
+      cartList.appendChild(row);
+    });
+    const sub = items.reduce((s, it) => s + it.price * it.qty, 0);
+    const ship = sub >= 30000 ? 0 : 3000;
+    cartSummary.innerHTML = `
+      <div class="sum-row"><span>상품 합계</span><span>${fmt(sub)}</span></div>
+      <div class="sum-row"><span>배송비 (3만원↑ 무료)</span><span>${ship === 0 ? "무료" : fmt(ship)}</span></div>
+      <div class="sum-row total"><span>총 합계</span><span>${fmt(sub + ship)}</span></div>
+    `;
+    orderPreview.value = buildOrderText(items);
+    orderPreview.style.display = "block";
+  }
+
+  document.getElementById("openCartBtn").addEventListener("click", () => {
+    renderCart();
+    cartBackdrop.classList.add("open");
+  });
+  document.getElementById("cClose").addEventListener("click", () => cartBackdrop.classList.remove("open"));
+  cartBackdrop.addEventListener("click", (e) => {
+    if (e.target === cartBackdrop) cartBackdrop.classList.remove("open");
+  });
+
+  document.getElementById("copyOrderBtn").addEventListener("click", () => {
+    const items = getCartItems();
+    if (!items.length) { showToast("먼저 상품을 담아 주세요!"); return; }
+    const text = buildOrderText(items);
+    orderPreview.value = text;
+    orderPreview.style.display = "block";
+    orderPreview.focus();
+    orderPreview.select();
+    try { orderPreview.setSelectionRange(0, text.length); } catch (e) {}
+    showToast("주문서를 아래에 띄웠어요! 길게 눌러 복사하세요");
+  });
+
+  document.getElementById("clearCartBtn").addEventListener("click", () => {
+    getCartItems().forEach(it => localStorage.removeItem(it.key));
+    updateCartBadge();
+    renderCart();
+    showToast("장바구니를 비웠어요");
+  });
+
+  // Tabs
+  document.getElementById("tabs").addEventListener("click", (e) => {
+    const btn = e.target.closest(".tab");
+    if (!btn) return;
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    btn.classList.add("active");
+    activeCat = btn.dataset.cat;
+    renderGrid();
+  });
+
+  document.getElementById("scrollStoreBtn").addEventListener("click", () => {
+    document.getElementById("tabs").scrollIntoView({ behavior: "smooth" });
+  });
+  document.getElementById("homeBtn").addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  renderGrid();
+  updateCartBadge();
+
+  // Launch Countdown -> Cinematic Reveal Graphic (2027-01-01 00:00:00 KST)
+  const LAUNCH_AT = new Date("2027-01-01T00:00:00+09:00").getTime();
+  const launchGate = document.getElementById("launchGate");
+  const countdownWrap = document.getElementById("countdownWrap");
+  const revealBlock = document.getElementById("revealBlock");
+  const launchSub = document.getElementById("launchSub");
+  const launchDate = document.getElementById("launchDate");
+  const launchPreviewBtn = document.getElementById("launchPreviewBtn");
+  const launchSkipBtn = document.getElementById("launchSkipBtn");
+  const navOpenBadge = document.getElementById("navOpenBadge");
+  const cdH = document.getElementById("cdH");
+  const cdM = document.getElementById("cdM");
+  const cdS = document.getElementById("cdS");
+  const cdSUnit = document.getElementById("cdSUnit");
+  const canvas = document.getElementById("launchCanvas");
+  const ctx = canvas.getContext("2d");
+
+  let cdTimer = null;
+  let revealPlayed = false;
+  let particles = [];
+  let animId = null;
+
+  function pad(n) { return String(Math.max(0, Math.floor(n))).padStart(2, "0"); }
+
+  function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function burstParticles() {
+    resizeCanvas();
+    const cx = window.innerWidth / 2;
+    const cy = window.innerHeight / 2;
+    particles = [];
+    for (let i = 0; i < 64; i++) {
+      const ang = (Math.PI * 2 * i) / 64 + (Math.random() - 0.5) * 0.25;
+      const spd = 2.6 + Math.random() * 8.5;
+      particles.push({
+        x: cx, y: cy,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        r: 1.5 + Math.random() * 3.2,
+        life: 1,
+        decay: 0.01 + Math.random() * 0.014,
+        color: i % 3 === 0 ? "#ffffff" : (i % 3 === 1 ? "#2997ff" : "#7cc0ff")
+      });
+    }
+    cancelAnimationFrame(animId);
+    function tick() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      let alive = 0;
+      for (const p of particles) {
+        if (p.life <= 0) continue;
+        alive++;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.965;
+        p.vy *= 0.965;
+        p.life -= p.decay;
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      if (alive > 0) animId = requestAnimationFrame(tick);
+    }
+    tick();
+  }
+
+  function playOpenReveal() {
+    if (revealPlayed) return;
+    revealPlayed = true;
+    clearInterval(cdTimer);
+    countdownWrap.classList.add("gone");
+    launchSub.style.display = "none";
+    launchPreviewBtn.style.display = "none";
+    launchSkipBtn.style.display = "none";
+    launchDate.textContent = "2027.01.01 · GRAND OPEN";
+    launchGate.classList.add("opening");
+    burstParticles();
+
+    setTimeout(() => {
+      revealBlock.classList.add("show");
+    }, 320);
+
+    setTimeout(() => {
+      launchGate.classList.add("exit");
+      navOpenBadge.style.display = "inline-flex";
+      setTimeout(() => {
+        launchGate.classList.add("hidden");
+        launchGate.classList.remove("opening", "exit");
+        cancelAnimationFrame(animId);
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      }, 900);
+    }, 2800);
+  }
+
+  function updateCountdown() {
+    const diff = LAUNCH_AT - Date.now();
+    if (diff <= 0) {
+      playOpenReveal();
+      return;
+    }
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    cdH.textContent = pad(h);
+    cdM.textContent = pad(m);
+    cdS.textContent = pad(s);
+    if (diff <= 10000) cdSUnit.classList.add("urgent");
+    else cdSUnit.classList.remove("urgent");
+  }
+
+  function showGate() {
+    revealPlayed = false;
+    launchGate.classList.remove("hidden", "opening", "exit");
+    countdownWrap.classList.remove("gone");
+    revealBlock.classList.remove("show");
+    launchSub.style.display = "";
+    launchPreviewBtn.style.display = "";
+    launchSkipBtn.style.display = "";
+    launchDate.textContent = "2027.01.01 · 00:00 KST";
+    updateCountdown();
+    clearInterval(cdTimer);
+    cdTimer = setInterval(updateCountdown, 250);
+  }
+
+  launchPreviewBtn.addEventListener("click", () => {
+    playOpenReveal();
+  });
+  launchSkipBtn.addEventListener("click", () => {
+    clearInterval(cdTimer);
+    launchGate.classList.add("exit");
+    setTimeout(() => {
+      launchGate.classList.add("hidden");
+      launchGate.classList.remove("exit");
+    }, 500);
+  });
+  document.getElementById("replayLaunchBtn").addEventListener("click", () => {
+    if (Date.now() >= LAUNCH_AT) {
+      // 자정 이후에도 오픈 그래픽만 멋지게 다시 볼 수 있게
+      revealPlayed = false;
+      launchGate.classList.remove("hidden", "opening", "exit");
+      playOpenReveal();
+    } else {
+      showGate();
+    }
+  });
+
+  if (Date.now() < LAUNCH_AT) {
+    showGate();
+  } else {
+    navOpenBadge.style.display = "inline-flex";
+  }
+})();
+</script>
+</body>
+</html>
