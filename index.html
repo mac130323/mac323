@@ -1472,6 +1472,8 @@
 
   document.getElementById("openCartBtn").addEventListener("click", () => {
     renderCart();
+    const cartSheet = cartBackdrop.querySelector(".sheet");
+    if (cartSheet) cartSheet.scrollTop = 0;
     cartBackdrop.classList.add("open");
     fitOrderBox();
     requestAnimationFrame(fitOrderBox);
