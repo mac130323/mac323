@@ -7187,7 +7187,13 @@ function afterAdminChange() {
 function adminFieldFocused() {
   const ae = document.activeElement;
   if (!ae || !ae.closest) return false;
-  return !!(ae.closest("#adminOrdersBody") || ae.closest("#adminInquiriesBody") || ae.closest("#adminStockCard") || ae.closest("#msgComposeCard") || ae.closest("#msgSendBackdrop") || ae.closest("#adminMembersPanel") || ae.closest("#adminOrderCodesPanel"));
+  if (ae.closest("#adminOrdersBody") || ae.closest("#adminInquiriesBody") || ae.closest("#adminStockCard") || ae.closest("#msgComposeCard") || ae.closest("#msgSendBackdrop")) return true;
+  // 회원 검색·포인트 입력·주문코드 검색처럼 '입력 중'일 때만 자동 새로고침을 잠시 멈춥니다(버튼 포커스는 통과).
+  if (ae.closest("#adminMembersPanel") || ae.closest("#adminOrderCodesPanel")) {
+    const tag = String(ae.tagName || "").toUpperCase();
+    return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+  }
+  return false;
 }
 function pollAdminData(force) {
   if (!adminPollEnabled) return;
