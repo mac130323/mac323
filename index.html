@@ -2811,10 +2811,9 @@
   // A product with `variants` (M323. Case) additionally picks a required model option,
   // and a product with `configs` (M323. Case) picks a required build option (케이스만 / 보드 포함 세트).
   // Both set the unit price and are kept in the cart line's `color` label ("기종 · 구성 · 색상").
+  // 커스텀 3D 출력대행 필라멘트는 매트 그레이 단독 운영입니다. (화이트·블랙 옵션 제거)
   const COLORS = [
-    { name: "매트 그레이 (기본)", hex: "#8e8e93" },
-    { name: "매트 화이트", hex: "#f2f2f0" },
-    { name: "매트 블랙", hex: "#1d1d1f" }
+    { name: "매트 그레이", hex: "#8e8e93" }
   ];
 
   // M323. Case (라즈베리파이 전용 3D 프린팅 케이스) — 기종 선택 + 구성 선택(케이스만 / 보드 포함 세트) 옵션 · 안내
@@ -3198,8 +3197,9 @@
     return removed;
   }
 
-  // Earlier carts saved M323. Bit with one of the three color chips. It is now sold
-  // only as "매트 그레이", so fold those entries into the single fixed-color item.
+  // Earlier carts saved M323. Bit with one of the three color chips, and the custom print
+  // service with 매트 그레이 (기본) / 매트 화이트 / 매트 블랙. Both now carry a single color,
+  // so fold those entries into the one remaining color item.
   function migrateFixedColorCartItems() {
     const keys = [];
     for (let i = 0; i < localStorage.length; i++) {
@@ -3212,12 +3212,16 @@
       try { val = JSON.parse(localStorage.getItem(k)); } catch (e) { return; }
       if (!val || !val.id) return;
       const prod = PRODUCTS.find(p => p.id === val.id);
-      if (!prod || !prod.fixedColor || colorOptions(prod).length || variantOptions(prod).length) return;
-      const target = cartKey(prod.id, prod.fixedColor);
-      const cur = merged[target] || { id: prod.id, name: prod.name || val.name, color: prod.fixedColor, price: val.price || prod.price, qty: 0 };
+      if (!prod || variantOptions(prod).length) return;
+      const opts = colorOptions(prod);
+      if (opts.length > 1) return;
+      const fixed = opts.length ? opts[0].name : (prod.fixedColor || "");
+      if (!fixed) return;
+      const target = cartKey(prod.id, fixed);
+      const cur = merged[target] || { id: prod.id, name: prod.name || val.name, color: fixed, price: val.price || prod.price, qty: 0 };
       cur.qty += Number(val.qty) || 0;
       merged[target] = cur;
-      if (k !== target || val.color !== prod.fixedColor) localStorage.removeItem(k);
+      if (k !== target || val.color !== fixed) localStorage.removeItem(k);
     });
     Object.keys(merged).forEach(k => {
       if (merged[k].qty > 0) localStorage.setItem(k, JSON.stringify(merged[k]));
