@@ -2181,7 +2181,7 @@
     background: color-mix(in srgb, #ff9f0a 9%, var(--card));
   }
   .os-notice.warn strong { color: #8a5300; }
-  .os-section .os-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .os-section .os-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
   .os-card { cursor: default; }
   .os-card:active { transform: none; }
   .os-thumb { background: #0a0c12; }
@@ -2209,8 +2209,9 @@
   .os-row { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; line-height: 1.5; }
   .os-row .os-k { flex: 0 0 64px; font-weight: 800; color: var(--muted); font-size: 11.5px; padding-top: 1px; }
   .os-row .os-v { flex: 1; min-width: 0; color: var(--ink); }
-  .os-feats { margin: 0; padding: 0 0 0 15px; display: flex; flex-direction: column; gap: 2px; }
-  .os-feats li { font-size: 12.5px; line-height: 1.45; }
+  .os-feats { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; }
+  .os-feats li { position: relative; padding-left: 11px; font-size: 12.5px; line-height: 1.45; }
+  .os-feats li::before { content: "·"; position: absolute; left: 1px; top: 0; font-weight: 800; color: var(--accent); }
   .os-install { word-break: break-word; }
   .os-install code {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -2246,6 +2247,10 @@
   @media (prefers-color-scheme: dark) {
     .os-free { color: #6fe08c; }
     .os-notice.warn strong, .os-flag.warn { color: #ffb95e; }
+  }
+  @media (max-width: 600px) {
+    /* 탭이 5개(M323OS 무료 포함)가 되면서 좁은 화면에서는 줄바꿈해 모두 보이게 */
+    .tabs { flex-wrap: wrap; row-gap: 8px; overflow-x: visible; }
   }
   @media (max-width: 430px) {
     .os-title { font-size: 20px; }
