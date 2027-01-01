@@ -1574,6 +1574,99 @@
   @media (max-width: 430px) {
     .stock-save { flex-basis: 100%; }
   }
+  /* ── Mac. AI 브리핑 카드 (관리자 페이지 상단) ── */
+  .ai-card {
+    position: relative;
+    margin-top: 18px;
+    padding: 18px 18px 14px;
+    border-radius: 22px;
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
+    background:
+      radial-gradient(130% 120% at 0% 0%, color-mix(in srgb, var(--accent) 14%, transparent) 0%, transparent 56%),
+      linear-gradient(180deg, color-mix(in srgb, var(--accent) 5%, var(--card)) 0%, var(--card) 72%);
+    box-shadow: var(--shadow);
+  }
+  .ai-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 10px; }
+  .ai-title-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .ai-mark {
+    width: 26px; height: 26px; flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 9px;
+    background: linear-gradient(140deg, #0071e3 0%, #5856d6 100%);
+    color: #fff; font-size: 14px; line-height: 1;
+    box-shadow: 0 4px 12px color-mix(in srgb, #0071e3 35%, transparent);
+  }
+  .ai-title { margin: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+  .ai-tag {
+    padding: 3px 8px; border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 13%, var(--card));
+    color: var(--accent); font-size: 10.5px; font-weight: 800; letter-spacing: 0.01em; white-space: nowrap;
+  }
+  .ai-head-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .ai-clock { font-size: 11.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ghost-btn.ai-refresh { min-height: 34px; padding: 0 13px; font-size: 12.5px; flex: 0 0 auto; }
+  .ghost-btn.ai-refresh:disabled { opacity: .6; cursor: default; }
+  .ai-summary { margin: 14px 0 0; font-size: 15px; line-height: 1.68; font-weight: 500; letter-spacing: -0.01em; color: var(--ink); word-break: keep-all; transition: opacity .18s ease; }
+  .ai-facts { margin: 8px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--muted); font-variant-numeric: tabular-nums; word-break: break-word; }
+  .ai-facts:empty { display: none; }
+  .ai-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+  .ai-chip {
+    display: flex; flex-direction: column; gap: 4px; min-width: 0;
+    padding: 11px 12px 10px; border-radius: 15px;
+    border: 1px solid var(--line); background: color-mix(in srgb, var(--card) 88%, transparent);
+  }
+  .ai-chip-lbl { font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.3; letter-spacing: -0.01em; }
+  .ai-chip-val { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ai-chip-val.sm { font-size: 12.5px; letter-spacing: -0.01em; line-height: 1.4; color: var(--muted); white-space: normal; }
+  .ai-chip.is-ok .ai-chip-val { color: var(--accent); }
+  .ai-chip.is-warn { border-color: color-mix(in srgb, #ff9f0a 42%, var(--line)); background: color-mix(in srgb, #ff9f0a 8%, var(--card)); }
+  .ai-chip.is-warn .ai-chip-val { color: #9a5200; }
+  .ai-chip.is-hot { border-color: color-mix(in srgb, var(--limit-hot) 40%, var(--line)); background: color-mix(in srgb, var(--limit-hot) 7%, var(--card)); }
+  .ai-chip.is-hot .ai-chip-val { color: var(--limit-hot); }
+  @media (prefers-color-scheme: dark) {
+    .ai-chip.is-warn .ai-chip-val { color: #ffb95e; }
+  }
+  .ai-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .ai-q {
+    min-height: 38px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--line));
+    background: var(--card); color: var(--accent);
+    font-size: 13px; font-weight: 700; letter-spacing: -0.01em; cursor: pointer;
+  }
+  .ai-q:active { transform: scale(0.96); }
+  .ai-q.on { background: var(--accent-fill); border-color: transparent; color: #fff; }
+  .ai-bubble {
+    margin-top: 12px; padding: 12px 14px 13px;
+    border-radius: 16px 16px 16px 5px;
+    border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line));
+    background: color-mix(in srgb, var(--accent) 8%, var(--card));
+  }
+  .ai-bubble.pop { animation: aiPop .22s ease-out; }
+  @keyframes aiPop { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .ai-bubble-head { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .ai-bubble-mark { color: var(--accent); font-size: 12px; }
+  .ai-bubble-q { font-size: 12px; font-weight: 800; color: var(--accent); }
+  .ai-bubble-a { font-size: 14px; line-height: 1.65; color: var(--ink); white-space: pre-line; word-break: keep-all; overflow-wrap: anywhere; }
+  .ai-engine-note { margin: 12px 0 0; font-size: 11px; line-height: 1.5; color: var(--muted); }
+  .ai-visit-note { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 8px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+  .ai-visit-note:empty { display: none; }
+  .ai-note-btn { border: none; background: none; padding: 0; color: var(--accent); font-size: 11.5px; font-weight: 700; text-decoration: underline; cursor: pointer; }
+  .ai-card.analyzing .ai-summary { opacity: .35; }
+  .ai-card.analyzing .ai-mark { animation: aiSpin .9s linear infinite; }
+  @keyframes aiSpin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .ai-card.analyzing .ai-mark { animation: none; }
+    .ai-bubble.pop { animation: none; }
+  }
+  @media (max-width: 600px) {
+    .ai-card { padding: 16px 14px 13px; border-radius: 18px; margin-top: 14px; }
+    .ai-title { font-size: 15.5px; }
+    .ai-summary { font-size: 14.5px; }
+    .ai-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ai-chip-val { font-size: 20px; }
+    .ai-quick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ai-q { min-height: 40px; padding: 0 8px; }
+  }
 </style>
 </head>
 <body>
@@ -1682,6 +1775,53 @@
     </div>
     <button class="ghost-btn admin-refresh" id="adminRefreshBtn" type="button">새로고침</button>
   </div>
+
+  <!-- Mac. AI 브리핑 (관리자 상단 · 실데이터 기반 · 외부 AI 호출 없음) -->
+  <section class="ai-card" id="aiCard" aria-label="Mac. AI 브리핑">
+    <div class="ai-head">
+      <div class="ai-title-row">
+        <span class="ai-mark" aria-hidden="true">✦</span>
+        <h2 class="ai-title">Mac. AI 브리핑</h2>
+        <span class="ai-tag">실데이터</span>
+      </div>
+      <div class="ai-head-right">
+        <span class="ai-clock" id="aiClock"></span>
+        <button class="ghost-btn ai-refresh" id="aiRefreshBtn" type="button">새로 분석</button>
+      </div>
+    </div>
+    <p class="ai-summary" id="aiSummary">관리자 데이터를 불러오는 중이에요.</p>
+    <p class="ai-facts" id="aiFacts"></p>
+    <div class="ai-chips" aria-label="핵심 지표">
+      <div class="ai-chip" id="aiChipVisitBox">
+        <span class="ai-chip-lbl">오늘 방문(관리자 제외)</span>
+        <span class="ai-chip-val sm" id="aiChipVisit">집계 중</span>
+      </div>
+      <div class="ai-chip" id="aiChipWaitBox">
+        <span class="ai-chip-lbl">입금 확인 대기</span>
+        <span class="ai-chip-val" id="aiChipWait">–</span>
+      </div>
+      <div class="ai-chip" id="aiChipUnansBox">
+        <span class="ai-chip-lbl">미답변 문의</span>
+        <span class="ai-chip-val" id="aiChipUnans">–</span>
+      </div>
+      <div class="ai-chip" id="aiChipStockBox">
+        <span class="ai-chip-lbl">남은 재고</span>
+        <span class="ai-chip-val" id="aiChipStock">–</span>
+      </div>
+    </div>
+    <div class="ai-quick" id="aiQuick" role="group" aria-label="빠른 질문">
+      <button class="ai-q" type="button" data-q="visit">오늘 방문수?</button>
+      <button class="ai-q" type="button" data-q="wait">입금 대기 있어?</button>
+      <button class="ai-q" type="button" data-q="stock">남은 재고?</button>
+      <button class="ai-q" type="button" data-q="todo">오늘 할 일 추천</button>
+    </div>
+    <div class="ai-bubble" id="aiBubble" role="status" aria-live="polite" hidden>
+      <div class="ai-bubble-head"><span class="ai-bubble-mark" aria-hidden="true">✦</span><span class="ai-bubble-q" id="aiBubbleQ"></span></div>
+      <div class="ai-bubble-a" id="aiBubbleA"></div>
+    </div>
+    <p class="ai-engine-note">Mac. 브라우저 안에서 Firestore 데이터만으로 무료 분석해요 · 외부 AI 호출 없음 · 방문수에는 IP·쿠키·개인정보를 저장하지 않아요.</p>
+    <p class="ai-visit-note" id="aiVisitNote"></p>
+  </section>
 
   <div class="admin-stats" aria-label="요약">
     <div class="astat"><span class="astat-lbl">전체 주문</span><span class="astat-num" id="statOrders">0</span></div>
@@ -2721,7 +2861,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {
   getFirestore, collection, addDoc, doc, updateDoc, deleteDoc, getDocs, query, where, serverTimestamp,
-  getDoc, setDoc
+  getDoc, setDoc, increment
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -2920,16 +3060,24 @@ function renderAuthUI(user) {
   if (!loggedIn) {
     ordersBackdrop.classList.remove("open");
     adminInitialAutoDone = false;
+    adminFirstLoadDone = false;
     if (adminViewActive) setAdminView(false);
   } else if (admin && !adminInitialAutoDone) {
     // 관리자 계정으로 로그인하면 카운트다운/스토어 대신 관리자 페이지를 먼저 보여 줍니다.
     adminInitialAutoDone = true;
     setAdminView(true);
   }
+  // 관리자로 로그인한 기기는 이 브라우저에서 앞으로 방문수에 절대 세지 않습니다.
+  if (loggedIn && admin) {
+    markVisitExcluded();
+  } else if (loggedIn) {
+    visitState.excluded = readVisitExcludeFlag();
+  }
   updateNavForView();
   updateBankGuide();
   if (store.refreshOrderText) store.refreshOrderText();
   if (inquiryBackdrop.classList.contains("open")) syncInquiryModal();
+  if (adminViewActive) renderBriefing();
 }
 
 async function signInWithGoogle() {
@@ -2957,7 +3105,11 @@ if (auth) {
   getRedirectResult(auth).catch((e) => {
     if (e && e.code && e.code !== "auth/no-auth-event") console.error("[Mac.] redirect 로그인 결과", e);
   });
-  onAuthStateChanged(auth, (user) => { renderAuthUI(user); });
+  onAuthStateChanged(auth, (user) => {
+    renderAuthUI(user);
+    // auth 상태가 확정된 뒤에만 방문수 카운트를 시도합니다(이미 로그인된 관리자를 잘못 세지 않도록).
+    handleAuthForVisit(user);
+  });
 }
 // 손님도 비로그인 상태로 공개 한정 수량(public/stock)을 읽어 0/10~10/10을 표시합니다.
 loadPublicStock();
@@ -3316,7 +3468,7 @@ function renderAdminInquiriesPanel() {
   adminInquiriesBody.innerHTML = adminInquiriesHtml(sortedAdminInquiries());
 }
 
-async function loadAdminData(showLoading) {
+async function loadAdminData(showLoading, force) {
   if (!db || !isAdmin(currentUser) || adminLoading) return;
   adminLoading = true;
   adminRefreshBtn.disabled = true;
@@ -3328,7 +3480,8 @@ async function loadAdminData(showLoading) {
   const results = await Promise.allSettled([
     getDocs(collection(db, "orders")),
     getDocs(collection(db, "inquiries")),
-    getDoc(doc(db, "public", "stock"))
+    getDoc(doc(db, "public", "stock")),
+    getDocs(collection(db, ANALYTICS_COL))
   ]);
   if (results[0].status === "fulfilled") {
     adminOrdersOk = true;
@@ -3355,13 +3508,27 @@ async function loadAdminData(showLoading) {
     stockState.ok = true;
     applyStockToStore();
   }
-  syncAdminStockInput(stockState.sold);
+  if (results[3] && results[3].status === "fulfilled") {
+    applyAnalyticsSnapshot(results[3].value);
+  } else if (results[3]) {
+    const aErr = results[3].reason;
+    visitState.readStatus = (aErr && aErr.code === "permission-denied") ? "pending" : "error";
+    console.error("[Mac.] 방문수 불러오기 실패(보안 규칙 게시 전일 수 있음)", aErr);
+  }
   adminLoading = false;
   adminRefreshBtn.disabled = false;
   adminRefreshBtn.textContent = "새로고침";
+  adminFirstLoadDone = true;
+  const sig = adminDataSig();
+  if (showLoading || force || !adminPanelsReady || sig !== lastAdminSig) {
+    syncAdminStockInput(stockState.sold);
+    renderAdminOrdersPanel();
+    renderAdminInquiriesPanel();
+    lastAdminSig = sig;
+    adminPanelsReady = true;
+  }
   updateAdminStats();
-  renderAdminOrdersPanel();
-  renderAdminInquiriesPanel();
+  renderBriefing();
 }
 
 function switchAdminTab(tab) {
@@ -3374,7 +3541,7 @@ function switchAdminTab(tab) {
   adminInquiriesPanel.hidden = tab !== "inquiries";
 }
 Array.from(document.querySelectorAll(".atab")).forEach(t => t.addEventListener("click", () => switchAdminTab(t.dataset.atab)));
-adminRefreshBtn.addEventListener("click", () => loadAdminData(false));
+adminRefreshBtn.addEventListener("click", () => loadAdminData(false, true));
 
 /* ── 관리자: Mac. Bit 한정 판매 수량 컨트롤 ── */
 const stockSoldInput = $("stockSoldInput");
@@ -3421,6 +3588,7 @@ if (stockSaveBtn) stockSaveBtn.addEventListener("click", async () => {
     applyStockToStore();
     syncAdminStockInput(v);
     renderAdminStockPreview(v);
+    afterAdminChange();
     toast("한정 판매 수량을 " + v + "/" + MACBIT_LIMIT + "으로 저장했어요");
   } catch (err) {
     console.error("[Mac.] 한정 판매 수량 저장 실패", err);
@@ -3486,7 +3654,7 @@ adminOrdersBody.addEventListener("click", async (e) => {
     if (slot) slot.innerHTML = confirmSlotHtml(status);
     btn.textContent = "저장됨 ✓";
     toast("주문 상태를 업데이트했어요");
-    updateAdminStats();
+    afterAdminChange();
     setTimeout(() => { btn.textContent = "저장"; btn.disabled = false; }, 1400);
   } catch (err) {
     console.error("[Mac.] 주문 업데이트 실패", err);
@@ -3523,7 +3691,7 @@ async function handleConfirmOrder(btn) {
     if (sel) sel.value = STATUS_CONFIRMED;
     const slot = card.querySelector('[data-role="confirm-slot"]');
     if (slot) slot.innerHTML = confirmSlotHtml(STATUS_CONFIRMED);
-    updateAdminStats();
+    afterAdminChange();
     // Mac. Bit 주문이면 한정 판매 수량(public/stock)도 자동으로 올립니다. (최대 10개)
     let stockMsg = "";
     const macbitQty = macbitQtyOf(order);
@@ -3554,6 +3722,7 @@ async function handleConfirmOrder(btn) {
         stockMsg = " · 한정 수량은 직접 확인해 주세요";
       }
     }
+    afterAdminChange();
     toast("주문 확인을 눌러 드렸어요 · " + label + stockMsg);
   } catch (err) {
     console.error("[Mac.] 주문 확인 처리 실패", err);
@@ -3598,7 +3767,7 @@ adminInquiriesBody.addEventListener("click", async (e) => {
       if (ta) ta.value = reply;
       saveBtn.textContent = "저장됨 ✓";
       toast("답변을 저장했어요");
-      updateAdminStats();
+      afterAdminChange();
       updateInquiryAdminCount();
     } catch (err) {
       console.error("[Mac.] 답변 저장 실패", err);
@@ -3618,7 +3787,7 @@ adminInquiriesBody.addEventListener("click", async (e) => {
       adminInquiries = adminInquiries.filter(x => x.id !== id);
       if (card.parentNode) card.parentNode.removeChild(card);
       if (!adminInquiries.length) renderAdminInquiriesPanel();
-      updateAdminStats();
+      afterAdminChange();
       updateInquiryAdminCount();
       toast("문의를 삭제했어요");
     } catch (err) {
@@ -3788,6 +3957,508 @@ $("inquiryRefreshBtn").addEventListener("click", () => {
   loadInquiryOrders();
   loadMyInquiries();
 });
+
+/* ══════════ 방문수 집계 (Firestore: analytics_daily/{YYYY-MM-DD} KST) ══════════
+   - 일반 방문자가 페이지에 들어오면 sessionStorage로 세션당 1회만 count를 atomic increment(1) 합니다.
+   - 관리자(oyuan171@gmail.com)로 로그인된 상태이거나, 한 번이라도 관리자로 로그인한 브라우저(localStorage)는 절대 세지 않습니다.
+   - 저장하는 값은 count(숫자)와 updatedAt(서버 시각)뿐 — IP·쿠키·개인정보는 수집하지 않습니다. */
+const ANALYTICS_COL = "analytics_daily";
+const VISIT_EXCLUDE_KEY = "mac323_exclude_visit";
+const VISIT_SESSION_KEY = "mac323_visit_counted";
+const KST_OFFSET_MS = 9 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+const WEEKDAY_KO = ["일", "월", "화", "수", "목", "금", "토"];
+
+function kstDateKey(ms) {
+  const t = (typeof ms === "number" ? ms : Date.now()) + KST_OFFSET_MS;
+  const d = new Date(t);
+  const p = function (n) { return String(n).padStart(2, "0"); };
+  return d.getUTCFullYear() + "-" + p(d.getUTCMonth() + 1) + "-" + p(d.getUTCDate());
+}
+function kstClockText(ms) {
+  const d = new Date((typeof ms === "number" ? ms : Date.now()) + KST_OFFSET_MS);
+  const p = function (n) { return String(n).padStart(2, "0"); };
+  return d.getUTCFullYear() + "." + p(d.getUTCMonth() + 1) + "." + p(d.getUTCDate()) + " (" + WEEKDAY_KO[d.getUTCDay()] + ") " + p(d.getUTCHours()) + ":" + p(d.getUTCMinutes()) + ":" + p(d.getUTCSeconds()) + " KST";
+}
+function kstDayLabel(dateKey) {
+  const parts = String(dateKey || "").split("-");
+  if (parts.length !== 3) return String(dateKey || "");
+  return Number(parts[1]) + "월 " + Number(parts[2]) + "일";
+}
+function kstRecentKeys(n, nowMs) {
+  const now = typeof nowMs === "number" ? nowMs : Date.now();
+  const todayStartUtc = Math.floor((now + KST_OFFSET_MS) / DAY_MS) * DAY_MS - KST_OFFSET_MS;
+  const keys = [];
+  for (let i = 0; i < n; i++) keys.push(kstDateKey(todayStartUtc - i * DAY_MS));
+  return keys; // [오늘, 어제, ...]
+}
+
+const visitState = {
+  excluded: false,
+  countStatus: "idle",  // idle | excluded | already | counted | pending
+  readStatus: "idle",   // idle | loading | ok | pending | error
+  todayKey: "",
+  counts: {}            // { "YYYY-MM-DD": count }
+};
+
+function readVisitExcludeFlag() {
+  try { return localStorage.getItem(VISIT_EXCLUDE_KEY) === "1"; } catch (e) { return false; }
+}
+function markVisitExcluded() {
+  try { localStorage.setItem(VISIT_EXCLUDE_KEY, "1"); } catch (e) {}
+  visitState.excluded = true;
+  visitState.countStatus = "excluded";
+}
+
+async function recordVisitIfNeeded() {
+  if (visitState.countStatus === "counted") return;
+  if (readVisitExcludeFlag()) {
+    visitState.excluded = true;
+    visitState.countStatus = "excluded";
+    renderVisitNote();
+    return;
+  }
+  const key = kstDateKey();
+  let already = false;
+  try { already = sessionStorage.getItem(VISIT_SESSION_KEY) === key; } catch (e) {}
+  if (already) { visitState.countStatus = "already"; return; }
+  if (!db) return;
+  try {
+    await setDoc(doc(db, ANALYTICS_COL, key), { count: increment(1), updatedAt: serverTimestamp() }, { merge: true });
+    try { sessionStorage.setItem(VISIT_SESSION_KEY, key); } catch (e) {}
+    visitState.countStatus = "counted";
+  } catch (err) {
+    // 보안 규칙 미게시(403 permission-denied) 등: 콘솔에만 남기고 화면은 그대로 둡니다.
+    visitState.countStatus = "pending";
+    console.error("[Mac.] 방문수 집계 실패(보안 규칙 게시 전일 수 있음)", err);
+  }
+}
+
+// auth 상태가 확정된 뒤에만 방문수 카운트를 시도합니다.
+function handleAuthForVisit(user) {
+  if (isAdmin(user)) {
+    markVisitExcluded();
+    renderVisitNote();
+    return;
+  }
+  visitState.excluded = readVisitExcludeFlag();
+  recordVisitIfNeeded();
+}
+
+function applyAnalyticsSnapshot(snap) {
+  const map = {};
+  const docs = (snap && snap.docs) ? snap.docs : [];
+  docs.forEach(function (d) {
+    const raw = Number((d.data() || {}).count);
+    if (isFinite(raw) && raw >= 0) map[d.id] = Math.floor(raw);
+  });
+  visitState.counts = map;
+  visitState.todayKey = kstDateKey();
+  visitState.readStatus = "ok";
+}
+
+async function loadAnalytics() {
+  if (!db) return;
+  if (visitState.readStatus !== "ok") visitState.readStatus = "loading";
+  try {
+    const snap = await getDocs(collection(db, ANALYTICS_COL));
+    applyAnalyticsSnapshot(snap);
+  } catch (err) {
+    visitState.readStatus = (err && err.code === "permission-denied") ? "pending" : "error";
+    console.error("[Mac.] 방문수 불러오기 실패(보안 규칙 게시 전일 수 있음)", err);
+  }
+  if (adminViewActive) renderBriefing();
+}
+
+/* ══════════ Mac. AI 브리핑 — 무료 · 외부 AI 호출 없음 · Firestore 실데이터 분석 ══════════ */
+let aiLastQuestion = "";
+let aiBusy = false;
+let adminFirstLoadDone = false;
+let lastAdminSig = "";
+let adminPanelsReady = false;
+let adminPollEnabled = true;
+let lastPollAt = 0;
+const AI_QUICK_LABEL = { visit: "오늘 방문수?", wait: "입금 대기 있어?", stock: "남은 재고?", todo: "오늘 할 일 추천" };
+
+function briefingFacts() {
+  const now = Date.now();
+  const todayKey = kstDateKey(now);
+  const stat = {};
+  STATUSES.forEach(function (s) { stat[s] = 0; });
+  let waitAmount = 0, confirmedRevenue = 0, expectedRevenue = 0, todayOrderCount = 0;
+  const waitOrders = [];
+  adminOrders.forEach(function (o) {
+    const st = STATUSES.indexOf(o.status) >= 0 ? o.status : STATUSES[0];
+    stat[st] += 1;
+    const t = Number(o.total) || 0;
+    expectedRevenue += t;
+    if (st === STATUSES[0]) { waitAmount += t; waitOrders.push(o); }
+    else { confirmedRevenue += t; }
+    if (kstDateKey(toMs(o.createdAt)) === todayKey) todayOrderCount += 1;
+  });
+  const unansweredList = adminInquiries.filter(function (i) { return i.status !== INQ_DONE; });
+  const sold = clampStockSold(stockState.sold);
+  const remaining = Math.max(0, MACBIT_LIMIT - sold);
+  const keys = kstRecentKeys(7, now);
+  const vals = keys.map(function (k) { return typeof visitState.counts[k] === "number" ? visitState.counts[k] : 0; });
+  const visitOk = visitState.readStatus === "ok";
+  return {
+    now: now,
+    todayKey: todayKey,
+    ordersOk: adminOrdersOk,
+    inqOk: adminInquiriesOk,
+    stat: stat,
+    ordersTotal: adminOrders.length,
+    todayOrderCount: todayOrderCount,
+    waitOrders: waitOrders,
+    waitAmount: waitAmount,
+    confirmedRevenue: confirmedRevenue,
+    expectedRevenue: expectedRevenue,
+    inqTotal: adminInquiries.length,
+    unansweredList: unansweredList,
+    unanswered: unansweredList.length,
+    sold: sold,
+    remaining: remaining,
+    stockOk: !!stockState.ok,
+    visitOk: visitOk,
+    todayVisits: visitOk ? vals[0] : null,
+    yesterdayVisits: visitOk ? vals[1] : 0,
+    weekVisits: visitOk ? vals.reduce(function (a, b) { return a + b; }, 0) : 0
+  };
+}
+
+function aiVisitLine(f) {
+  if (f.visitOk) {
+    const y = f.yesterdayVisits;
+    let s = "오늘(" + kstDayLabel(f.todayKey) + ") 관리자님을 뺀 방문자는 " + f.todayVisits + "명이고";
+    if (y > 0) {
+      const d = f.todayVisits - y;
+      if (d === 0) s += ", 어제(" + y + "명)와 같은 수예요.";
+      else s += ", 어제(" + y + "명)보다 " + Math.abs(d) + "명 " + (d > 0 ? "늘었어요." : "줄었어요.");
+    } else {
+      s += ", 최근 7일 누적은 " + f.weekVisits + "명이에요.";
+    }
+    return s;
+  }
+  if (visitState.readStatus === "pending") return "방문수는 Firestore 보안 규칙에 analytics_daily를 게시하면 그때부터 집계돼요.";
+  if (visitState.readStatus === "error") return "방문수를 불러오지 못했어요.";
+  return "방문수를 불러오는 중이에요.";
+}
+
+function aiOrderInquiryLine(f) {
+  if (!f.ordersOk && !f.inqOk) return "주문과 문의를 불러오지 못했어요.";
+  if (!f.ordersOk) {
+    return "주문 목록을 불러오지 못했어요." + (f.inqOk && f.unanswered > 0 ? " 답변을 기다리는 문의는 " + f.unanswered + "건이에요." : "");
+  }
+  const oTxt = f.ordersTotal === 0
+    ? "아직 들어온 주문은 없고"
+    : "주문은 모두 " + f.ordersTotal + "건" + (f.todayOrderCount > 0 ? "(오늘 " + f.todayOrderCount + "건)" : "") + "으로 확인된 매출 " + fmtWon(f.confirmedRevenue) + ", 예상 매출 " + fmtWon(f.expectedRevenue) + "이고";
+  const w = f.waitOrders.length;
+  const u = f.inqOk ? f.unanswered : 0;
+  if (!f.inqOk) return oTxt + ", 문의는 불러오지 못했어요.";
+  if (w > 0 && u > 0) return oTxt + ", 입금 확인 대기 " + w + "건(" + fmtWon(f.waitAmount) + ")과 미답변 문의 " + u + "건이 남아 있어요.";
+  if (w > 0) return oTxt + ", 입금 확인 대기 " + w + "건(" + fmtWon(f.waitAmount) + ")만 처리하면 돼요.";
+  if (u > 0) return oTxt + ", 미답변 문의 " + u + "건만 답변하면 돼요.";
+  if (f.ordersTotal === 0 && f.inqTotal === 0) return "아직 들어온 주문도 문의도 없어요.";
+  return oTxt + ", 처리할 입금 대기나 미답변 문의는 없어요.";
+}
+
+function aiStockLine(f) {
+  if (!f.stockOk) return "Mac. Bit 재고 문서를 아직 읽지 못해 기본값 0/10으로 보이며, 보안 규칙에 public/stock을 게시하면 실제 재고가 반영돼요.";
+  if (f.remaining <= 0) return "Mac. Bit 한정판 10개는 모두 팔려 지금은 품절 상태예요.";
+  if (f.sold <= 0) return "Mac. Bit 한정판 10개는 아직 하나도 팔리지 않아 10개 모두 남아 있어요.";
+  if (f.remaining <= STOCK_LOW_LEFT) return "Mac. Bit는 10개 중 " + f.sold + "개가 팔려 " + f.remaining + "개만 남았어요(잔여 3개 이하라 스토어에 빨간색으로 강조돼요).";
+  return "Mac. Bit는 10개 중 " + f.sold + "개가 팔려 " + f.remaining + "개 남아 있어요.";
+}
+
+function aiRecommendLine(f) {
+  const hasWait = f.ordersOk && f.waitOrders.length > 0;
+  const hasUn = f.inqOk && f.unanswered > 0;
+  if (hasWait && hasUn) return "지금은 입금 확인 대기 " + f.waitOrders.length + "건부터 확인해 '주문 확인'을 눌러 주고, 그다음 미답변 문의 " + f.unanswered + "건에 답변해 주세요.";
+  if (hasWait) return "지금은 입금 확인 대기 " + f.waitOrders.length + "건(" + fmtWon(f.waitAmount) + ")을 확인해 '주문 확인'을 눌러 주는 게 가장 좋아요.";
+  if (hasUn) return "지금은 미답변 문의 " + f.unanswered + "건에 답변을 달아 주는 게 가장 좋아요.";
+  if (!f.ordersOk || !f.inqOk) return "'새로 분석'을 눌러 주문·문의 데이터를 다시 불러와 주세요.";
+  if (!f.stockOk) {
+    if (f.ordersTotal === 0) return "아직 첫 주문이 없으니 @brand._mac에 Mac. Bit 사진이나 릴스를 하나 더 올려 손님을 불러보고, 보안 규칙에 public/stock도 게시해 주세요.";
+    return "@brand._mac에 새 게시물을 올려 방문자를 더 모아 보세요.";
+  }
+  if (f.remaining <= 0) return "10개가 모두 팔렸으니 2차 배치를 출력하거나 새 상품을 기획해 볼 때예요.";
+  if (f.remaining <= STOCK_LOW_LEFT) return "남은 " + f.remaining + "개가 팔리면 품절이니, 오늘 2차 배치 출력을 미리 준비해 두면 좋아요.";
+  if (f.ordersTotal === 0) return "아직 첫 주문이 없으니 @brand._mac에 Mac. Bit 사진이나 릴스를 하나 더 올려 손님을 불러보세요.";
+  if (f.todayOrderCount === 0) return "오늘은 아직 새 주문이 없으니 @brand._mac 스토리로 Mac. Bit를 한 번 더 알려 보세요.";
+  return "처리할 주문도 문의도 없어 오늘은 여유로워요. @brand._mac에 새 게시물을 올려 방문자를 더 모아 보세요.";
+}
+
+function aiSummaryText(f) {
+  return [aiVisitLine(f), aiOrderInquiryLine(f), aiStockLine(f), aiRecommendLine(f)].join(" ");
+}
+
+function aiFactsText(f) {
+  const seg = [];
+  if (f.ordersOk) {
+    const st = STATUSES.map(function (s) { return s + " " + f.stat[s]; }).join(" · ");
+    seg.push("주문 " + f.ordersTotal + "건 (" + st + ")");
+    seg.push("확인된 매출 " + fmtWon(f.confirmedRevenue) + " / 예상 매출 " + fmtWon(f.expectedRevenue));
+  } else {
+    seg.push("주문 데이터 불러오기 실패");
+  }
+  if (f.inqOk) seg.push("문의 " + f.inqTotal + "건 (미답변 " + f.unanswered + ")");
+  else seg.push("문의 데이터 불러오기 실패");
+  if (f.visitOk) seg.push("방문 오늘 " + f.todayVisits + "명 · 어제 " + f.yesterdayVisits + "명 · 최근 7일 " + f.weekVisits + "명");
+  else if (visitState.readStatus === "pending") seg.push("방문 집계 규칙 게시 대기");
+  else if (visitState.readStatus === "error") seg.push("방문수 불러오기 실패");
+  seg.push("Mac. Bit 한정 판매 " + f.sold + "/10" + (f.stockOk ? "" : " (규칙 게시 대기)"));
+  return seg.join(" · ");
+}
+
+function aiChipValues(f) {
+  let visit;
+  if (visitState.readStatus === "ok") visit = { text: f.todayVisits + "명", cls: "", box: "is-ok" };
+  else if (visitState.readStatus === "pending") visit = { text: "규칙 게시 대기", cls: "sm", box: "is-warn" };
+  else if (visitState.readStatus === "error") visit = { text: "불러오기 실패", cls: "sm", box: "is-warn" };
+  else visit = { text: "집계 중", cls: "sm", box: "" };
+  const wait = f.ordersOk
+    ? { text: f.waitOrders.length + "건", cls: "", box: f.waitOrders.length > 0 ? "is-warn" : "" }
+    : { text: "–", cls: "", box: "" };
+  const unans = f.inqOk
+    ? { text: f.unanswered + "건", cls: "", box: f.unanswered > 0 ? "is-warn" : "" }
+    : { text: "–", cls: "", box: "" };
+  const stock = { text: f.remaining + "/10", cls: "", box: f.remaining <= STOCK_LOW_LEFT ? "is-hot" : "" };
+  return { visit: visit, wait: wait, unans: unans, stock: stock };
+}
+
+function answerVisitQuick(f) {
+  if (visitState.readStatus === "pending") return "아직 방문수를 읽지 못했어요.\nFirestore 보안 규칙에 analytics_daily를 게시하면 그때부터 오늘 방문수가 집계돼요. (관리자 계정과 이 기기는 세지 않아요)";
+  if (visitState.readStatus === "error") return "방문수를 불러오지 못했어요. 잠시 후 '새로 분석'을 눌러 다시 확인해 주세요.";
+  if (!f.visitOk) return "방문수를 불러오는 중이에요. 잠시만 기다려 주세요.";
+  const y = f.yesterdayVisits;
+  let s = "오늘(" + kstDayLabel(f.todayKey) + ") 방문자는 관리자님을 빼고 " + f.todayVisits + "명이에요.";
+  if (y > 0) {
+    const d = f.todayVisits - y;
+    if (d === 0) s += " 어제(" + y + "명)와 같은 수예요.";
+    else if (d > 0) s += " 어제(" + y + "명)보다 " + d + "명 더 왔어요.";
+    else s += " 어제(" + y + "명)보다 " + (-d) + "명 적게 왔어요.";
+  }
+  s += "\n최근 7일 누적은 " + f.weekVisits + "명이에요. (관리자 계정과 이 기기의 방문은 빠져 있어요)";
+  return s;
+}
+
+function answerWaitQuick(f) {
+  if (!f.ordersOk) return "주문 목록을 불러오지 못해 입금 대기 주문을 확인할 수 없어요. 잠시 후 '새로 분석'을 눌러 주세요.";
+  if (!f.waitOrders.length) {
+    if (f.ordersTotal === 0) return "아직 주문이 하나도 없어서 입금 확인 대기 주문도 없어요.";
+    return "입금 확인 대기 중인 주문은 없어요. 지금까지 주문 " + f.ordersTotal + "건은 모두 확인됐어요.";
+  }
+  const list = f.waitOrders.slice().reverse(); // 오래 기다린 주문부터
+  const shown = list.slice(0, 4).map(function (o) {
+    return "· " + (o.orderNo || o.id) + " · " + (o.name || "주문자") + " · " + fmtWon(o.total);
+  });
+  if (list.length > 4) shown.push("· 외 " + (list.length - 4) + "건");
+  return "입금 확인 대기 주문이 " + f.waitOrders.length + "건, 모두 " + fmtWon(f.waitAmount) + "이에요.\n" + shown.join("\n") + "\n입금이 확인되면 각 주문 카드에서 '✓ 주문 확인'을 눌러 주세요.";
+}
+
+function answerStockQuick(f) {
+  if (!f.stockOk) return "Mac. Bit 재고 문서(public/stock)를 아직 읽지 못했어요.\n지금은 기본값 0/10으로 보여요 — 보안 규칙 게시 후 실제 값이 표시돼요.";
+  if (f.sold <= 0) return "Mac. Bit 한정판 10개 중 아직 팔린 개수가 없어요. 10개 모두 남아 있어요.";
+  if (f.remaining <= 0) return "Mac. Bit 한정판 10개가 모두 팔려 품절 상태예요. 스토어 카드에도 '품절 10/10'으로 보여요.";
+  if (f.remaining <= STOCK_LOW_LEFT) return "Mac. Bit는 10개 중 " + f.sold + "개가 팔려 " + f.remaining + "개만 남았어요.\n잔여 3개 이하라 스토어에 빨간색으로 강조돼요.";
+  return "Mac. Bit는 10개 중 " + f.sold + "개가 팔려 " + f.remaining + "개 남아 있어요.";
+}
+
+function answerTodoQuick(f) {
+  const items = [];
+  if (!f.ordersOk || !f.inqOk) items.push("'새로 분석'을 눌러 주문·문의 데이터를 다시 불러오기");
+  if (f.ordersOk && f.waitOrders.length > 0) items.push("입금 확인 대기 " + f.waitOrders.length + "건(" + fmtWon(f.waitAmount) + ") 입금 확인하고 '주문 확인' 누르기");
+  if (f.inqOk && f.unanswered > 0) items.push("미답변 문의 " + f.unanswered + "건에 답변 달기");
+  if (f.stockOk) {
+    if (f.remaining <= 0) items.push("2차 배치 출력 준비하거나 새 상품 기획하기");
+    else if (f.remaining <= STOCK_LOW_LEFT) items.push("남은 " + f.remaining + "개가 팔리면 품절 — 2차 배치 출력 미리 준비하기");
+  }
+  if (f.ordersOk && f.ordersTotal === 0) items.push("@brand._mac에 Mac. Bit 사진·릴스 올려 첫 주문 만들기");
+  else if (f.ordersOk && f.todayOrderCount === 0) items.push("@brand._mac 스토리로 오늘 한 번 더 홍보하기");
+  if (f.visitOk && f.todayVisits >= 10 && f.ordersTotal === 0) items.push("방문자는 " + f.todayVisits + "명이나 됐는데 주문이 없어요 — 상품 사진·설명 점검하기");
+  if (!f.stockOk) items.push("보안 규칙에 public/stock·analytics_daily 게시하기");
+  if (!items.length) items.push("오늘 처리할 일은 없어요 — @brand._mac에 새 게시물을 올려 방문자를 늘려 보기");
+  return "오늘 추천 할 일이에요.\n" + items.slice(0, 4).map(function (t, i) { return (i + 1) + ". " + t; }).join("\n");
+}
+
+function answerQuick(q) {
+  if (!adminFirstLoadDone) return "데이터를 아직 불러오는 중이에요. 잠시 후 다시 눌러 주세요.";
+  const f = briefingFacts();
+  if (q === "visit") return answerVisitQuick(f);
+  if (q === "wait") return answerWaitQuick(f);
+  if (q === "stock") return answerStockQuick(f);
+  if (q === "todo") return answerTodoQuick(f);
+  return "";
+}
+
+function setAiChip(boxId, valId, chip) {
+  const box = $(boxId), val = $(valId);
+  if (val) { val.textContent = chip.text; val.className = "ai-chip-val" + (chip.cls ? " " + chip.cls : ""); }
+  if (box) box.className = "ai-chip" + (chip.box ? " " + chip.box : "");
+}
+
+function renderAiClock() {
+  const el = $("aiClock");
+  if (el) el.textContent = kstClockText();
+}
+
+function renderVisitNote() {
+  const el = $("aiVisitNote");
+  if (!el) return;
+  const excluded = readVisitExcludeFlag();
+  if (excluded) {
+    el.innerHTML = '<span>이 기기는 방문수에서 제외됨 — 관리자 로그인 기록이 있어 이 브라우저의 방문은 세지 않아요.</span><button class="ai-note-btn" type="button" data-visit-toggle="off">테스트용 제외 해제</button>';
+  } else {
+    el.innerHTML = '<span>이 기기는 방문수 집계 대상이에요. (관리자로 로그인하면 자동으로 다시 제외돼요)</span><button class="ai-note-btn" type="button" data-visit-toggle="on">이 기기 제외</button>';
+  }
+}
+
+function renderAiBubbleAnswer(q) {
+  const bubble = $("aiBubble"), qEl = $("aiBubbleQ"), aEl = $("aiBubbleA");
+  if (!bubble || !qEl || !aEl) return;
+  bubble.hidden = false;
+  qEl.textContent = AI_QUICK_LABEL[q] || q;
+  aEl.textContent = answerQuick(q);
+  Array.prototype.forEach.call(document.querySelectorAll(".ai-q"), function (b) {
+    b.classList.toggle("on", b.getAttribute("data-q") === q);
+  });
+}
+
+function askAiQuestion(q) {
+  if (!AI_QUICK_LABEL[q]) return;
+  aiLastQuestion = q;
+  renderAiBubbleAnswer(q);
+  const bubble = $("aiBubble");
+  if (bubble) { bubble.classList.remove("pop"); void bubble.offsetWidth; bubble.classList.add("pop"); }
+}
+
+function renderBriefing() {
+  renderAiClock();
+  const summaryEl = $("aiSummary"), factsEl = $("aiFacts");
+  if (!adminFirstLoadDone) {
+    if (summaryEl) summaryEl.textContent = "관리자 데이터를 불러오는 중이에요. 잠시만 기다려 주세요.";
+    if (factsEl) factsEl.textContent = "";
+    const pendingRules = visitState.readStatus === "pending";
+    setAiChip("aiChipVisitBox", "aiChipVisit", { text: pendingRules ? "규칙 게시 대기" : "집계 중", cls: "sm", box: pendingRules ? "is-warn" : "" });
+    setAiChip("aiChipWaitBox", "aiChipWait", { text: "–", cls: "", box: "" });
+    setAiChip("aiChipUnansBox", "aiChipUnans", { text: "–", cls: "", box: "" });
+    setAiChip("aiChipStockBox", "aiChipStock", { text: "–", cls: "", box: "" });
+    renderVisitNote();
+    if (aiLastQuestion) renderAiBubbleAnswer(aiLastQuestion);
+    return;
+  }
+  const f = briefingFacts();
+  if (summaryEl) summaryEl.textContent = aiSummaryText(f);
+  if (factsEl) factsEl.textContent = aiFactsText(f);
+  const cv = aiChipValues(f);
+  setAiChip("aiChipVisitBox", "aiChipVisit", cv.visit);
+  setAiChip("aiChipWaitBox", "aiChipWait", cv.wait);
+  setAiChip("aiChipUnansBox", "aiChipUnans", cv.unans);
+  setAiChip("aiChipStockBox", "aiChipStock", cv.stock);
+  if (aiLastQuestion) renderAiBubbleAnswer(aiLastQuestion);
+  renderVisitNote();
+}
+
+function adminDataSig() {
+  return JSON.stringify([
+    adminOrders.map(function (o) { return [o.id, o.status, o.confirmed ? 1 : 0, o.carrier || "", o.trackingNo || "", o.total || 0]; }),
+    adminInquiries.map(function (i) { return [i.id, i.status, i.reply || ""]; }),
+    stockState.sold,
+    visitState.readStatus,
+    visitState.counts
+  ]);
+}
+function afterAdminChange() {
+  lastAdminSig = adminDataSig();
+  adminPanelsReady = true;
+  updateAdminStats();
+  renderBriefing();
+}
+function adminFieldFocused() {
+  const ae = document.activeElement;
+  if (!ae || !ae.closest) return false;
+  return !!(ae.closest("#adminOrdersBody") || ae.closest("#adminInquiriesBody") || ae.closest("#adminStockCard"));
+}
+function pollAdminData(force) {
+  if (!adminPollEnabled) return;
+  if (!adminViewActive || !isAdmin(currentUser) || !db) return;
+  if (adminLoading) return;
+  if (!force && document.visibilityState === "hidden") return;
+  if (!force && adminFieldFocused()) return;
+  lastPollAt = Date.now();
+  loadAdminData(false);
+}
+
+const aiQuickEl = $("aiQuick");
+if (aiQuickEl) aiQuickEl.addEventListener("click", function (e) {
+  const btn = e.target.closest ? e.target.closest(".ai-q") : null;
+  if (!btn) return;
+  askAiQuestion(btn.getAttribute("data-q"));
+});
+const aiVisitNoteEl = $("aiVisitNote");
+if (aiVisitNoteEl) aiVisitNoteEl.addEventListener("click", function (e) {
+  const btn = e.target.closest ? e.target.closest("[data-visit-toggle]") : null;
+  if (!btn) return;
+  const mode = btn.getAttribute("data-visit-toggle");
+  try {
+    if (mode === "on") localStorage.setItem(VISIT_EXCLUDE_KEY, "1");
+    else localStorage.removeItem(VISIT_EXCLUDE_KEY);
+  } catch (err) {}
+  visitState.excluded = mode === "on";
+  renderVisitNote();
+  toast(mode === "on" ? "이 기기를 방문수에서 제외했어요" : "이제 이 기기도 방문수에 포함돼요");
+});
+const aiRefreshBtn = $("aiRefreshBtn");
+if (aiRefreshBtn) aiRefreshBtn.addEventListener("click", async function () {
+  if (aiBusy) return;
+  aiBusy = true;
+  aiRefreshBtn.disabled = true;
+  aiRefreshBtn.textContent = "분석 중…";
+  const card = $("aiCard");
+  if (card) card.classList.add("analyzing");
+  try {
+    if (db && isAdmin(currentUser)) {
+      await Promise.all([
+        loadAdminData(false, true),
+        new Promise(function (res) { setTimeout(res, 420); })
+      ]);
+    } else {
+      await loadAnalytics();
+    }
+  } catch (err) {
+    console.error("[Mac.] AI 브리핑 새로 분석 실패", err);
+  } finally {
+    renderBriefing();
+    if (card) card.classList.remove("analyzing");
+    aiRefreshBtn.disabled = false;
+    aiRefreshBtn.textContent = "새로 분석";
+    aiBusy = false;
+    toast("최신 데이터로 다시 분석했어요");
+  }
+});
+
+// KST 시계 + 자정이 지나면 날짜 키를 새로 고칩니다.
+setInterval(function () {
+  renderAiClock();
+  const key = kstDateKey();
+  if (visitState.todayKey && visitState.todayKey !== key) {
+    visitState.todayKey = key;
+    if (adminViewActive) loadAnalytics();
+  }
+}, 1000);
+
+// 관리자 화면이 열려 있는 동안 30초마다 주문·문의·재고·방문수를 조용히 다시 읽어 브리핑을 자동 갱신합니다.
+setInterval(function () { pollAdminData(false); }, 30000);
+document.addEventListener("visibilitychange", function () {
+  if (document.visibilityState === "visible" && adminViewActive && Date.now() - lastPollAt > 12000) {
+    pollAdminData(true);
+  }
+});
+
+renderAiClock();
+renderVisitNote();
+renderBriefing();
 
 /* ── 운송장 번호 복사 ── */
 document.addEventListener("click", async (e) => {
