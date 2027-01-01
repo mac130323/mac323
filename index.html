@@ -1487,6 +1487,142 @@
   }
   .account-chip .avatar-fallback[hidden] { display: none !important; }
   .account-chip .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .account-chip.needs-verify { cursor: pointer; border-color: color-mix(in srgb, #ff9f0a 50%, var(--line)); }
+
+  /* ── Login / Sign up sheet (Google + 이메일·비밀번호) ── */
+  .auth-sheet { max-width: 460px; }
+  .auth-lead { margin: 2px 0 14px; font-size: 13px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+  .auth-google-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .auth-google-btn:active { transform: scale(0.99); }
+  .auth-google-btn:disabled { opacity: .6; cursor: default; }
+  .auth-google-btn .g-icon { width: 18px; height: 18px; }
+  .auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0 12px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .auth-divider::before,
+  .auth-divider::after { content: ""; flex: 1 1 auto; height: 1px; background: var(--line); }
+  .auth-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    margin-bottom: 14px;
+    border-radius: 14px;
+    background: var(--bg-sub);
+    border: 1px solid var(--line);
+  }
+  .auth-tab {
+    flex: 1 1 0;
+    min-height: 40px;
+    padding: 0 8px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .auth-tab.active { background: var(--card); color: var(--ink); box-shadow: 0 1px 4px rgba(0, 0, 0, .10); }
+  .auth-field { margin-bottom: 10px; }
+  .auth-field label { display: block; margin-bottom: 6px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .auth-field .inq-input { background: var(--card); }
+  .auth-row-end { display: flex; justify-content: flex-end; margin: -2px 0 10px; }
+  .auth-link-btn {
+    padding: 6px 2px;
+    border: none;
+    background: transparent;
+    color: var(--accent);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .auth-submit { margin-top: 4px; }
+  .auth-hint { margin: 10px 0 12px; font-size: 11.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+  .auth-back-btn { width: 100%; min-height: 44px; margin-top: 8px; }
+  .auth-msg {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .auth-msg.err { background: color-mix(in srgb, #ff3b30 13%, var(--card)); border: 1px solid color-mix(in srgb, #ff3b30 35%, var(--line)); color: #b3261e; }
+  .auth-msg.ok { background: color-mix(in srgb, #34c759 16%, var(--card)); border: 1px solid color-mix(in srgb, #34c759 38%, var(--line)); color: #1a6e2e; }
+  @media (prefers-color-scheme: dark) {
+    .auth-msg.err { color: #ff8a80; }
+    .auth-msg.ok { color: #6fe08c; }
+  }
+  .auth-verify-box {
+    padding: 16px 14px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--bg-sub);
+    text-align: center;
+  }
+  .auth-verify-icon { font-size: 30px; line-height: 1; margin-bottom: 8px; }
+  .auth-verify-title { margin: 0 0 6px; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+  .auth-verify-text { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+  .auth-verify-email { color: var(--ink); word-break: break-all; }
+  .auth-verify-sub { margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+  .auth-verify-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .auth-verify-actions .order-save-btn { width: 100%; }
+  .auth-verify-actions .ghost-btn { min-height: 44px; width: 100%; }
+  .member-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .member-filter[hidden] { display: none !important; }
+  .member-filter-chip { min-height: 36px; padding: 0 12px; font-size: 12.5px; font-weight: 700; }
+  .member-filter-chip span { opacity: .75; font-variant-numeric: tabular-nums; }
+  .member-badges { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; flex: 0 0 auto; }
+  .provider-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .provider-badge.p-google { background: color-mix(in srgb, #4285f4 16%, var(--card)); color: #1553b7; }
+  .provider-badge.p-password { background: color-mix(in srgb, #af52de 18%, var(--card)); color: #6b2496; }
+  @media (prefers-color-scheme: dark) {
+    .provider-badge.p-google { color: #8ab8ff; }
+    .provider-badge.p-password { color: #dba7f7; }
+  }
+  .admin-stats.member-stats { grid-template-columns: repeat(3, 1fr); margin-top: 10px; }
+  .member-stats .astat-lbl { width: 100%; min-height: 2.6em; display: flex; align-items: flex-end; justify-content: flex-start; text-align: left; line-height: 1.3; }
+  .astat-sub { font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.35; word-break: keep-all; }
+  @media (max-width: 600px) {
+    .admin-stats.member-stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .member-stats .astat { padding: 12px 10px; }
+    .member-stats .astat-lbl { font-size: 11px; }
+    .member-stats .astat-num { font-size: 22px; }
+    .member-stats .astat-sub { font-size: 10.5px; }
+  }
 
   /* Order save box inside pay panel */
   .order-save-box {
@@ -1801,7 +1937,7 @@
   .admin-sub { margin: 6px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
   .admin-refresh { flex: 0 0 auto; min-height: 42px; }
   .admin-refresh:disabled { opacity: .6; cursor: default; }
-  .admin-stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 18px; }
+  .admin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
   .astat {
     display: flex;
     flex-direction: column;
@@ -2302,7 +2438,7 @@
   <div class="nav-actions">
     <button class="pill-btn primary" id="googleLoginBtn" type="button">
       <svg class="g-icon" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.5l6.2 5.2C37 38.4 44 33 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>
-      Google 로그인
+      로그인 / 가입
     </button>
     <span class="account-chip" id="accountChip" hidden>
       <img id="accountAvatarImg" alt="" referrerpolicy="no-referrer" hidden>
@@ -2485,7 +2621,7 @@
         <span class="ai-chip-val" id="aiChipStock">–</span>
       </div>
       <div class="ai-chip" id="aiChipMembersBox">
-        <span class="ai-chip-lbl">구글 회원수 (관리자 제외)</span>
+        <span class="ai-chip-lbl">전체 회원수 (관리자 제외)</span>
         <span class="ai-chip-val sm" id="aiChipMembers">–</span>
       </div>
     </div>
@@ -2508,7 +2644,11 @@
     <div class="astat"><span class="astat-lbl">입금 확인 대기</span><span class="astat-num" id="statWait">0</span></div>
     <div class="astat"><span class="astat-lbl">미답변 문의</span><span class="astat-num" id="statUnanswered">0</span></div>
     <div class="astat"><span class="astat-lbl">발송 완료</span><span class="astat-num" id="statShipped">0</span></div>
-    <div class="astat"><span class="astat-lbl wrap">구글 회원수 (관리자 제외)</span><span class="astat-num" id="statMembers">0</span></div>
+  </div>
+  <div class="admin-stats member-stats" aria-label="회원 요약 (관리자 제외)">
+    <div class="astat"><span class="astat-lbl wrap">전체 회원수 (관리자 제외)</span><span class="astat-num" id="statMembersTotal">0</span><span class="astat-sub" id="statMembersTotalSub">구글 + 일반</span></div>
+    <div class="astat"><span class="astat-lbl wrap">구글 가입</span><span class="astat-num" id="statMembersGoogle">0</span><span class="astat-sub" id="statMembersGoogleSub">Google 로그인</span></div>
+    <div class="astat"><span class="astat-lbl wrap">일반 가입</span><span class="astat-num" id="statMembersPassword">0</span><span class="astat-sub" id="statMembersPasswordSub">인증됨 0 · 인증 대기 0</span></div>
   </div>
 
   <div class="admin-tabs" role="tablist" aria-label="관리자 메뉴">
@@ -2596,8 +2736,13 @@
 
   <div class="admin-panel" id="adminMembersPanel" role="tabpanel" aria-labelledby="atabMembers" hidden>
     <div class="member-note">
-      <strong>구글 로그인한 회원</strong>만 집계해요. 관리자 계정은 세지 않으며, 이 목록은 관리자 페이지 안에서만 보여요.<br>
-      표시 항목: 이메일 · 이름 · 최초/최근 로그인 시각(KST). 비밀번호·전화번호·프로필 사진은 저장하지 않아요.
+      <strong>Google 로그인</strong>과 <strong>이메일·비밀번호</strong>로 가입한 회원을 모두 집계해요. 관리자 계정은 세지 않으며, 이 목록은 관리자 페이지 안에서만 보여요.<br>
+      표시 항목: 가입 방식 · 인증 여부 · 닉네임 · 이메일 · 최초/최근 로그인 시각(KST). 비밀번호는 Firebase Auth에만 암호화되어 저장되고 Firestore에는 저장하지 않아요.
+    </div>
+    <div class="member-filter" id="memberFilter" role="group" aria-label="가입 방식 필터" hidden>
+      <button class="method-chip member-filter-chip active" data-mfilter="all" type="button" aria-pressed="true">전체 <span id="mfAllCount">0</span></button>
+      <button class="method-chip member-filter-chip" data-mfilter="google" type="button" aria-pressed="false">구글 <span id="mfGoogleCount">0</span></button>
+      <button class="method-chip member-filter-chip" data-mfilter="password" type="button" aria-pressed="false">일반 <span id="mfPasswordCount">0</span></button>
     </div>
     <div class="msg-admin-bar"><span class="admin-count" id="memberSummary"></span></div>
     <div id="adminMembersBody"><p class="empty-note">가입 회원을 불러오는 중…</p></div>
@@ -2700,15 +2845,15 @@
         </div>
         <div class="bank-guide" id="bankGuide">
           <strong>입금자명 꼭 확인해 주세요</strong>
-          <p>입금자명에 로그인한 Google 계정 이름을 꼭 적어서 보내 주세요. 입금 확인 후 관리자가 직접 주문 확인을 눌러 드립니다.</p>
-          <p class="bank-guide-example" id="bankHolderHint">Google 로그인 후 표시되는 계정 이름으로 입금해 주세요.</p>
+          <p>입금자명에 로그인한 계정 이름을 꼭 적어서 보내 주세요. 입금 확인 후 관리자가 직접 주문 확인을 눌러 드립니다.</p>
+          <p class="bank-guide-example" id="bankHolderHint">로그인 후 표시되는 계정 이름으로 입금해 주세요.</p>
         </div>
         <p class="bank-note">입금 후 인스타 DM으로 성함/배송 정보 남겨 주세요.</p>
       </div>
 
       <div class="order-save-box" id="orderSaveBox">
         <p class="osb-title">주문 기록하기</p>
-        <p class="osb-sub">Google 로그인 후 이 주문을 저장하면 주문내역에서 배송상태·운송장을 확인할 수 있어요.</p>
+        <p class="osb-sub">로그인 후 이 주문을 저장하면 주문내역에서 배송상태·운송장을 확인할 수 있어요.</p>
         <div class="osb-method" id="methodChips" role="radiogroup" aria-label="결제수단 선택">
           <button class="method-chip" type="button" data-method="DM 결제 (인스타)">인스타 DM</button>
           <button class="method-chip" type="button" data-method="계좌이체">계좌이체</button>
@@ -2721,6 +2866,93 @@
     <textarea class="order-box" id="orderPreview" rows="4" readonly style="display:none"></textarea>
     <button class="secondary-btn" id="copyOrderBtn" type="button">주문서 만들기 (길게 눌러 복사)</button>
     <button class="secondary-btn" id="clearCartBtn" type="button">장바구니 비우기</button>
+  </div>
+</div>
+
+<!-- Login / Sign up Sheet (Google + 이메일·비밀번호) -->
+<div class="backdrop" id="authBackdrop">
+  <div class="sheet auth-sheet" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="sheet-head">
+      <h2 id="authTitle">로그인 / 가입</h2>
+      <button class="close-btn" id="authClose" type="button" aria-label="닫기">×</button>
+    </div>
+
+    <div id="authMain">
+      <p class="auth-lead">Google 계정으로 바로 시작하거나, 닉네임과 비밀번호를 만들어 가입할 수 있어요.</p>
+      <button class="auth-google-btn" id="authGoogleBtn" type="button">
+        <svg class="g-icon" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.5l6.2 5.2C37 38.4 44 33 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>
+        Google로 계속하기
+      </button>
+      <div class="auth-divider"><span>또는 이메일로</span></div>
+      <div class="auth-tabs" role="tablist" aria-label="이메일 로그인 또는 회원가입">
+        <button class="auth-tab active" id="authTabLogin" data-authtab="login" type="button" role="tab" aria-selected="true">이메일로 로그인</button>
+        <button class="auth-tab" id="authTabSignup" data-authtab="signup" type="button" role="tab" aria-selected="false">이메일로 회원가입</button>
+      </div>
+
+      <form id="authLoginForm" novalidate>
+        <div class="auth-field">
+          <label for="authLoginEmail">이메일</label>
+          <input class="inq-input" id="authLoginEmail" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com">
+        </div>
+        <div class="auth-field">
+          <label for="authLoginPassword">비밀번호</label>
+          <input class="inq-input" id="authLoginPassword" type="password" autocomplete="current-password" placeholder="비밀번호를 입력해 주세요">
+        </div>
+        <div class="auth-row-end">
+          <button class="auth-link-btn" id="authForgotBtn" type="button">비밀번호 찾기</button>
+        </div>
+        <button class="order-save-btn auth-submit" id="authLoginSubmit" type="submit">로그인</button>
+      </form>
+
+      <form id="authSignupForm" novalidate hidden>
+        <div class="auth-field">
+          <label for="authSignupNickname">닉네임</label>
+          <input class="inq-input" id="authSignupNickname" type="text" maxlength="20" autocomplete="nickname" placeholder="사이트에서 표시할 이름 (최대 20자)">
+        </div>
+        <div class="auth-field">
+          <label for="authSignupEmail">이메일</label>
+          <input class="inq-input" id="authSignupEmail" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com">
+        </div>
+        <div class="auth-field">
+          <label for="authSignupPassword">비밀번호</label>
+          <input class="inq-input" id="authSignupPassword" type="password" autocomplete="new-password" placeholder="6자 이상">
+        </div>
+        <div class="auth-field">
+          <label for="authSignupPassword2">비밀번호 확인</label>
+          <input class="inq-input" id="authSignupPassword2" type="password" autocomplete="new-password" placeholder="비밀번호를 한 번 더 입력해 주세요">
+        </div>
+        <p class="auth-hint">가입하면 입력한 이메일로 인증 메일을 보내요. 인증을 마치기 전에는 주문 저장·문의 등록이 제한돼요. 비밀번호는 Firestore에 저장되지 않아요.</p>
+        <button class="order-save-btn auth-submit" id="authSignupSubmit" type="submit">회원가입</button>
+      </form>
+      <p class="auth-msg" id="authMsg" role="alert" hidden></p>
+    </div>
+
+    <form id="authResetForm" novalidate hidden>
+      <p class="auth-lead">가입한 이메일을 입력하면 새 비밀번호를 만들 수 있는 재설정 메일을 보내 드려요. (Firebase 자동 발송 · 무료)</p>
+      <div class="auth-field">
+        <label for="authResetEmail">가입한 이메일</label>
+        <input class="inq-input" id="authResetEmail" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com">
+      </div>
+      <button class="order-save-btn auth-submit" id="authResetSubmit" type="submit">비밀번호 재설정 메일 보내기</button>
+      <button class="ghost-btn auth-back-btn" id="authResetBack" type="button">← 로그인으로 돌아가기</button>
+      <p class="auth-msg" id="authResetMsg" role="alert" hidden></p>
+      <p class="auth-hint">보안을 위해 가입 여부와 상관없이 같은 안내를 보여 드려요. 가입된 이메일이면 재설정 메일을 보냈어요. 스팸함도 확인해 주세요. Google로만 가입한 계정은 비밀번호가 없어 ‘Google로 계속하기’를 이용해 주세요.</p>
+    </form>
+
+    <div id="authVerify" hidden>
+      <div class="auth-verify-box">
+        <div class="auth-verify-icon" aria-hidden="true">✉️</div>
+        <p class="auth-verify-title" id="authVerifyTitle">인증 메일을 보냈어요</p>
+        <p class="auth-verify-text"><strong class="auth-verify-email" id="authVerifyEmail"></strong>로 보낸 메일의 <strong>인증 링크</strong>를 눌러 주세요.<br>인증을 마치면 아래 <strong>인증 완료 새로고침</strong>을 눌러 주세요. 스팸함도 확인해 주세요.</p>
+        <p class="auth-verify-sub" id="authVerifySub">이메일 인증 전에는 주문 저장·문의 등록이 잠시 제한돼요.</p>
+      </div>
+      <div class="auth-verify-actions">
+        <button class="order-save-btn" id="authResendBtn" type="button">인증 메일 다시 보내기</button>
+        <button class="ghost-btn" id="authRecheckBtn" type="button">인증 완료 새로고침</button>
+        <button class="ghost-btn" id="authVerifySignout" type="button">다른 계정으로 로그인</button>
+      </div>
+      <p class="auth-msg" id="authVerifyMsg" role="alert" hidden></p>
+    </div>
   </div>
 </div>
 
@@ -2744,8 +2976,8 @@
     </div>
 
     <div class="inq-gate" id="inquiryAuthGate" hidden>
-      <p>Google 로그인 후 문의를 남기고 답변을 확인할 수 있어요.</p>
-      <button class="primary-btn" id="inqLoginBtn" type="button">Google 로그인</button>
+      <p>로그인 후 문의를 남기고 답변을 확인할 수 있어요.</p>
+      <button class="primary-btn" id="inqLoginBtn" type="button">로그인 / 가입</button>
     </div>
 
     <div id="inquiryAuthed" hidden>
@@ -3760,7 +3992,7 @@
       ...items.map(it => `- ${it.name} (${it.color}) × ${it.qty}개 = ${fmt(it.price * it.qty)}`),
       `배송비: ${ship === 0 ? "무료" : fmt(ship)}`,
       `총 결제예상: ${fmt(sub + ship)}`,
-      holder ? `계좌이체 시 입금자명: ${holder} (Google 계정 이름)` : "계좌이체 시 입금자명에 Google 로그인 계정 이름을 적어 주세요.",
+      holder ? `계좌이체 시 입금자명: ${holder} (로그인 계정 이름)` : "계좌이체 시 입금자명에 로그인 계정 이름을 적어 주세요.",
       "받으실 분 / 주소 / 연락처:"
     ];
     return lines.join("\n");
@@ -4151,7 +4383,9 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {
   getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-  signOut, onAuthStateChanged, setPersistence, browserLocalPersistence
+  signOut, onAuthStateChanged, setPersistence, browserLocalPersistence,
+  createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification,
+  sendPasswordResetEmail, updateProfile
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {
   getFirestore, collection, addDoc, doc, updateDoc, deleteDoc, getDocs, query, where, serverTimestamp,
@@ -4262,7 +4496,7 @@ function updateBankGuide() {
   const nm = accountDisplayName(currentUser);
   hint.textContent = nm
     ? ("입금자명 예시: " + nm)
-    : "Google 로그인 후 표시되는 계정 이름으로 입금해 주세요.";
+    : "로그인 후 표시되는 계정 이름으로 입금해 주세요.";
 }
 
 /* ── Auth UI ── */
@@ -4365,7 +4599,9 @@ function renderAuthUI(user) {
   if (loggedIn) {
     const nm = accountDisplayName(currentUser) || "고객";
     accountName.textContent = nm;
-    accountChip.title = currentUser.email || nm;
+    const needsVerify = !admin && currentUser.emailVerified === false;
+    accountChip.classList.toggle("needs-verify", needsVerify);
+    accountChip.title = needsVerify ? ((currentUser.email || nm) + " · 이메일 인증 대기 (눌러서 인증하기)") : (currentUser.email || nm);
     if (currentUser.photoURL) {
       avatarImg.src = currentUser.photoURL;
       avatarImg.hidden = false;
@@ -4380,6 +4616,7 @@ function renderAuthUI(user) {
     ordersBackdrop.classList.remove("open");
     adminInitialAutoDone = false;
     adminFirstLoadDone = false;
+    memberRegisterUid = "";
     if (adminViewActive) setAdminView(false);
   } else if (admin && !adminInitialAutoDone) {
     // 관리자 계정으로 로그인하면 카운트다운/스토어 대신 관리자 페이지를 먼저 보여 줍니다.
@@ -4391,7 +4628,7 @@ function renderAuthUI(user) {
     markVisitExcluded();
   } else if (loggedIn) {
     visitState.excluded = readVisitExcludeFlag();
-    registerMemberIfNeeded(currentUser);
+    if (!suppressAutoRegister) registerMemberIfNeeded(currentUser);
   }
   updateNavForView();
   updateBankGuide();
@@ -4416,8 +4653,10 @@ async function signInWithGoogle() {
       try { await signInWithRedirect(auth, provider); } catch (e2) { console.error(e2); toast("Google 로그인에 실패했어요"); }
       return null;
     }
-    console.error("[M323.] Google 로그인 실패", err);
-    toast("Google 로그인에 실패했어요 (" + (code ? code.replace("auth/", "") : "오류") + ")");
+    console.warn("[M323.] Google 로그인 실패", code || err);
+    const gmsg = friendlyGoogleError(code);
+    if (authBackdrop && authBackdrop.classList.contains("open")) setAuthMsg(gmsg, "err");
+    else toast(gmsg);
     return null;
   }
 }
@@ -4434,10 +4673,367 @@ if (auth) {
 }
 // 손님도 비로그인 상태로 공개 한정 수량(public/stock)을 읽어 0/10~10/10을 표시합니다.
 loadPublicStock();
-loginBtn.addEventListener("click", () => { signInWithGoogle(); });
+loginBtn.addEventListener("click", () => { openAuthModal({ tab: "login" }); });
 logoutBtn.addEventListener("click", async () => {
   if (!auth) return;
   try { await signOut(auth); toast("로그아웃했어요"); } catch (e) { console.error(e); }
+});
+
+/* ── 로그인 / 회원가입 모달 (Google + 이메일·비밀번호 + 인증메일 + 비번 재설정) ──
+   - Google 로그인은 기존 그대로 signInWithPopup(막히면 redirect)을 사용합니다.
+   - 이메일 가입: createUserWithEmailAndPassword → updateProfile(닉네임) → sendEmailVerification → users/{uid} 기록.
+   - 비밀번호 재설정: Firebase 기본 무료 메일(sendPasswordResetEmail). 개인 Gmail 발송 없음.
+   - 비밀번호는 Firebase Auth에만 암호화 저장되고 Firestore에는 절대 저장하지 않습니다. */
+let suppressAutoRegister = false;
+let authAfterSuccess = null;
+let authBusy = false;
+let authResendBusy = false;
+let authRecheckBusy = false;
+
+const authBackdrop = $("authBackdrop");
+const authTitleEl = $("authTitle");
+const authMainEl = $("authMain");
+const authResetForm = $("authResetForm");
+const authVerifyEl = $("authVerify");
+const authMsgEl = $("authMsg");
+const authResetMsgEl = $("authResetMsg");
+const authVerifyMsgEl = $("authVerifyMsg");
+const authLoginForm = $("authLoginForm");
+const authSignupForm = $("authSignupForm");
+const authLoginEmail = $("authLoginEmail");
+const authLoginPassword = $("authLoginPassword");
+const authSignupNickname = $("authSignupNickname");
+const authSignupEmail = $("authSignupEmail");
+const authSignupPassword = $("authSignupPassword");
+const authSignupPassword2 = $("authSignupPassword2");
+const authResetEmail = $("authResetEmail");
+const authLoginSubmit = $("authLoginSubmit");
+const authSignupSubmit = $("authSignupSubmit");
+const authResetSubmit = $("authResetSubmit");
+const authGoogleBtn = $("authGoogleBtn");
+const authVerifyEmailEl = $("authVerifyEmail");
+const authVerifyTitleEl = $("authVerifyTitle");
+const authVerifySubEl = $("authVerifySub");
+const authResendBtn = $("authResendBtn");
+const authRecheckBtn = $("authRecheckBtn");
+const authVerifySignoutBtn = $("authVerifySignout");
+const authTabLogin = $("authTabLogin");
+const authTabSignup = $("authTabSignup");
+
+function isValidEmail(s) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s || "").trim()); }
+
+function clearAuthMessages() {
+  [authMsgEl, authResetMsgEl, authVerifyMsgEl].forEach(function (el) {
+    if (!el) return;
+    el.hidden = true; el.textContent = ""; el.className = "auth-msg";
+  });
+}
+function setAuthMsgOn(el, text, kind) {
+  if (!el) return;
+  el.textContent = text;
+  el.className = "auth-msg " + (kind === "ok" ? "ok" : "err");
+  el.hidden = false;
+}
+function setAuthMsg(text, kind) {
+  if (authResetForm && !authResetForm.hidden) return setAuthMsgOn(authResetMsgEl, text, kind);
+  if (authVerifyEl && !authVerifyEl.hidden) return setAuthMsgOn(authVerifyMsgEl, text, kind);
+  return setAuthMsgOn(authMsgEl, text, kind);
+}
+function friendlyAuthError(err) {
+  const code = (err && err.code) || "";
+  switch (code) {
+    case "auth/invalid-email": return "이메일 형식이 올바르지 않아요. 예: name@example.com";
+    case "auth/missing-email": return "이메일을 입력해 주세요.";
+    case "auth/missing-password": return "비밀번호를 입력해 주세요.";
+    case "auth/weak-password": return "비밀번호는 6자 이상으로 만들어 주세요.";
+    case "auth/email-already-in-use": return "이미 가입된 이메일이에요. Google로 가입했다면 ‘Google로 계속하기’를, 비밀번호가 기억나지 않으면 ‘비밀번호 찾기’를 눌러 주세요.";
+    case "auth/invalid-credential":
+    case "auth/invalid-login-credentials":
+    case "auth/wrong-password":
+    case "auth/user-not-found": return "이메일 또는 비밀번호가 맞지 않아요. 비밀번호가 기억나지 않으면 ‘비밀번호 찾기’를 눌러 주세요.";
+    case "auth/too-many-requests": return "시도가 너무 많아요. 잠시 후 다시 시도해 주세요.";
+    case "auth/network-request-failed": return "네트워크 연결을 확인한 뒤 다시 시도해 주세요.";
+    case "auth/user-disabled": return "이 계정은 사용할 수 없어요. 다른 계정으로 시도해 주세요.";
+    case "auth/operation-not-allowed": return "이메일 로그인이 아직 준비 중이에요. 우선 ‘Google로 계속하기’를 이용해 주세요.";
+    case "auth/credential-already-in-use": return "이미 다른 방식으로 가입된 이메일이에요. ‘Google로 계속하기’ 또는 ‘비밀번호 찾기’를 이용해 주세요.";
+    default: return "잠시 후 다시 시도해 주세요." + (code ? " (" + code.replace("auth/", "") + ")" : "");
+  }
+}
+function friendlyGoogleError(code) {
+  if (code === "auth/account-exists-with-different-credential") return "같은 이메일로 다른 방식의 계정이 이미 있어요. ‘이메일로 로그인’을 이용해 주세요.";
+  if (code === "auth/network-request-failed") return "네트워크 연결을 확인한 뒤 다시 시도해 주세요.";
+  if (code === "auth/too-many-requests") return "시도가 너무 많아요. 잠시 후 다시 시도해 주세요.";
+  if (code === "auth/operation-not-allowed") return "Google 로그인이 아직 준비 중이에요. 잠시 후 다시 시도해 주세요.";
+  return "Google 로그인에 실패했어요" + (code ? " (" + code.replace("auth/", "") + ")" : "");
+}
+
+function resetAuthForms() {
+  if (authLoginForm) authLoginForm.reset();
+  if (authSignupForm) authSignupForm.reset();
+  if (authResetForm) authResetForm.reset();
+  clearAuthMessages();
+}
+function showAuthView(view) {
+  authMainEl.hidden = view !== "main";
+  authResetForm.hidden = view !== "reset";
+  authVerifyEl.hidden = view !== "verify";
+  if (authTitleEl) authTitleEl.textContent = view === "reset" ? "비밀번호 찾기" : (view === "verify" ? "이메일 인증" : "로그인 / 가입");
+  clearAuthMessages();
+}
+function setAuthTab(tab) {
+  const isSignup = tab === "signup";
+  authLoginForm.hidden = isSignup;
+  authSignupForm.hidden = !isSignup;
+  if (authTabLogin) { authTabLogin.classList.toggle("active", !isSignup); authTabLogin.setAttribute("aria-selected", isSignup ? "false" : "true"); }
+  if (authTabSignup) { authTabSignup.classList.toggle("active", isSignup); authTabSignup.setAttribute("aria-selected", isSignup ? "true" : "false"); }
+  if (authMsgEl) { authMsgEl.hidden = true; authMsgEl.textContent = ""; authMsgEl.className = "auth-msg"; }
+}
+if (authTabLogin) authTabLogin.addEventListener("click", function () { setAuthTab("login"); });
+if (authTabSignup) authTabSignup.addEventListener("click", function () { setAuthTab("signup"); });
+
+function openAuthModal(opts) {
+  const o = opts || {};
+  authAfterSuccess = (typeof o.afterSuccess === "function") ? o.afterSuccess : null;
+  resetAuthForms();
+  showAuthView("main");
+  setAuthTab(o.tab === "signup" ? "signup" : "login");
+  authBackdrop.classList.add("open");
+  const sheet = authBackdrop.querySelector(".sheet");
+  if (sheet) sheet.scrollTop = 0;
+}
+
+function mountVerifyView(email, opts) {
+  const o = opts || {};
+  if (typeof o.afterSuccess === "function") authAfterSuccess = o.afterSuccess;
+  showAuthView("verify");
+  if (authVerifyEmailEl) authVerifyEmailEl.textContent = String(email || "가입한 이메일");
+  if (authVerifyTitleEl) authVerifyTitleEl.textContent = o.title || "인증 메일을 보냈어요";
+  if (authVerifySubEl) authVerifySubEl.textContent = o.sub || "이메일 인증 전에는 주문 저장·문의 등록이 잠시 제한돼요.";
+  authBackdrop.classList.add("open");
+  const sheet = authBackdrop.querySelector(".sheet");
+  if (sheet) sheet.scrollTop = 0;
+}
+function openAuthVerifyModal(opts) {
+  const o = opts || {};
+  const u = currentUser;
+  if (!u) { openAuthModal({ tab: "login", afterSuccess: o.afterSuccess }); return; }
+  mountVerifyView(u.email || "", {
+    afterSuccess: o.afterSuccess,
+    title: "이메일 인증이 필요해요",
+    sub: "아직 이메일 인증이 완료되지 않았어요. 메일함의 인증 링크를 누른 뒤 ‘인증 완료 새로고침’을 눌러 주세요."
+  });
+}
+function closeAuthModal(keepCallback) {
+  authBackdrop.classList.remove("open");
+  if (!keepCallback) authAfterSuccess = null;
+  clearAuthMessages();
+}
+function finishAuthSuccess(user, msg) {
+  const cb = authAfterSuccess;
+  authAfterSuccess = null;
+  closeAuthModal(true);
+  if (msg) toast(msg + (user && user.displayName ? " · " + String(user.displayName) : ""));
+  if (typeof cb === "function") {
+    setTimeout(function () { try { cb(user); } catch (e) { console.error("[M323.] 로그인 후 작업 오류", e); } }, 0);
+  }
+}
+
+/* 이메일 회원가입 */
+if (authSignupForm) authSignupForm.addEventListener("submit", async function (e) {
+  e.preventDefault();
+  if (authBusy) return;
+  clearAuthMessages();
+  if (!auth) { setAuthMsg("로그인 서비스를 불러오지 못했어요. 잠시 후 새로고침해 주세요.", "err"); return; }
+  const nickname = authSignupNickname.value.trim().replace(/\s+/g, " ");
+  const email = authSignupEmail.value.trim();
+  const pw = authSignupPassword.value;
+  const pw2 = authSignupPassword2.value;
+  if (!nickname) { setAuthMsg("닉네임을 입력해 주세요.", "err"); authSignupNickname.focus(); return; }
+  if (nickname.length > 20) { setAuthMsg("닉네임은 20자 이하로 입력해 주세요.", "err"); authSignupNickname.focus(); return; }
+  if (!isValidEmail(email)) { setAuthMsg("이메일 형식이 올바르지 않아요. 예: name@example.com", "err"); authSignupEmail.focus(); return; }
+  if (pw.length < 6) { setAuthMsg("비밀번호는 6자 이상으로 만들어 주세요.", "err"); authSignupPassword.focus(); return; }
+  if (pw !== pw2) { setAuthMsg("비밀번호 확인이 일치하지 않아요. 두 칸에 같은 비밀번호를 입력해 주세요.", "err"); authSignupPassword2.focus(); return; }
+  authBusy = true;
+  const oldLabel = authSignupSubmit.textContent;
+  authSignupSubmit.disabled = true; authSignupSubmit.textContent = "가입 중…";
+  suppressAutoRegister = true;
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, email, pw);
+    const user = (cred && cred.user) || (auth && auth.currentUser);
+    if (!user) throw new Error("no-user");
+    let mailFailed = "";
+    try { await updateProfile(user, { displayName: nickname }); } catch (eUpd) { console.warn("[M323.] 닉네임 설정 보류", eUpd && eUpd.code); }
+    try { await sendEmailVerification(user); } catch (eMail) {
+      mailFailed = (eMail && eMail.code === "auth/too-many-requests")
+        ? "인증 메일을 곧바로 보내지 못했어요. 아래 ‘인증 메일 다시 보내기’를 잠시 후 눌러 주세요."
+        : "인증 메일을 보내지 못했어요. 아래 ‘인증 메일 다시 보내기’를 눌러 주세요.";
+      console.warn("[M323.] 인증 메일 발송 보류", eMail && eMail.code);
+    }
+    suppressAutoRegister = false;
+    registerMemberIfNeeded(user, { force: true, provider: "password", displayName: nickname, emailVerified: false });
+    renderAuthUI(auth.currentUser || user);
+    mountVerifyView(user.email || email, { title: "가입 완료! 인증 메일을 보냈어요" });
+    if (mailFailed) setAuthMsgOn(authVerifyMsgEl, mailFailed, "err");
+  } catch (err) {
+    suppressAutoRegister = false;
+    setAuthMsg(friendlyAuthError(err), "err");
+  } finally {
+    authBusy = false;
+    authSignupSubmit.disabled = false;
+    authSignupSubmit.textContent = oldLabel || "회원가입";
+  }
+});
+
+/* 이메일 로그인 */
+if (authLoginForm) authLoginForm.addEventListener("submit", async function (e) {
+  e.preventDefault();
+  if (authBusy) return;
+  clearAuthMessages();
+  if (!auth) { setAuthMsg("로그인 서비스를 불러오지 못했어요. 잠시 후 새로고침해 주세요.", "err"); return; }
+  const email = authLoginEmail.value.trim();
+  const pw = authLoginPassword.value;
+  if (!isValidEmail(email)) { setAuthMsg("이메일 형식이 올바르지 않아요. 예: name@example.com", "err"); authLoginEmail.focus(); return; }
+  if (!pw) { setAuthMsg("비밀번호를 입력해 주세요.", "err"); authLoginPassword.focus(); return; }
+  authBusy = true;
+  const oldLabel = authLoginSubmit.textContent;
+  authLoginSubmit.disabled = true; authLoginSubmit.textContent = "로그인 중…";
+  try {
+    const cred = await signInWithEmailAndPassword(auth, email, pw);
+    const user = (cred && cred.user) || (auth && auth.currentUser);
+    if (!user) throw new Error("no-user");
+    renderAuthUI(auth.currentUser || user);
+    if (user.emailVerified === false) {
+      mountVerifyView(user.email || email, {
+        title: "이메일 인증이 필요해요",
+        sub: "아직 이메일 인증이 완료되지 않았어요. 메일함의 인증 링크를 누른 뒤 ‘인증 완료 새로고침’을 눌러 주세요."
+      });
+    } else {
+      finishAuthSuccess(user, "로그인했어요");
+    }
+  } catch (err) {
+    setAuthMsg(friendlyAuthError(err), "err");
+  } finally {
+    authBusy = false;
+    authLoginSubmit.disabled = false;
+    authLoginSubmit.textContent = oldLabel || "로그인";
+  }
+});
+
+/* 비밀번호 찾기 (Firebase 자동 재설정 메일) */
+if ($("authForgotBtn")) $("authForgotBtn").addEventListener("click", function () {
+  if (authResetEmail) authResetEmail.value = authLoginEmail ? authLoginEmail.value.trim() : "";
+  showAuthView("reset");
+  if (authResetEmail) authResetEmail.focus();
+});
+if ($("authResetBack")) $("authResetBack").addEventListener("click", function () { showAuthView("main"); });
+if (authResetForm) authResetForm.addEventListener("submit", async function (e) {
+  e.preventDefault();
+  if (authBusy) return;
+  clearAuthMessages();
+  if (!auth) { setAuthMsgOn(authResetMsgEl, "로그인 서비스를 불러오지 못했어요. 잠시 후 새로고침해 주세요.", "err"); return; }
+  const email = authResetEmail.value.trim();
+  if (!isValidEmail(email)) { setAuthMsgOn(authResetMsgEl, "이메일 형식이 올바르지 않아요. 예: name@example.com", "err"); authResetEmail.focus(); return; }
+  authBusy = true;
+  const oldLabel = authResetSubmit.textContent;
+  authResetSubmit.disabled = true; authResetSubmit.textContent = "보내는 중…";
+  try {
+    await sendPasswordResetEmail(auth, email);
+    setAuthMsgOn(authResetMsgEl, "가입된 이메일이면 재설정 메일을 보냈어요. 메일함과 스팸함을 확인해 주세요. 메일의 링크를 눌러 새 비밀번호를 정하면 돼요.", "ok");
+  } catch (err) {
+    const code = err && err.code;
+    if (code === "auth/user-not-found") {
+      // 보안(계정 열거 방지): 가입 여부를 드러내지 않고 같은 안내를 보여 줍니다.
+      setAuthMsgOn(authResetMsgEl, "가입된 이메일이면 재설정 메일을 보냈어요. 메일함과 스팸함을 확인해 주세요. 메일의 링크를 눌러 새 비밀번호를 정하면 돼요.", "ok");
+    } else {
+      setAuthMsgOn(authResetMsgEl, friendlyAuthError(err), "err");
+    }
+  } finally {
+    authBusy = false;
+    authResetSubmit.disabled = false;
+    authResetSubmit.textContent = oldLabel || "비밀번호 재설정 메일 보내기";
+  }
+});
+
+/* 인증 메일 다시 보내기 / 인증 완료 새로고침 */
+if (authResendBtn) authResendBtn.addEventListener("click", async function () {
+  if (authResendBusy) return;
+  const u = auth && auth.currentUser;
+  if (!u) { setAuthMsgOn(authVerifyMsgEl, "로그인 정보를 찾을 수 없어요. ‘다른 계정으로 로그인’을 눌러 다시 로그인해 주세요.", "err"); return; }
+  clearAuthMessages();
+  authResendBusy = true;
+  const oldLabel = authResendBtn.textContent;
+  authResendBtn.disabled = true; authResendBtn.textContent = "보내는 중…";
+  try {
+    await sendEmailVerification(u);
+    setAuthMsgOn(authVerifyMsgEl, "인증 메일을 다시 보냈어요. 메일함과 스팸함을 확인해 주세요.", "ok");
+  } catch (err) {
+    setAuthMsgOn(authVerifyMsgEl, friendlyAuthError(err), "err");
+  } finally {
+    authResendBusy = false;
+    authResendBtn.disabled = false;
+    authResendBtn.textContent = oldLabel || "인증 메일 다시 보내기";
+  }
+});
+if (authRecheckBtn) authRecheckBtn.addEventListener("click", async function () {
+  if (authRecheckBusy) return;
+  const u = auth && auth.currentUser;
+  if (!u) { setAuthMsgOn(authVerifyMsgEl, "로그인 정보를 찾을 수 없어요. ‘다른 계정으로 로그인’을 눌러 다시 로그인해 주세요.", "err"); return; }
+  clearAuthMessages();
+  authRecheckBusy = true;
+  const oldLabel = authRecheckBtn.textContent;
+  authRecheckBtn.disabled = true; authRecheckBtn.textContent = "확인 중…";
+  try {
+    if (typeof u.reload === "function") await u.reload();
+    const fresh = (auth && auth.currentUser) || u;
+    if (fresh && fresh.emailVerified === true) {
+      // 이메일 인증 완료: ID 토큰을 새로 받아 email_verified 클레임을 갱신한 뒤 users 문서에도 반영합니다.
+      try { if (typeof fresh.getIdToken === "function") await fresh.getIdToken(true); } catch (eTok) {}
+      suppressAutoRegister = false;
+      registerMemberIfNeeded(fresh, { force: true, provider: userProvider(fresh), emailVerified: true });
+      renderAuthUI(fresh);
+      finishAuthSuccess(fresh, "이메일 인증이 완료됐어요");
+    } else {
+      setAuthMsgOn(authVerifyMsgEl, "아직 인증이 확인되지 않았어요. 메일의 인증 링크를 누른 뒤 다시 시도해 주세요.", "err");
+    }
+  } catch (err) {
+    setAuthMsgOn(authVerifyMsgEl, friendlyAuthError(err), "err");
+  } finally {
+    authRecheckBusy = false;
+    authRecheckBtn.disabled = false;
+    authRecheckBtn.textContent = oldLabel || "인증 완료 새로고침";
+  }
+});
+if (authVerifySignoutBtn) authVerifySignoutBtn.addEventListener("click", async function () {
+  authAfterSuccess = null;
+  try { if (auth) await signOut(auth); } catch (eSign) {}
+  memberRegisterUid = "";
+  showAuthView("main");
+  setAuthTab("login");
+  toast("로그아웃했어요");
+});
+
+/* Google로 계속하기 (모달 안 버튼) */
+if (authGoogleBtn) authGoogleBtn.addEventListener("click", async function () {
+  if (authBusy) return;
+  clearAuthMessages();
+  authBusy = true;
+  authGoogleBtn.disabled = true;
+  try {
+    const u = await signInWithGoogle();
+    if (u) finishAuthSuccess(u, "Google 계정으로 로그인했어요");
+  } finally {
+    authBusy = false;
+    authGoogleBtn.disabled = false;
+  }
+});
+
+if ($("authClose")) $("authClose").addEventListener("click", function () { closeAuthModal(false); });
+if (authBackdrop) authBackdrop.addEventListener("click", function (e) { if (e.target === authBackdrop) closeAuthModal(false); });
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && authBackdrop && authBackdrop.classList.contains("open")) closeAuthModal(false);
+});
+if (accountChip) accountChip.addEventListener("click", function () {
+  if (currentUser && !isAdmin(currentUser) && currentUser.emailVerified === false) openAuthVerifyModal();
 });
 
 /* ── Payment method selection (for the order record) ── */
@@ -4492,9 +5088,14 @@ async function handleSaveOrder() {
   if (!auth || !db) { toast("지금은 주문을 저장할 수 없어요. 잠시 후 다시 시도해 주세요"); return; }
 
   if (!currentUser) {
-    toast("Google 로그인 후 주문을 저장할 수 있어요");
-    const u = await signInWithGoogle();
-    if (!u) return; // 닫혔거나 리다이렉트 로그인으로 넘어간 경우
+    toast("로그인 후 주문을 저장할 수 있어요");
+    openAuthModal({ tab: "login", afterSuccess: handleSaveOrder });
+    return;
+  }
+  if (currentUser.emailVerified === false) {
+    toast("이메일 인증 후 주문을 저장할 수 있어요");
+    openAuthVerifyModal({ afterSuccess: handleSaveOrder });
+    return;
   }
 
   saving = true;
@@ -4577,7 +5178,7 @@ function renderOrders(list) {
   ).join("") + '</div>';
 }
 async function openOrders() {
-  if (!currentUser) { toast("Google 로그인 후 주문내역을 볼 수 있어요"); return; }
+  if (!currentUser) { toast("로그인 후 주문내역을 볼 수 있어요"); openAuthModal({ tab: "login", afterSuccess: openOrders }); return; }
   ordersBackdrop.classList.add("open");
   ordersBody.innerHTML = '<p class="empty-note">주문내역을 불러오는 중…</p>';
   try {
@@ -4604,6 +5205,7 @@ let adminInqSortUnansweredFirst = true;
 let adminMembers = [];
 let adminMembersOk = true;
 let adminMembersStatus = "idle";   // idle | loading | ok | pending(규칙 게시 대기) | error
+let adminMemberFilter = "all";      // all | google | password
 let memberRegisterUid = "";
 let memberRegisterStatus = "idle"; // idle | ok | pending
 
@@ -4615,23 +5217,37 @@ function fmtKst(ts) {
   return d.getUTCFullYear() + "." + p(d.getUTCMonth() + 1) + "." + p(d.getUTCDate()) + " (" + WEEKDAY_KO[d.getUTCDay()] + ") " + p(d.getUTCHours()) + ":" + p(d.getUTCMinutes()) + " KST";
 }
 
-/* ── 구글 로그인 회원 기록 (Firestore: users/{uid}, 관리자 페이지에서만 읽기) ──
-   - 관리자 계정은 저장·집계하지 않습니다.
-   - 저장 필드: uid, email, displayName, role("member"), firstLoginAt, lastLoginAt 뿐
-     (비밀번호·전화번호·프로필 사진 URL 등은 저장하지 않음).
+/* ── 회원 기록 (Firestore: users/{uid}, 관리자 페이지에서만 읽기) ──
+   - Google 로그인과 이메일·비밀번호 가입 회원을 모두 기록합니다(관리자 계정은 저장·집계하지 않음).
+   - 저장 필드: uid, email, displayName(닉네임), role("member"), provider("google"|"password"),
+     emailVerified(boolean), firstLoginAt, lastLoginAt 뿐.
+     비밀번호·전화번호·프로필 사진 URL 등은 저장하지 않음(비밀번호는 Firebase Auth에만 암호화 저장).
    - 보안 규칙상 읽기·목록은 관리자만 가능하므로, 회원 본인은 읽지 않고 쓰기만 합니다.
    - users 규칙이 아직 게시되지 않았으면(permission-denied) 조용히 보류 상태로 둡니다(콘솔 에러 없음). */
-function registerMemberIfNeeded(user) {
+function userProvider(user) {
+  const pd = Array.isArray(user && user.providerData) ? user.providerData : [];
+  for (let i = 0; i < pd.length; i++) {
+    const pid = pd[i] && pd[i].providerId;
+    if (pid === "password") return "password";
+    if (pid === "google.com") return "google";
+  }
+  return "google";
+}
+
+function registerMemberIfNeeded(user, opts) {
   if (!db || !user || !user.uid || isAdmin(user)) return;
-  if (memberRegisterUid === user.uid) return;
+  const force = !!(opts && opts.force);
+  if (!force && memberRegisterUid === user.uid) return;
   memberRegisterUid = user.uid;
   const ref = doc(db, "users", user.uid);
   const email = String(user.email || "");
-  const displayName = String(user.displayName || "");
-  const patch = { email: email, displayName: displayName, lastLoginAt: serverTimestamp() };
+  const provider = (opts && opts.provider) || userProvider(user);
+  const displayName = String((opts && opts.displayName) || user.displayName || "");
+  const verified = (opts && typeof opts.emailVerified === "boolean") ? opts.emailVerified : (user.emailVerified === true);
+  const patch = { email: email, displayName: displayName, lastLoginAt: serverTimestamp(), provider: provider, emailVerified: verified };
   (async function () {
     try {
-      // 이미 등록된 회원이면 이메일·이름·최근 로그인 시각만 갱신합니다(최초 로그인 시각은 유지).
+      // 이미 등록된 회원이면 이메일·닉네임·최근 로그인 시각·인증 상태·가입 방식을 갱신합니다(최초 로그인 시각은 유지).
       await updateDoc(ref, patch);
       memberRegisterStatus = "ok";
     } catch (err1) {
@@ -4642,6 +5258,8 @@ function registerMemberIfNeeded(user) {
           email: email,
           displayName: displayName,
           role: "member",
+          provider: provider,
+          emailVerified: verified,
           firstLoginAt: serverTimestamp(),
           lastLoginAt: serverTimestamp()
         });
@@ -4656,33 +5274,83 @@ function registerMemberIfNeeded(user) {
   })();
 }
 
+function memberProviderOf(m) { return (m && m.provider === "password") ? "password" : "google"; }
+function memberVerifiedOf(m) {
+  if (m && typeof m.emailVerified === "boolean") return m.emailVerified;
+  return memberProviderOf(m) === "google"; // 1단계(provider/emailVerified 없음) 문서는 구글 인증 회원으로 간주
+}
+function adminMemberCounts() {
+  let google = 0, password = 0, pwdVerified = 0, pwdPending = 0;
+  adminMembers.forEach(function (m) {
+    if (memberProviderOf(m) === "password") {
+      password += 1;
+      if (memberVerifiedOf(m)) pwdVerified += 1; else pwdPending += 1;
+    } else {
+      google += 1;
+    }
+  });
+  return { total: adminMembers.length, google: google, password: password, pwdVerified: pwdVerified, pwdPending: pwdPending };
+}
+
 function renderAdminMembersPanel() {
   const body = $("adminMembersBody");
   const sum = $("memberSummary");
+  const filter = $("memberFilter");
   if (!body) return;
+  if (filter) filter.hidden = true;
   if (adminMembersStatus === "pending") {
-    if (sum) sum.textContent = "구글 회원수 (관리자 제외) · 규칙 게시 대기";
-    body.innerHTML = '<p class="empty-note"><strong>규칙 게시 대기</strong><br>Firestore 보안 규칙에 users/{uid} 규칙(본인만 쓰기 · 관리자만 읽기)을 게시하면 그때부터 회원수와 가입 계정 목록이 표시돼요.<br>이미 로그인했던 회원은 다음 로그인 때 등록되고, 관리자 계정은 세지 않아요.</p>';
+    if (sum) sum.textContent = "전체 회원수 (관리자 제외) · 규칙 게시 대기";
+    body.innerHTML = '<p class="empty-note"><strong>규칙 게시 대기</strong><br>Firestore 보안 규칙에 users/{uid} 규칙(본인만 쓰기 · 관리자만 읽기)을 게시하면 그때부터 전체 회원수와 구글/일반 가입 회원 목록·인증 상태가 표시돼요.<br>가입·로그인한 회원은 규칙 게시 후 다음 로그인 때 등록되고, 관리자 계정은 세지 않아요.</p>';
     return;
   }
   if (!adminMembersOk) {
-    if (sum) sum.textContent = "구글 회원수 (관리자 제외) · 불러오기 실패";
+    if (sum) sum.textContent = "전체 회원수 (관리자 제외) · 불러오기 실패";
     body.innerHTML = '<p class="empty-note">가입 회원을 불러오지 못했어요.<br>잠시 후 새로고침을 눌러 주세요.</p>';
     return;
   }
-  if (sum) sum.textContent = "구글 회원수 (관리자 제외) " + adminMembers.length + "명 · 최근 로그인순";
-  if (!adminMembers.length) {
-    body.innerHTML = '<p class="empty-note">아직 등록된 구글 회원이 없어요. (관리자 계정은 세지 않아요)</p>';
+  const c = adminMemberCounts();
+  if (filter) {
+    filter.hidden = false;
+    const setCount = function (id, n) { const el = $(id); if (el) el.textContent = String(n); };
+    setCount("mfAllCount", c.total);
+    setCount("mfGoogleCount", c.google);
+    setCount("mfPasswordCount", c.password);
+    Array.prototype.forEach.call(filter.querySelectorAll(".member-filter-chip"), function (b) {
+      const on = b.getAttribute("data-mfilter") === adminMemberFilter;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  const filterLabel = adminMemberFilter === "google" ? "구글" : (adminMemberFilter === "password" ? "일반" : "");
+  let list = adminMembers;
+  if (adminMemberFilter === "google") list = adminMembers.filter(function (m) { return memberProviderOf(m) === "google"; });
+  else if (adminMemberFilter === "password") list = adminMembers.filter(function (m) { return memberProviderOf(m) === "password"; });
+
+  if (sum) {
+    let s = "전체 회원수 (관리자 제외) " + c.total + "명 (구글 " + c.google + " · 일반 " + c.password + ")";
+    if (c.pwdPending > 0) s += " · 일반 인증 대기 " + c.pwdPending + "명";
+    if (filterLabel) s += " · " + filterLabel + " " + list.length + "명 보기 중";
+    sum.textContent = s + " · 최근 로그인순";
+  }
+  if (!list.length) {
+    const emptyTxt = adminMemberFilter === "google"
+      ? "아직 구글 가입 회원이 없어요."
+      : (adminMemberFilter === "password" ? "아직 일반 가입 회원이 없어요." : "아직 가입한 회원이 없어요. (관리자 계정은 세지 않아요)");
+    body.innerHTML = '<p class="empty-note">' + emptyTxt + '</p>';
     return;
   }
-  body.innerHTML = '<div class="orders-list">' + adminMembers.map(function (m) {
-    const name = String(m.displayName || "").trim() || "(이름 없음)";
+  body.innerHTML = '<div class="orders-list">' + list.map(function (m) {
+    const name = String(m.displayName || "").trim() || "(닉네임 없음)";
     const email = String(m.email || "").trim() || "(이메일 없음)";
-    const roleTxt = m.role === "member" ? "회원" : String(m.role || "회원");
-    return '<article class="order-card member-card" data-member-uid="' + esc(m.id) + '">' +
+    const prov = memberProviderOf(m);
+    const provTxt = prov === "password" ? "이메일" : "Google";
+    const verified = memberVerifiedOf(m);
+    const verifyBadge = verified ? '<span class="status-badge st-done">인증됨</span>' : '<span class="status-badge st-wait">인증 대기</span>';
+    return '<article class="order-card member-card" data-member-uid="' + esc(m.id) + '" data-provider="' + prov + '" data-verified="' + (verified ? "true" : "false") + '">' +
       '<div class="oc-top"><div><span class="oc-no">' + esc(name) + '</span><span class="oc-date">최근 로그인 ' + esc(fmtKst(m.lastLoginAt)) + '</span></div>' +
-      '<span class="status-badge st-done">' + esc(roleTxt) + '</span></div>' +
+      '<div class="member-badges"><span class="provider-badge ' + (prov === "password" ? "p-password" : "p-google") + '">' + provTxt + '</span>' + verifyBadge + '</div></div>' +
       '<div class="oc-meta">가입 계정(이메일): <strong class="member-email">' + esc(email) + '</strong></div>' +
+      '<div class="oc-meta">가입 방식: ' + provTxt + ' · 이메일 인증: ' + (verified ? "인증됨" : "인증 대기") + '</div>' +
       '<div class="oc-meta">최초 로그인: ' + esc(fmtKst(m.firstLoginAt)) + ' · 최근 로그인: ' + esc(fmtKst(m.lastLoginAt)) + '</div>' +
       '</article>';
   }).join("") + '</div>';
@@ -4693,11 +5361,23 @@ function updateAdminStats() {
   $("statWait").textContent = adminOrdersOk ? String(adminOrders.filter(o => o.status === STATUSES[0]).length) : "–";
   $("statUnanswered").textContent = adminInquiriesOk ? String(adminInquiries.filter(i => i.status !== INQ_DONE).length) : "–";
   $("statShipped").textContent = adminOrdersOk ? String(adminOrders.filter(o => o.status === "발송 완료").length) : "–";
-  const memEl = $("statMembers");
-  if (memEl) {
-    memEl.textContent = adminMembersStatus === "ok" ? String(adminMembers.length) : "–";
-    memEl.title = adminMembersStatus === "pending" ? "규칙 게시 대기" : (adminMembersStatus === "error" ? "불러오기 실패" : "");
-  }
+  const memOk = adminMembersStatus === "ok";
+  const memPending = adminMembersStatus === "pending";
+  const memErr = adminMembersStatus === "error";
+  const c = adminMemberCounts();
+  const statusSub = memPending ? "규칙 게시 대기" : (memErr ? "불러오기 실패" : "불러오는 중");
+  const setTile = function (id, txt, subId, subTxt) {
+    const el = $(id);
+    if (el) {
+      el.textContent = txt;
+      el.title = memPending ? "규칙 게시 대기" : (memErr ? "불러오기 실패" : "");
+    }
+    const sub = $(subId);
+    if (sub) sub.textContent = subTxt;
+  };
+  setTile("statMembersTotal", memOk ? String(c.total) : "–", "statMembersTotalSub", memOk ? ("구글 " + c.google + " + 일반 " + c.password) : statusSub);
+  setTile("statMembersGoogle", memOk ? String(c.google) : "–", "statMembersGoogleSub", memOk ? "Google 로그인" : statusSub);
+  setTile("statMembersPassword", memOk ? String(c.password) : "–", "statMembersPasswordSub", memOk ? ("인증됨 " + c.pwdVerified + " · 인증 대기 " + c.pwdPending) : statusSub);
 }
 
 /* ── M323. Bit 10개 한정 판매 수량 (Firestore: public/stock) ── */
@@ -4948,7 +5628,8 @@ async function loadAdminData(showLoading, force) {
   if (results[5] && results[5].status === "fulfilled") {
     adminMembersOk = true;
     adminMembersStatus = "ok";
-    adminMembers = results[5].value.docs.map(d => Object.assign({ id: d.id }, d.data()));
+    adminMembers = results[5].value.docs.map(d => Object.assign({ id: d.id }, d.data()))
+      .filter(m => String(m.email || "").toLowerCase() !== ADMIN_EMAIL.toLowerCase());
     adminMembers.sort((a, b) => toMs(b.lastLoginAt) - toMs(a.lastLoginAt));
   } else if (results[5]) {
     const mErr = results[5].reason;
@@ -4991,6 +5672,15 @@ function switchAdminTab(tab) {
   if (tab === "members") renderAdminMembersPanel();
 }
 Array.from(document.querySelectorAll(".atab")).forEach(t => t.addEventListener("click", () => switchAdminTab(t.dataset.atab)));
+const memberFilterEl = $("memberFilter");
+if (memberFilterEl) {
+  Array.from(memberFilterEl.querySelectorAll(".member-filter-chip")).forEach(function (b) {
+    b.addEventListener("click", function () {
+      adminMemberFilter = b.getAttribute("data-mfilter") || "all";
+      renderAdminMembersPanel();
+    });
+  });
+}
 adminRefreshBtn.addEventListener("click", () => loadAdminData(false, true));
 
 /* ── 관리자: M323. Bit 한정 판매 수량 컨트롤 ── */
@@ -5360,6 +6050,11 @@ inquiryForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   if (inquirySubmitting) return;
   if (!currentUser) { syncInquiryModal(); return; }
+  if (currentUser.emailVerified === false) {
+    toast("이메일 인증 후 문의를 등록할 수 있어요");
+    openAuthVerifyModal();
+    return;
+  }
   if (!db || !auth) { toast("지금은 문의를 등록할 수 없어요. 잠시 후 다시 시도해 주세요"); return; }
   const title = inquiryTitle.value.trim();
   const message = inquiryMessage.value.trim();
@@ -5407,7 +6102,7 @@ inquiryBtn.addEventListener("click", openInquiry);
 footerInquiryBtn.addEventListener("click", openInquiry);
 $("iqClose").addEventListener("click", () => inquiryBackdrop.classList.remove("open"));
 inquiryBackdrop.addEventListener("click", (e) => { if (e.target === inquiryBackdrop) inquiryBackdrop.classList.remove("open"); });
-$("inqLoginBtn").addEventListener("click", () => { signInWithGoogle(); });
+$("inqLoginBtn").addEventListener("click", () => { openAuthModal({ tab: "login" }); });
 $("inquiryRefreshBtn").addEventListener("click", () => {
   if (!currentUser) return;
   loadInquiryOrders();
@@ -5741,6 +6436,7 @@ function briefingFacts() {
   const keys = kstRecentKeys(7, now);
   const vals = keys.map(function (k) { return typeof visitState.counts[k] === "number" ? visitState.counts[k] : 0; });
   const visitOk = visitState.readStatus === "ok";
+  const mc = adminMemberCounts();
   return {
     now: now,
     todayKey: todayKey,
@@ -5770,6 +6466,10 @@ function briefingFacts() {
     membersOk: adminMembersStatus === "ok",
     membersStatus: adminMembersStatus,
     membersTotal: adminMembers.length,
+    membersGoogle: mc.google,
+    membersPassword: mc.password,
+    membersPasswordVerified: mc.pwdVerified,
+    membersPasswordPending: mc.pwdPending,
     membersLatest: adminMembers.length ? adminMembers[0] : null
   };
 }
@@ -5842,14 +6542,17 @@ function aiRecommendLine(f) {
 
 function aiMemberLine(f) {
   if (f.membersOk) {
-    if (!f.membersTotal) return "구글 로그인 회원은 관리자를 빼고 아직 0명이에요.";
+    if (!f.membersTotal) return "가입 회원은 관리자를 빼고 아직 0명이에요. (구글 0 · 일반 0)";
     const latest = f.membersLatest || {};
     const nm = String(latest.displayName || latest.email || "회원");
-    return "구글 로그인 회원은 관리자를 빼고 " + f.membersTotal + "명이고, 가장 최근 로그인은 " + nm + "(" + fmtKst(latest.lastLoginAt) + ")예요.";
+    let s = "회원은 관리자를 빼고 전체 " + f.membersTotal + "명 (구글 " + f.membersGoogle + " · 일반 " + f.membersPassword + ")";
+    if (f.membersPasswordPending > 0) s += "이고, 일반 가입 " + f.membersPasswordPending + "명은 이메일 인증 대기 중이에요";
+    s += ". 가장 최근 로그인은 " + nm + "(" + fmtKst(latest.lastLoginAt) + ")예요.";
+    return s;
   }
-  if (f.membersStatus === "pending") return "구글 회원수는 Firestore 보안 규칙에 users 규칙을 게시하면 그때부터 집계돼요.";
-  if (f.membersStatus === "error") return "구글 회원수를 불러오지 못했어요.";
-  return "구글 회원수를 불러오는 중이에요.";
+  if (f.membersStatus === "pending") return "회원수는 Firestore 보안 규칙에 users 규칙을 게시하면 그때부터 집계돼요.";
+  if (f.membersStatus === "error") return "회원수를 불러오지 못했어요.";
+  return "회원수를 불러오는 중이에요.";
 }
 
 function aiSummaryText(f) {
@@ -5871,9 +6574,13 @@ function aiFactsText(f) {
   if (f.visitOk) seg.push("방문 오늘 " + f.todayVisits + "명 · 어제 " + f.yesterdayVisits + "명 · 최근 7일 " + f.weekVisits + "명");
   else if (visitState.readStatus === "pending") seg.push("방문 집계 규칙 게시 대기");
   else if (visitState.readStatus === "error") seg.push("방문수 불러오기 실패");
-  if (f.membersOk) seg.push("구글 회원 " + f.membersTotal + "명 (관리자 제외)");
-  else if (f.membersStatus === "pending") seg.push("구글 회원 규칙 게시 대기");
-  else if (f.membersStatus === "error") seg.push("구글 회원 불러오기 실패");
+  if (f.membersOk) {
+    let memSeg = "회원 전체 " + f.membersTotal + "명 (구글 " + f.membersGoogle + " · 일반 " + f.membersPassword + ")";
+    if (f.membersPasswordPending > 0) memSeg += " · 일반 인증 대기 " + f.membersPasswordPending + "명";
+    seg.push(memSeg + " (관리자 제외)");
+  }
+  else if (f.membersStatus === "pending") seg.push("회원 규칙 게시 대기");
+  else if (f.membersStatus === "error") seg.push("회원 불러오기 실패");
   seg.push("M323. Bit 한정 판매 " + f.sold + "/10" + (f.stockOk ? "" : " (규칙 게시 대기)"));
   return seg.join(" · ");
 }
@@ -5892,7 +6599,7 @@ function aiChipValues(f) {
     : { text: "–", cls: "", box: "" };
   const stock = { text: f.remaining + "/10", cls: "", box: f.remaining <= STOCK_LOW_LEFT ? "is-hot" : "" };
   let members;
-  if (f.membersStatus === "ok") members = { text: f.membersTotal + "명", cls: "", box: "is-ok" };
+  if (f.membersStatus === "ok") members = { text: f.membersTotal + "명 (구글 " + f.membersGoogle + " · 일반 " + f.membersPassword + ")", cls: "sm", box: "is-ok" };
   else if (f.membersStatus === "pending") members = { text: "규칙 게시 대기", cls: "sm", box: "is-warn" };
   else if (f.membersStatus === "error") members = { text: "불러오기 실패", cls: "sm", box: "is-warn" };
   else members = { text: "집계 중", cls: "sm", box: "" };
@@ -5950,7 +6657,7 @@ function answerTodoQuick(f) {
   else if (f.ordersOk && f.todayOrderCount === 0) items.push("@brand._mac 스토리로 오늘 한 번 더 홍보하기");
   if (f.visitOk && f.todayVisits >= 10 && f.ordersTotal === 0) items.push("방문자는 " + f.todayVisits + "명이나 됐는데 주문이 없어요 — 상품 사진·설명 점검하기");
   if (!f.stockOk) items.push("보안 규칙에 public/stock·analytics_daily 게시하기");
-  if (adminMembersStatus === "pending") items.push("보안 규칙에 users 규칙 게시하기 (구글 회원수·계정 목록)");
+  if (adminMembersStatus === "pending") items.push("보안 규칙에 users 규칙 게시하기 (회원수·계정 목록)");
   if (!items.length) items.push("오늘 처리할 일은 없어요 — @brand._mac에 새 게시물을 올려 방문자를 늘려 보기");
   return "오늘 추천 할 일이에요.\n" + items.slice(0, 4).map(function (t, i) { return (i + 1) + ". " + t; }).join("\n");
 }
@@ -6044,7 +6751,7 @@ function adminDataSig() {
     visitState.readStatus,
     visitState.counts,
     adminMembersStatus,
-    adminMembers.map(function (m) { return [m.id, m.email || "", m.displayName || "", toMs(m.firstLoginAt), toMs(m.lastLoginAt), m.role || ""]; })
+    adminMembers.map(function (m) { return [m.id, m.email || "", m.displayName || "", toMs(m.firstLoginAt), toMs(m.lastLoginAt), m.role || "", m.provider || "", (typeof m.emailVerified === "boolean" ? (m.emailVerified ? 1 : 0) : "-")]; })
   ]);
 }
 function afterAdminChange() {
@@ -6602,7 +7309,7 @@ function renderMessageInbox() {
 }
 
 function openMessages() {
-  if (!currentUser) { toast("Google 로그인 후 메시지를 확인할 수 있어요"); return; }
+  if (!currentUser) { toast("로그인 후 메시지를 확인할 수 있어요"); openAuthModal({ tab: "login", afterSuccess: openMessages }); return; }
   if (msgBackdrop) msgBackdrop.classList.add("open");
   const sheet = msgBackdrop ? msgBackdrop.querySelector(".sheet") : null;
   if (sheet) sheet.scrollTop = 0;
