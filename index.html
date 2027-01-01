@@ -7,11 +7,11 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>M323. — 3D Printed Minimal Tech Goods</title>
-<meta name="description" content="M323. — 직접 설계하고 뱀부랩 A1 mini로 출력하는 미니멀 테크 가젯 스토어. M323. Bit (._. ) 키링 · M323. Core 미니 데스크톱 · M323. Case 라즈베리파이 케이스 · 커스텀 3D 출력대행">
+<meta name="description" content="M323. — 직접 설계하고 뱀부랩 A1 mini로 출력하는 미니멀 테크 가젯 스토어. M323. Bit (._. ) 키링 · M323. Case 라즈베리파이 케이스 · 커스텀 3D 출력대행">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="M323.">
 <meta property="og:title" content="M323. — 3D Printed Minimal Tech Goods">
-<meta property="og:description" content="직접 설계하고 뱀부랩 A1 mini로 출력하는 미니멀 테크 가젯 스토어. M323. Bit (._. ) 키링 · M323. Core 미니 데스크톱 · M323. Case 라즈베리파이 케이스 · 커스텀 3D 출력대행">
+<meta property="og:description" content="직접 설계하고 뱀부랩 A1 mini로 출력하는 미니멀 테크 가젯 스토어. M323. Bit (._. ) 키링 · M323. Case 라즈베리파이 케이스 · 커스텀 3D 출력대행">
 <meta property="og:url" content="https://mac323.com/">
 <meta property="og:image" content="https://mac323.com/m323-og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -382,7 +382,7 @@
   .limit-block.hot .limit-meter-note, .limit-block.soldout .limit-meter-note { color: var(--limit-hot); }
   .limit-block .limit-track { margin-top: 9px; background: var(--card); }
 
-  /* Product badges (M323. Core · SIGNATURE / 주문제작) */
+  /* Product badges (SIGNATURE / 매트 그레이) */
   .p-badges {
     position: absolute;
     top: 12px;
@@ -416,7 +416,7 @@
     border-color: transparent;
   }
 
-  /* M323. Core detail: concept-image note, spec table, notice callouts */
+  /* Product detail: concept-image note, spec table, notice callouts */
   .detail-img.square { aspect-ratio: 1 / 1; }
   .detail-gallery-note {
     margin: -4px 0 10px;
@@ -508,7 +508,7 @@
   .notice-box.danger p { font-weight: 700; }
   .notice-box.danger .notice-foot { font-weight: 600; color: var(--muted); }
 
-  /* 결제 직전 환불 불가 경고 (M323. Core 장바구니 · 결제 패널) */
+  /* 결제 직전 환불 불가 경고 (M323. Case '보드 포함 세트' 장바구니 · 결제 패널) */
   .refund-warn {
     margin-top: 12px;
     padding: 12px 14px;
@@ -2144,7 +2144,6 @@
   <nav class="tabs" id="tabs">
     <button class="tab active" data-cat="all" type="button">전체</button>
     <button class="tab" data-cat="keychain" type="button">M323. Bit</button>
-    <button class="tab" data-cat="core" type="button">Core</button>
     <button class="tab" data-cat="case" type="button">케이스</button>
     <button class="tab" data-cat="custom" type="button">출력대행</button>
   </nav>
@@ -2158,7 +2157,7 @@
     </div>
     <div class="info-card">
       <strong>배송 안내</strong>
-      <span>M323. Bit는 주문 후 1~2일 내 출력·발송 · M323. Case는 주문 후 보통 2~4일 내 출력·발송 (보드 포함 세트는 제작 1~2주) · M323. Core는 주문제작(최대 1개월, 보통 2~4주) · 30,000원 이상 무료배송 (미만 3,000원 / CU반값택배 가능)</span>
+      <span>M323. Bit는 주문 후 1~2일 내 출력·발송 · M323. Case는 주문 후 보통 2~4일 내 출력·발송 (보드 포함 세트는 제작 1~2주) · 30,000원 이상 무료배송 (미만 3,000원 / CU반값택배 가능)</span>
     </div>
     <div class="info-card">
       <strong>소재 & 품질</strong>
@@ -2544,7 +2543,7 @@
 <script>
 (function() {
   // Only products that offer a choice list `colors`. A product without `colors`
-  // (M323. Bit, M323. Core, M323. Case) is sold in its single fixedColor spec, with no color selector UI.
+  // (M323. Bit, M323. Case) is sold in its single fixedColor spec, with no color selector UI.
   // A product with `variants` (M323. Case) additionally picks a required model option,
   // and a product with `configs` (M323. Case) picks a required build option (케이스만 / 보드 포함 세트).
   // Both set the unit price and are kept in the cart line's `color` label ("기종 · 구성 · 색상").
@@ -2553,38 +2552,6 @@
     { name: "매트 화이트", hex: "#f2f2f0" },
     { name: "매트 블랙", hex: "#1d1d1f" }
   ];
-
-  // M323. Core 2종 공통 안내 (주문제작 · 구상 이미지 · 환불 불가)
-  const CORE_NOTICES = [
-    {
-      key: "made-to-order",
-      tone: "warn",
-      icon: "🛠",
-      title: "주문제작 안내",
-      body: "결제 확인 후 부품 수급·3D 출력·조립·OS 세팅까지 수작업 제작으로 최대 1개월 소요될 수 있어요. (보통 2~4주)"
-    },
-    {
-      key: "concept-image",
-      tone: "warn",
-      icon: "🖼",
-      title: "구상 이미지 안내",
-      body: "상품 사진은 디자인 구상 이미지이며, 실제 출력품은 적층 결이나 디테일에 미세한 차이가 있을 수 있어요."
-    },
-    {
-      key: "no-refund",
-      tone: "danger",
-      icon: "⛔",
-      title: "환불 불가 안내",
-      lines: [
-        "단순 변심으로 인한 교환 및 환불이 절대 불가합니다.",
-        "입금하신 시각부터는 원칙적으로 환불이 불가합니다. (해외직구 부품과 국내 구매 부품이 함께 포함된 주문제작 상품이라 환불 진행이 어렵습니다.)",
-        "단, 부품 구매 전에는 취소·환불이 가능하니 빠르게 1:1 문의로 말씀해 주세요!"
-      ],
-      foot: "※ 수령 직후 초기 하드웨어 불량·배송 중 파손은 별도 문의해 주세요."
-    }
-  ];
-  const CORE_IMG_NOTE = "실제 제작품과 약간의 차이가 있을 수 있는 구상 이미지입니다.";
-  const CORE_COLOR = "매트 그레이 (회색)";
 
   // M323. Case (라즈베리파이 전용 3D 프린팅 케이스) — 기종 선택 + 구성 선택(케이스만 / 보드 포함 세트) 옵션 · 안내
   const CASE_COLOR = "매트 그레이 (회색)";
@@ -2700,53 +2667,6 @@
       price: 5000,
       img: "macdot.png",
       fixedColor: "매트 그레이"
-    },
-    {
-      id: "m323core",
-      cat: "core",
-      tag: "MADE TO ORDER",
-      badges: ["SIGNATURE 02", "주문제작"],
-      name: "M323. Core",
-      desc: "3.5인치 터치 LCD와 M323OS 1.0이 담긴 손바닥 미니 데스크톱.",
-      price: 159000,
-      img: "m323-core-standard.png",
-      fixedColor: CORE_COLOR,
-      squareImg: true,
-      imgNote: CORE_IMG_NOTE,
-      specs: [
-        { k: "보드", v: "Raspberry Pi Zero WH (512MB, Wi-Fi/BT, 40핀 헤더)" },
-        { k: "디스플레이", v: "3.5인치 컬러 터치 LCD (감압식, 터치 조작 가능)" },
-        { k: "OS", v: "M323OS 1.0 (64GB microSD 포함)" },
-        { k: "전원", v: "5V 3A KC인증 Micro-USB 어댑터" },
-        { k: "구성품", v: "본체, 5V 3A 어댑터, OTG 케이블(USB-A 변환), Mini HDMI 젠더, microSD 리더기" },
-        { k: "외장", v: CORE_COLOR + " 3D 프린팅 케이스 (수작업 제작)" },
-        { k: "제작기간", v: "주문 확인 후 수작업 제작 최대 1개월 (보통 2~4주)" },
-        { k: "전원 방식", v: "외부 어댑터 연결 방식 (별도 전원 버튼 없음)" }
-      ],
-      notices: CORE_NOTICES
-    },
-    {
-      id: "m323corepro",
-      cat: "core",
-      tag: "MADE TO ORDER",
-      badges: ["SIGNATURE 03", "주문제작"],
-      name: "M323. Core Pro",
-      desc: "Raspberry Pi 5 4GB와 액티브 쿨러, M323OS 2.0을 탑재한 풀스펙 미니 PC.",
-      price: 339000,
-      img: "m323-core-pro.png",
-      fixedColor: CORE_COLOR,
-      squareImg: true,
-      imgNote: CORE_IMG_NOTE + " 실제 제작 색상은 회색(매트 그레이)으로 제작됩니다.",
-      specs: [
-        { k: "보드", v: "Raspberry Pi 5 4GB (쿼드코어 2.4GHz, Wi-Fi/BT, 내장 전원 버튼)" },
-        { k: "쿨링", v: "정품 Raspberry Pi 5 액티브 쿨러 (PWM 팬 + 방열판)" },
-        { k: "OS", v: "M323OS 2.0 (64GB microSD 포함)" },
-        { k: "전원", v: "PD 27W (5V 5A) KC인증 USB-C 어댑터" },
-        { k: "디스플레이 연결", v: "일반 모니터 연결형 (Micro HDMI to HDMI 케이블 50cm 포함, 터치 모니터 미포함 — 기본 키보드·마우스 조작)" },
-        { k: "외장", v: CORE_COLOR + " 3D 프린팅 케이스 (수작업 제작, 통풍구 설계, LED 전원 버튼)" },
-        { k: "제작기간", v: "주문 확인 후 수작업 제작 최대 1개월 (보통 2~4주)" }
-      ],
-      notices: CORE_NOTICES
     },
     {
       id: "m323case",
@@ -2916,6 +2836,7 @@
             // 가격이 바뀐 상품은 장바구니에 남아 있는 옛 가격도 최신 상품 가격으로 맞춥니다.
             // 기종·구성 옵션 상품(M323. Case)은 선택한 기종+구성 조합의 가격으로 맞춥니다.
             const prod = PRODUCTS.find(p => p.id === val.id);
+            // 판매가 끝나 스토어에서 빠진 상품(예전 주문제작 미니 데스크톱 2종)의 옛 장바구니 항목은 건너뜁니다.
             if (prod) {
               let unit = prod.price;
               let color = val.color;
@@ -2938,8 +2859,8 @@
                 if (configId !== undefined) val.config = configId; else delete val.config;
                 try { localStorage.setItem(k, JSON.stringify(val)); } catch (e2) {}
               }
+              items.push({ key: k, ...val });
             }
-            items.push({ key: k, ...val });
           }
         } catch (e) {}
       }
@@ -2952,7 +2873,7 @@
     cartCountEl.textContent = String(totalQty);
   }
 
-  // M323. Core / Core Pro, 또는 M323. Case '보드 포함 세트'가 장바구니에 있으면
+  // M323. Case '보드 포함 세트'가 장바구니에 있으면
   // 결제 직전에 빨간색 환불 불가 경고를 보여 줍니다. (케이스만 단독일 때는 표시하지 않음)
   function hasRefundWarnInCart(items) {
     const list = items || getCartItems();
@@ -2960,7 +2881,6 @@
       if (!it) return false;
       const id = String(it.id || "");
       const name = String(it.name || "");
-      if (id === "m323core" || id === "m323corepro" || /^M323\. Core/i.test(name)) return true;
       if (id === "m323case" || /^M323\. Case/i.test(name)) {
         return it.config === "bundle" || String(it.color || "").indexOf("보드 포함 세트") >= 0;
       }
@@ -2984,6 +2904,33 @@
       if (has) payWarn.innerHTML = refundWarnHtml();
       payWarn.hidden = !has || !panelOpen;
     }
+  }
+
+  // 판매가 끝나 스토어에서 빠진 상품(예전 주문제작 미니 데스크톱 2종)의 장바구니 항목이
+  // localStorage에 남아 있으면 앱을 열 때 자동으로 정리합니다. (장바구니·주문서가 깨지지 않게)
+  function isRemovedCartEntry(val) {
+    if (!val || typeof val !== "object") return true;
+    const id = String(val.id || "");
+    if (!id) return true;
+    if (PRODUCTS.some(p => p.id === id)) return false;
+    return true;
+  }
+  function cleanupRemovedCartItems() {
+    const keys = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(KEY_PREFIX)) keys.push(k);
+    }
+    let removed = 0;
+    keys.forEach(k => {
+      let val = null;
+      try { val = JSON.parse(localStorage.getItem(k)); } catch (e) { val = null; }
+      if (isRemovedCartEntry(val)) {
+        localStorage.removeItem(k);
+        removed++;
+      }
+    });
+    return removed;
   }
 
   // Earlier carts saved M323. Bit with one of the three color chips. It is now sold
@@ -3716,6 +3663,7 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
+  cleanupRemovedCartItems();
   migrateFixedColorCartItems();
   migrateCaseCartItems();
   renderGrid();
