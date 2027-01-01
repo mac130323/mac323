@@ -2123,6 +2123,134 @@
     .msg-compose-card { padding: 14px; }
     .msg-banner { font-size: 13px; padding: 12px 14px 12px 42px; }
   }
+
+  /* M323OS 무료 배포 (커뮤니티 무료 소프트웨어 · 공식 제품 미포함) */
+  .tab .tab-chip {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: var(--accent);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0;
+    vertical-align: 1px;
+  }
+  .tab.active .tab-chip { background: var(--accent-fill); color: #fff; }
+  .os-section { margin-top: 36px; }
+  .os-head { margin: 0 2px 14px; }
+  .os-eyebrow { font-size: 11.5px; font-weight: 800; letter-spacing: .08em; color: var(--accent); }
+  .os-title {
+    margin: 4px 0 0;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .os-free {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, #1a9e4b 30%, transparent);
+    background: color-mix(in srgb, #1a9e4b 14%, var(--card));
+    color: #167a3a;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .os-sub { margin: 8px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+  .os-notices { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .os-notice {
+    padding: 12px 14px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--bg-sub);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .os-notice strong { font-size: 13px; font-weight: 800; letter-spacing: -0.01em; }
+  .os-notice span { font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+  .os-notice.warn {
+    border-color: color-mix(in srgb, #ff9f0a 42%, var(--line));
+    background: color-mix(in srgb, #ff9f0a 9%, var(--card));
+  }
+  .os-notice.warn strong { color: #8a5300; }
+  .os-section .os-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .os-card { cursor: default; }
+  .os-card:active { transform: none; }
+  .os-thumb { background: #0a0c12; }
+  .os-thumb img { object-fit: contain; }
+  .os-flags { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 4px; }
+  .os-flag {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg-sub);
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .os-flag.warn {
+    border-color: color-mix(in srgb, #ff9f0a 46%, transparent);
+    background: color-mix(in srgb, #ff9f0a 16%, var(--card));
+    color: #8a5300;
+  }
+  .os-spec { margin: 10px 0 0; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+  .os-row { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; line-height: 1.5; }
+  .os-row .os-k { flex: 0 0 64px; font-weight: 800; color: var(--muted); font-size: 11.5px; padding-top: 1px; }
+  .os-row .os-v { flex: 1; min-width: 0; color: var(--ink); }
+  .os-feats { margin: 0; padding: 0 0 0 15px; display: flex; flex-direction: column; gap: 2px; }
+  .os-feats li { font-size: 12.5px; line-height: 1.45; }
+  .os-install { word-break: break-word; }
+  .os-install code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    padding: 1px 5px;
+    border-radius: 6px;
+    background: var(--bg-sub);
+    border: 1px solid var(--line);
+  }
+  .os-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .os-price { display: flex; flex-direction: column; line-height: 1.25; }
+  .os-price strong { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+  .os-price span { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .os-dl {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 46px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: var(--accent-fill);
+    color: #fff !important;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    transition: transform .12s ease, background .12s ease;
+  }
+  .os-dl:hover { background: var(--accent-fill-press); }
+  .os-dl:active { transform: scale(0.96); background: var(--accent-fill-press); }
+  .os-foot-note { margin: 14px 2px 0; font-size: 12px; line-height: 1.55; color: var(--muted); }
+  @media (prefers-color-scheme: dark) {
+    .os-free { color: #6fe08c; }
+    .os-notice.warn strong, .os-flag.warn { color: #ffb95e; }
+  }
+  @media (max-width: 430px) {
+    .os-title { font-size: 20px; }
+    .os-dl { width: 100%; }
+  }
 </style>
 </head>
 <body>
@@ -2197,9 +2325,84 @@
     <button class="tab" data-cat="keychain" type="button">M323. Bit</button>
     <button class="tab" data-cat="case" type="button">케이스</button>
     <button class="tab" data-cat="custom" type="button">출력대행</button>
+    <button class="tab" data-cat="os" type="button">M323OS <span class="tab-chip">무료</span></button>
   </nav>
 
   <section class="grid" id="grid"></section>
+
+  <!-- M323OS 무료 배포: 공식 제품과 별개인 커뮤니티 무료 소프트웨어 (장바구니·결제 없음) -->
+  <section class="os-section" id="osSection" hidden aria-labelledby="osSectionTitle">
+    <div class="os-head">
+      <div class="os-eyebrow">COMMUNITY FREE RELEASE</div>
+      <h2 class="os-title" id="osSectionTitle">M323OS 무료 배포 <span class="os-free">무료 (0원)</span></h2>
+      <p class="os-sub">M323. 공식 제품과는 별개로 공개하는 커뮤니티 무료 소프트웨어예요. 장바구니·결제 없이 아래 ZIP 버튼으로 바로 받아 가세요.</p>
+    </div>
+    <div class="os-notices" aria-label="꼭 확인해 주세요">
+      <div class="os-notice">
+        <strong>공식 제품 미포함 · 커뮤니티 무료 배포</strong>
+        <span>M323. Bit · M323. Case 단품/세트를 구매해도 기본 제공·설치되지 않는 별도 무료 소프트웨어예요.</span>
+      </div>
+      <div class="os-notice warn">
+        <strong>베타 · 실기 미테스트</strong>
+        <span>실제 라즈베리파이 보드에 장착해 검증하기 전 버전이에요. 호환성·동작은 직접 테스트해 주세요.</span>
+      </div>
+    </div>
+
+    <div class="grid os-grid" id="osGrid">
+      <article class="product os-card" aria-labelledby="osName1">
+        <div class="thumb os-thumb">
+          <img src="downloads/m323os-1.0-thumb.png" alt="M323OS 1.0 홈 화면 미리보기 (480×320)" loading="lazy">
+          <div class="p-badges"><span class="p-badge sig">FREE OS 01</span></div>
+        </div>
+        <div class="p-body">
+          <div class="p-tag">M323OS 1.0 · 초경량 터치 키오스크</div>
+          <h3 class="p-name" id="osName1">M323OS 1.0</h3>
+          <p class="p-desc">무거운 브라우저 없이 Python + Tkinter만으로 도는 3.5인치 터치 미니 데스크톱.</p>
+          <div class="os-flags">
+            <span class="os-flag">공식 제품 미포함 · 커뮤니티 무료 배포</span>
+            <span class="os-flag warn">베타 · 실기 미테스트</span>
+          </div>
+          <div class="os-spec">
+            <div class="os-row"><span class="os-k">대상 기기</span><span class="os-v">Raspberry Pi Zero WH + 3.5&quot; 480×320 터치 LCD (ILI9488)</span></div>
+            <div class="os-row"><span class="os-k">핵심 기능</span><span class="os-v"><ul class="os-feats"><li>•_• 얼굴 홈 + 5버튼 (SYS · TIME · DESK · PWR · APPS)</li><li>앱 스토어 5종: 계산기 · 메모장 · 뱀게임 · 날씨 · M323. Link</li><li>M323. Link 16×16 도트 그림 메시지 · 오프라인 100% 동작</li></ul></span></div>
+            <div class="os-row"><span class="os-k">설치</span><span class="os-v os-install">ZIP을 풀고 <code>sudo bash scripts/install-m323os.sh</code> 한 줄 (Raspberry Pi OS Lite)</span></div>
+            <div class="os-row"><span class="os-k">용량</span><span class="os-v">ZIP 861 KB (0.84 MB)</span></div>
+          </div>
+          <div class="os-foot">
+            <span class="os-price"><strong>무료 (0원)</strong><span>장바구니 없이 바로 다운로드</span></span>
+            <a class="os-dl" href="downloads/m323os-1.0.zip" download="m323os-1.0.zip" type="application/zip">ZIP 다운로드</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product os-card" aria-labelledby="osName2">
+        <div class="thumb os-thumb">
+          <img src="downloads/m323os-2.0-demo-thumb.jpg" alt="M323OS 2.0-demo 대시보드 미리보기 (16:9)" loading="lazy">
+          <div class="p-badges"><span class="p-badge sig">FREE OS 02</span></div>
+        </div>
+        <div class="p-body">
+          <div class="p-tag">M323OS 2.0-demo · 웹 대시보드</div>
+          <h3 class="p-name" id="osName2">M323OS 2.0-demo (Proto-0)</h3>
+          <p class="p-desc">모니터 없이 브라우저로 접속하는 실시간 하드웨어 대시보드. Python 표준 라이브러리만 사용.</p>
+          <div class="os-flags">
+            <span class="os-flag">공식 제품 미포함 · 커뮤니티 무료 배포</span>
+            <span class="os-flag warn">베타 · 실기 미테스트</span>
+          </div>
+          <div class="os-spec">
+            <div class="os-row"><span class="os-k">대상 기기</span><span class="os-v">Raspberry Pi 3B+ / 4 / 5 (브라우저 접속형 · 모니터 불필요)</span></div>
+            <div class="os-row"><span class="os-k">핵심 기능</span><span class="os-v"><ul class="os-feats"><li>CPU 온도·사용률·RAM·디스크·가동시간 실시간 대시보드 (16:9 · 9:16)</li><li>M323. Link — 4자리 코드 미니 삐삐 + 16×16 도트 그림</li><li>택트 스위치 물리 전원 버튼 + systemd 원클릭 자동 실행</li></ul></span></div>
+            <div class="os-row"><span class="os-k">설치</span><span class="os-v os-install">ZIP을 풀고 <code>sudo bash install-proto0.sh</code> 한 줄 → <code>http://m323.local:3230</code></span></div>
+            <div class="os-row"><span class="os-k">용량</span><span class="os-v">ZIP 1.69 MB (1,726 KB)</span></div>
+          </div>
+          <div class="os-foot">
+            <span class="os-price"><strong>무료 (0원)</strong><span>장바구니 없이 바로 다운로드</span></span>
+            <a class="os-dl" href="downloads/m323os-2.0-demo.zip" download="m323os-2.0-demo.zip" type="application/zip">ZIP 다운로드</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="os-foot-note">※ 두 패키지 모두 베타·실기 미테스트 상태의 커뮤니티 무료 배포본이며, M323. Bit · M323. Case 같은 공식 제품에는 포함되지 않아요. 설치 전 ZIP 안의 README를 꼭 읽어 주세요.</p>
+  </section>
 
   <section class="info-strip">
     <div class="info-card">
@@ -2758,6 +2961,7 @@
 
   const KEY_PREFIX = "macstore_item_";
   const grid = document.getElementById("grid");
+  const osSection = document.getElementById("osSection");
   const cartCountEl = document.getElementById("cartCount");
   const toastEl = document.getElementById("toast");
 
@@ -3047,6 +3251,9 @@
   }
 
   function renderGrid() {
+    // M323OS 무료 배포 섹션: '전체'와 'M323OS' 탭에서만 보여 줍니다. (유료 상품 그리드와 분리)
+    if (osSection) osSection.hidden = !(activeCat === "all" || activeCat === "os");
+    grid.style.display = activeCat === "os" ? "none" : "";
     const list = activeCat === "all" ? PRODUCTS : PRODUCTS.filter(p => p.cat === activeCat);
     grid.innerHTML = "";
     list.forEach(p => {
