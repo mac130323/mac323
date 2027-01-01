@@ -640,6 +640,26 @@
     margin-top: 10px;
   }
   .footer-actions .replay-link { margin-top: 0; }
+  .footer-ig {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform .12s ease, color .14s ease, border-color .14s ease;
+  }
+  .footer-ig .ig-icon { width: 15px; height: 15px; }
+  .footer-ig:hover { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+  .footer-ig:active { transform: scale(0.96); }
+  .footer-ig:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   /* Sheet / Modal */
   .backdrop {
@@ -1452,6 +1472,25 @@
   .pill-btn.primary { background: var(--accent-fill); border-color: transparent; color: #fff; }
   .pill-btn.primary:active { background: var(--accent-fill-press); }
   .pill-btn[hidden] { display: none !important; }
+  /* 인스타그램 @brand._mac 이동 버튼 (인라인 SVG 카메라 마크) */
+  .ig-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform .12s ease, color .14s ease, border-color .14s ease;
+  }
+  .ig-btn:hover { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+  .ig-btn:active { transform: scale(0.96); }
+  .ig-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ig-icon { width: 20px; height: 20px; display: block; }
   .g-icon { width: 15px; height: 15px; flex: 0 0 auto; display: block; }
   .account-chip {
     display: inline-flex;
@@ -1614,6 +1653,29 @@
     .provider-badge.p-password { color: #dba7f7; }
   }
   .admin-stats.member-stats { grid-template-columns: repeat(3, 1fr); margin-top: 10px; }
+  /* 관리자 전용: M323OS ZIP 다운로드 수 카드 (analytics_downloads) */
+  .osd-card {
+    margin-top: 10px;
+    padding: 14px 16px 12px;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: var(--bg-sub);
+  }
+  .osd-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .osd-title { margin: 0; font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+  .osd-only {
+    padding: 3px 8px; border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 12%, var(--card));
+    color: var(--accent); font-size: 10.5px; font-weight: 800; letter-spacing: 0.01em; white-space: nowrap;
+  }
+  .osd-summary { margin: 8px 0 0; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; line-height: 1.45; color: var(--ink); word-break: keep-all; }
+  .osd-summary.is-warn { color: #9a5200; font-weight: 700; font-size: 13px; }
+  .osd-summary.is-err { color: #dc2626; font-weight: 700; font-size: 13px; }
+  .osd-note { margin: 6px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+  @media (prefers-color-scheme: dark) {
+    .osd-summary.is-warn { color: #ffb95e; }
+    .osd-summary.is-err { color: #ff8a80; }
+  }
   .member-stats .astat-lbl { width: 100%; min-height: 2.6em; display: flex; align-items: flex-end; justify-content: flex-start; text-align: left; line-height: 1.3; }
   .astat-sub { font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.35; word-break: keep-all; }
   @media (max-width: 600px) {
@@ -2066,7 +2128,7 @@
   .ai-summary { margin: 14px 0 0; font-size: 15px; line-height: 1.68; font-weight: 500; letter-spacing: -0.01em; color: var(--ink); word-break: keep-all; transition: opacity .18s ease; }
   .ai-facts { margin: 8px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--muted); font-variant-numeric: tabular-nums; word-break: break-word; }
   .ai-facts:empty { display: none; }
-  .ai-chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+  .ai-chips { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
   .ai-chip {
     display: flex; flex-direction: column; gap: 4px; min-width: 0;
     padding: 11px 12px 10px; border-radius: 15px;
@@ -2569,6 +2631,9 @@
 <header class="nav">
   <div class="brand" id="homeBtn">M323<span class="dot">.</span><span class="nav-open-badge" id="navOpenBadge" style="display:none">OPEN</span></div>
   <div class="nav-actions">
+    <a class="ig-btn" id="headerIgBtn" href="https://www.instagram.com/brand._mac/" target="_blank" rel="noopener noreferrer" aria-label="M323. 인스타그램 @brand._mac" title="인스타그램 @brand._mac">
+      <svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.3" cy="6.7" r="1.25" fill="currentColor"/></svg>
+    </a>
     <button class="pill-btn primary" id="googleLoginBtn" type="button">
       <svg class="g-icon" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.5l6.2 5.2C37 38.4 44 33 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>
       로그인 / 가입
@@ -2649,7 +2714,7 @@
           </div>
           <div class="os-foot">
             <span class="os-price"><strong>무료 (0원)</strong><span>장바구니 없이 바로 다운로드</span></span>
-            <a class="os-dl" href="downloads/m323os-1.0.zip" download="m323os-1.0.zip" type="application/zip">ZIP 다운로드</a>
+            <a class="os-dl" href="downloads/m323os-1.0.zip" download="m323os-1.0.zip" type="application/zip" data-os-id="m323os-1.0">ZIP 다운로드</a>
           </div>
         </div>
       </article>
@@ -2675,7 +2740,7 @@
           </div>
           <div class="os-foot">
             <span class="os-price"><strong>무료 (0원)</strong><span>장바구니 없이 바로 다운로드</span></span>
-            <a class="os-dl" href="downloads/m323os-2.0-demo.zip" download="m323os-2.0-demo.zip" type="application/zip">ZIP 다운로드</a>
+            <a class="os-dl" href="downloads/m323os-2.0-demo.zip" download="m323os-2.0-demo.zip" type="application/zip" data-os-id="m323os-2.0-demo">ZIP 다운로드</a>
           </div>
         </div>
       </article>
@@ -2707,6 +2772,10 @@
     모든 제품은 주문 제작(FDM 3D 프린팅) 방식으로 소량의 적층 결이 있을 수 있어요.<br>
     데모 프로토타입 스토어 · 정식 사업화 시 상표권 검토 및 통신판매 절차 안내 필요
     <div class="footer-actions">
+      <a class="footer-ig" id="footerIgBtn" href="https://www.instagram.com/brand._mac/" target="_blank" rel="noopener noreferrer" aria-label="M323. 인스타그램 @brand._mac">
+        <svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.3" cy="6.7" r="1.25" fill="currentColor"/></svg>
+        인스타그램 @brand._mac
+      </a>
       <button class="replay-link" id="replayLaunchBtn" type="button">런칭 카운트다운 / 오픈 그래픽 보기</button>
     </div>
   </footer>
@@ -2758,6 +2827,10 @@
         <span class="ai-chip-lbl">전체 회원수 (관리자 제외)</span>
         <span class="ai-chip-val sm" id="aiChipMembers">–</span>
       </div>
+      <div class="ai-chip" id="aiChipDownloadsBox">
+        <span class="ai-chip-lbl">OS 다운로드</span>
+        <span class="ai-chip-val sm" id="aiChipDownloads">–</span>
+      </div>
     </div>
     <div class="ai-quick" id="aiQuick" role="group" aria-label="빠른 질문">
       <button class="ai-q" type="button" data-q="visit">오늘 방문수?</button>
@@ -2784,6 +2857,14 @@
     <div class="astat"><span class="astat-lbl wrap">구글 가입</span><span class="astat-num" id="statMembersGoogle">0</span><span class="astat-sub" id="statMembersGoogleSub">Google 로그인</span></div>
     <div class="astat"><span class="astat-lbl wrap">일반 가입</span><span class="astat-num" id="statMembersPassword">0</span><span class="astat-sub" id="statMembersPasswordSub">인증됨 0 · 인증 대기 0</span></div>
   </div>
+  <section class="osd-card" id="adminOsDlCard" aria-label="M323OS 다운로드 수 (관리자 전용)">
+    <div class="osd-head">
+      <h3 class="osd-title">M323OS 다운로드 수</h3>
+      <span class="osd-only">관리자 전용</span>
+    </div>
+    <p class="osd-summary" id="adminOsDlSummary">M323OS 1.0: –회 · 2.0-demo: –회 · 합계: –회</p>
+    <p class="osd-note">이 기능 추가 이후부터 클릭된 다운로드 횟수만 집계돼요(관리자 기기 제외).</p>
+  </section>
 
   <div class="admin-tabs" role="tablist" aria-label="관리자 메뉴">
     <button class="tab active atab" id="atabOrders" data-atab="orders" type="button" role="tab" aria-selected="true">주문 관리</button>
@@ -5976,7 +6057,8 @@ async function loadAdminData(showLoading, force) {
     getDocs(collection(db, ANALYTICS_COL)),
     getDocs(collection(db, "admin_messages")),
     getDocs(collection(db, "users")),
-    getDocs(collection(db, "order_codes"))
+    getDocs(collection(db, "order_codes")),
+    getDocs(collection(db, ANALYTICS_DOWNLOAD_COL))
   ]);
   if (results[0].status === "fulfilled") {
     adminOrdersOk = true;
@@ -6047,6 +6129,14 @@ async function loadAdminData(showLoading, force) {
     adminOrderCodesStatus = (ocErr && ocErr.code === "permission-denied") ? "pending" : "error";
     // order_codes 규칙 미게시(permission-denied)는 콘솔 에러 없이 조용히 "규칙 게시 대기"로 둡니다.
     if (adminOrderCodesStatus === "error") console.warn("[M323.] 주문코드 불러오기 보류", ocErr && ocErr.code);
+  }
+  if (results[7] && results[7].status === "fulfilled") {
+    applyOsDownloadSnapshot(results[7].value);
+  } else if (results[7]) {
+    const dErr = results[7].reason;
+    osDownloadState.readStatus = (dErr && dErr.code === "permission-denied") ? "pending" : "error";
+    // analytics_downloads 규칙 미게시(permission-denied)는 콘솔 에러 없이 조용히 "규칙 게시 대기"로 둡니다.
+    if (osDownloadState.readStatus === "error") console.warn("[M323.] OS 다운로드 수 불러오기 보류", dErr && dErr.code);
   }
   adminLoading = false;
   adminRefreshBtn.disabled = false;
@@ -6816,6 +6906,56 @@ async function loadAnalytics() {
   if (adminViewActive) renderBriefing();
 }
 
+/* ══════════ M323OS ZIP 다운로드 횟수 (Firestore: analytics_downloads/{osId}) ══════════
+   - M323OS 무료 섹션의 ZIP 다운로드 버튼을 누르면 다운로드는 기존처럼 즉시 시작되고,
+     뒤에서 조용히 analytics_downloads/{osId}에 count: increment(1), updatedAt: serverTimestamp()를 기록합니다.
+     · 화이트리스트 2개(osId: m323os-1.0 / m323os-2.0-demo)만 집계합니다.
+     · 관리자 기기(isVisitExcluded)에서는 세지 않아 유안님 본인 테스트 클릭이 섞이지 않습니다.
+     · 쓰기 실패(보안 규칙 미게시·오프라인 등)는 콘솔 에러 없이 조용히 무시하고 다운로드는 정상 진행됩니다.
+   - 읽기는 관리자 페이지(#adminPage) 안에서만. 일반 고객/비로그인 화면에는 다운로드 숫자를 절대 표시하지 않습니다. */
+const ANALYTICS_DOWNLOAD_COL = "analytics_downloads";
+const OS_DOWNLOAD_IDS = ["m323os-1.0", "m323os-2.0-demo"];
+const osDownloadState = {
+  counts: {},             // { "m323os-1.0": N, "m323os-2.0-demo": N }
+  readStatus: "idle"      // idle | ok | pending(규칙 게시 대기) | error
+};
+
+function isOsDownloadId(id) {
+  return OS_DOWNLOAD_IDS.indexOf(id) >= 0;
+}
+
+function applyOsDownloadSnapshot(snap) {
+  const map = {};
+  const docs = (snap && snap.docs) ? snap.docs : [];
+  docs.forEach(function (d) {
+    if (!isOsDownloadId(d.id)) return;
+    const raw = Number((d.data() || {}).count);
+    if (isFinite(raw) && raw >= 0) map[d.id] = Math.floor(raw);
+  });
+  osDownloadState.counts = map;
+  osDownloadState.readStatus = "ok";
+}
+
+async function trackOsDownload(osId) {
+  if (!isOsDownloadId(osId) || !db) return;
+  try {
+    if (await isVisitExcluded()) return; // 관리자 기기 제외
+    await setDoc(doc(db, ANALYTICS_DOWNLOAD_COL, osId), { count: increment(1), updatedAt: serverTimestamp() }, { merge: true });
+    const cur = typeof osDownloadState.counts[osId] === "number" ? osDownloadState.counts[osId] : 0;
+    osDownloadState.counts[osId] = cur + 1;
+  } catch (err) {
+    // 보안 규칙 미게시(permission-denied)·오프라인 등: 콘솔 에러 없이 조용히 무시 (다운로드는 정상 진행)
+  }
+}
+
+const osSectionEl = $("osSection");
+if (osSectionEl) osSectionEl.addEventListener("click", function (e) {
+  const link = e.target && e.target.closest ? e.target.closest("a.os-dl[data-os-id]") : null;
+  if (!link) return;
+  // 다운로드 기본 동작은 막지 않고, 집계만 백그라운드로 보냅니다.
+  trackOsDownload(link.getAttribute("data-os-id"));
+});
+
 /* ══════════ M323. AI 브리핑 — 무료 · 외부 AI 호출 없음 · Firestore 실데이터 분석 ══════════ */
 let aiLastQuestion = "";
 let aiBusy = false;
@@ -6888,7 +7028,13 @@ function briefingFacts() {
     orderCodesTotal: adminOrderCodes.length,
     orderCodesWait: adminOrderCodes.filter(function (oc) { return orderCodeStatusOf(oc) === ORDER_CODE_STATUS.WAIT; }).length,
     orderCodesShipping: adminOrderCodes.filter(function (oc) { return orderCodeStatusOf(oc) === ORDER_CODE_STATUS.SHIPPING; }).length,
-    orderCodesDone: adminOrderCodes.filter(function (oc) { return orderCodeStatusOf(oc) === ORDER_CODE_STATUS.DONE; }).length
+    orderCodesDone: adminOrderCodes.filter(function (oc) { return orderCodeStatusOf(oc) === ORDER_CODE_STATUS.DONE; }).length,
+    osDlStatus: osDownloadState.readStatus,
+    osDlOk: osDownloadState.readStatus === "ok",
+    osDl1: typeof osDownloadState.counts["m323os-1.0"] === "number" ? osDownloadState.counts["m323os-1.0"] : 0,
+    osDl2: typeof osDownloadState.counts["m323os-2.0-demo"] === "number" ? osDownloadState.counts["m323os-2.0-demo"] : 0,
+    osDlTotal: (typeof osDownloadState.counts["m323os-1.0"] === "number" ? osDownloadState.counts["m323os-1.0"] : 0)
+      + (typeof osDownloadState.counts["m323os-2.0-demo"] === "number" ? osDownloadState.counts["m323os-2.0-demo"] : 0)
   };
 }
 
@@ -7003,6 +7149,9 @@ function aiFactsText(f) {
   if (f.orderCodesStatus === "ok") seg.push("주문코드 " + f.orderCodesTotal + "건 (입금대기 " + f.orderCodesWait + " · 배송중 " + f.orderCodesShipping + " · 배송완료 " + f.orderCodesDone + ")");
   else if (f.orderCodesStatus === "pending") seg.push("주문코드 규칙 게시 대기");
   else if (f.orderCodesStatus === "error") seg.push("주문코드 불러오기 실패");
+  if (f.osDlOk) seg.push("OS 다운로드 합계 " + f.osDlTotal + "회 (M323OS 1.0 " + f.osDl1 + "회 · 2.0-demo " + f.osDl2 + "회)");
+  else if (f.osDlStatus === "pending") seg.push("OS 다운로드 규칙 게시 대기");
+  else if (f.osDlStatus === "error") seg.push("OS 다운로드 불러오기 실패");
   seg.push("M323. Bit 한정 판매 " + f.sold + "/10" + (f.stockOk ? "" : " (규칙 게시 대기)"));
   return seg.join(" · ");
 }
@@ -7025,7 +7174,34 @@ function aiChipValues(f) {
   else if (f.membersStatus === "pending") members = { text: "규칙 게시 대기", cls: "sm", box: "is-warn" };
   else if (f.membersStatus === "error") members = { text: "불러오기 실패", cls: "sm", box: "is-warn" };
   else members = { text: "집계 중", cls: "sm", box: "" };
-  return { visit: visit, wait: wait, unans: unans, stock: stock, members: members };
+  let downloads;
+  if (f.osDlStatus === "ok") downloads = { text: "합계 " + f.osDlTotal + "회", cls: "sm", box: "is-ok" };
+  else if (f.osDlStatus === "pending") downloads = { text: "규칙 게시 대기", cls: "sm", box: "is-warn" };
+  else if (f.osDlStatus === "error") downloads = { text: "불러오기 실패", cls: "sm", box: "is-warn" };
+  else downloads = { text: "불러오는 중", cls: "sm", box: "" };
+  return { visit: visit, wait: wait, unans: unans, stock: stock, members: members, downloads: downloads };
+}
+
+function renderOsDlCard(f) {
+  const el = $("adminOsDlSummary");
+  if (!el) return;
+  const st = osDownloadState.readStatus;
+  if (st === "ok" && f) {
+    el.textContent = "M323OS 1.0: " + f.osDl1 + "회 · 2.0-demo: " + f.osDl2 + "회 · 합계: " + f.osDlTotal + "회";
+    el.className = "osd-summary";
+  } else if (st === "pending") {
+    el.textContent = "규칙 게시 대기";
+    el.className = "osd-summary is-warn";
+  } else if (st === "error") {
+    el.textContent = "불러오기 실패";
+    el.className = "osd-summary is-err";
+  } else if (st === "ok") {
+    el.textContent = "불러오는 중…";
+    el.className = "osd-summary";
+  } else {
+    el.textContent = "불러오는 중…";
+    el.className = "osd-summary";
+  }
 }
 
 function answerVisitQuick(f) {
@@ -7147,6 +7323,8 @@ function renderBriefing() {
     setAiChip("aiChipUnansBox", "aiChipUnans", { text: "–", cls: "", box: "" });
     setAiChip("aiChipStockBox", "aiChipStock", { text: "–", cls: "", box: "" });
     setAiChip("aiChipMembersBox", "aiChipMembers", { text: adminMembersStatus === "pending" ? "규칙 게시 대기" : "집계 중", cls: "sm", box: adminMembersStatus === "pending" ? "is-warn" : "" });
+    setAiChip("aiChipDownloadsBox", "aiChipDownloads", { text: osDownloadState.readStatus === "pending" ? "규칙 게시 대기" : "불러오는 중", cls: "sm", box: osDownloadState.readStatus === "pending" ? "is-warn" : "" });
+    renderOsDlCard(null);
     renderVisitNote();
     if (aiLastQuestion) renderAiBubbleAnswer(aiLastQuestion);
     return;
@@ -7160,6 +7338,8 @@ function renderBriefing() {
   setAiChip("aiChipUnansBox", "aiChipUnans", cv.unans);
   setAiChip("aiChipStockBox", "aiChipStock", cv.stock);
   setAiChip("aiChipMembersBox", "aiChipMembers", cv.members);
+  setAiChip("aiChipDownloadsBox", "aiChipDownloads", cv.downloads);
+  renderOsDlCard(f);
   if (aiLastQuestion) renderAiBubbleAnswer(aiLastQuestion);
   renderVisitNote();
 }
@@ -7175,7 +7355,9 @@ function adminDataSig() {
     adminMembersStatus,
     adminMembers.map(function (m) { return [m.id, m.email || "", m.displayName || "", toMs(m.firstLoginAt), toMs(m.lastLoginAt), m.role || "", m.provider || "", (typeof m.emailVerified === "boolean" ? (m.emailVerified ? 1 : 0) : "-"), Math.floor(Number(m.points) || 0)]; }),
     adminOrderCodesStatus,
-    adminOrderCodes.map(function (oc) { return [orderCodeKey(oc), oc.status || "", toMs(oc.createdAt), toMs(oc.deleteAfter), Number(oc.usedPoints) || 0, oc.pointsDeducted ? 1 : 0]; })
+    adminOrderCodes.map(function (oc) { return [orderCodeKey(oc), oc.status || "", toMs(oc.createdAt), toMs(oc.deleteAfter), Number(oc.usedPoints) || 0, oc.pointsDeducted ? 1 : 0]; }),
+    osDownloadState.readStatus,
+    osDownloadState.counts
   ]);
 }
 function afterAdminChange() {
