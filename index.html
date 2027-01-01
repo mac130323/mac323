@@ -7,11 +7,11 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>M323. — 3D Printed Minimal Tech Goods</title>
-<meta name="description" content="M323. — 직접 설계하고 뱀부랩 A1 mini로 출력하는 미니멀 테크 가젯 스토어. M323. Bit (._. ) 키링 · M323. Core 미니 데스크톱 · 커스텀 3D 출력대행">
+<meta name="description" content="M323. — 직접 설계하고 뱀부랩 A1 mini로 출력하는 미니멀 테크 가젯 스토어. M323. Bit (._. ) 키링 · M323. Core 미니 데스크톱 · M323. Case 라즈베리파이 케이스 · 커스텀 3D 출력대행">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="M323.">
 <meta property="og:title" content="M323. — 3D Printed Minimal Tech Goods">
-<meta property="og:description" content="직접 설계하고 뱀부랩 A1 mini로 출력하는 미니멀 테크 가젯 스토어. M323. Bit (._. ) 키링 · M323. Core 미니 데스크톱 · 커스텀 3D 출력대행">
+<meta property="og:description" content="직접 설계하고 뱀부랩 A1 mini로 출력하는 미니멀 테크 가젯 스토어. M323. Bit (._. ) 키링 · M323. Core 미니 데스크톱 · M323. Case 라즈베리파이 케이스 · 커스텀 3D 출력대행">
 <meta property="og:url" content="https://mac323.com/">
 <meta property="og:image" content="https://mac323.com/m323-og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -686,6 +686,60 @@
     border-radius: 999px;
     border: 1px solid rgba(0, 0, 0, 0.2);
   }
+  /* M323. Case: 기종 선택 (필수) — 옵션마다 가격이 달라요 (Pi 5 12,900원 / Zero WH 9,900원 / 3B+ 12,900원) */
+  .variant-list { display: flex; flex-direction: column; gap: 8px; }
+  .variant-chip {
+    width: 100%;
+    min-height: 50px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: var(--bg-sub);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .12s ease, background .12s ease;
+  }
+  .variant-chip.active {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, var(--card));
+  }
+  .variant-chip .vc-main { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .variant-chip .vc-radio {
+    position: relative;
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--muted);
+  }
+  .variant-chip.active .vc-radio { border-color: var(--accent); }
+  .variant-chip.active .vc-radio::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+  .variant-chip .vc-name { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+  .variant-chip .vc-price { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; line-height: 1.2; }
+  .variant-chip .vc-delta { font-size: 11.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .variant-chip.active .vc-delta { color: var(--accent); }
+  .variant-chip .vc-total { font-size: 13.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .variant-note {
+    margin-top: 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--bg-sub);
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
   .fixed-spec {
     margin-top: 14px;
     font-size: 13px;
@@ -758,12 +812,15 @@
     padding: 12px 0;
     border-bottom: 1px solid var(--line);
   }
+  .cart-meta { min-width: 0; flex: 1 1 auto; }
   .cart-meta strong { display: block; font-size: 15px; }
-  .cart-meta span { font-size: 13px; color: var(--muted); }
+  .cart-meta span { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
   .cart-right {
     display: flex;
     align-items: center;
     gap: 8px;
+    flex: 0 0 auto;
+    white-space: nowrap;
     font-weight: 700;
     font-size: 14px;
   }
@@ -2063,6 +2120,7 @@
     <button class="tab active" data-cat="all" type="button">전체</button>
     <button class="tab" data-cat="keychain" type="button">M323. Bit</button>
     <button class="tab" data-cat="core" type="button">Core</button>
+    <button class="tab" data-cat="case" type="button">케이스</button>
     <button class="tab" data-cat="custom" type="button">출력대행</button>
   </nav>
 
@@ -2075,7 +2133,7 @@
     </div>
     <div class="info-card">
       <strong>배송 안내</strong>
-      <span>M323. Bit는 주문 후 1~2일 내 출력·발송 · M323. Core는 주문제작(최대 1개월, 보통 2~4주) · 30,000원 이상 무료배송 (미만 3,000원 / CU반값택배 가능)</span>
+      <span>M323. Bit는 주문 후 1~2일 내 출력·발송 · M323. Case는 주문 후 보통 2~4일 내 출력·발송 · M323. Core는 주문제작(최대 1개월, 보통 2~4주) · 30,000원 이상 무료배송 (미만 3,000원 / CU반값택배 가능)</span>
     </div>
     <div class="info-card">
       <strong>소재 & 품질</strong>
@@ -2249,6 +2307,11 @@
     <img id="dImg" class="detail-img" alt="">
     <div class="detail-gallery-note" id="dImgNote" hidden></div>
     <div id="dDesc" style="font-size:14px;color:var(--muted);line-height:1.5"></div>
+    <div id="dVariantOptions" hidden>
+      <div class="label" id="dVariantLabel">기종 선택 (필수)</div>
+      <div class="variant-list" id="dVariants" role="radiogroup" aria-labelledby="dVariantLabel"></div>
+      <div class="variant-note" id="dVariantNote" hidden></div>
+    </div>
     <div class="notice-stack" id="dNotices" hidden></div>
     <div class="spec-card" id="dSpecs" hidden></div>
     <div id="dColorOptions">
@@ -2451,7 +2514,9 @@
 <script>
 (function() {
   // Only products that offer a choice list `colors`. A product without `colors`
-  // (M323. Bit, M323. Core) is sold in its single fixedColor spec, with no color selector UI.
+  // (M323. Bit, M323. Core, M323. Case) is sold in its single fixedColor spec, with no color selector UI.
+  // A product with `variants` (M323. Case) additionally picks a required model option,
+  // which sets the unit price and is kept in the cart line's `color` label ("기종 · 색상").
   const COLORS = [
     { name: "매트 그레이 (기본)", hex: "#8e8e93" },
     { name: "매트 화이트", hex: "#f2f2f0" },
@@ -2489,6 +2554,63 @@
   ];
   const CORE_IMG_NOTE = "실제 제작품과 약간의 차이가 있을 수 있는 구상 이미지입니다.";
   const CORE_COLOR = "매트 그레이 (회색)";
+
+  // M323. Case (라즈베리파이 전용 3D 프린팅 케이스 단독 판매) — 기종 선택 옵션 · 안내
+  const CASE_COLOR = "매트 그레이 (회색)";
+  const CASE_IMG_NOTE = "실제 제작품과 약간의 차이가 있을 수 있는 구상 이미지입니다. 상판 'M323.' 옆의 파란 점은 M323. 로고의 블루 도트 포인트예요.";
+  const CASE_VARIANTS = [
+    {
+      id: "pi5",
+      name: "Raspberry Pi 5",
+      price: 12900,
+      delta: 0,
+      note: "공식 치수 85×56mm · 정품 액티브 쿨러 대응 · 전 포트 개방 · 전원 버튼 플런저 포함"
+    },
+    {
+      id: "zerowh",
+      name: "Raspberry Pi Zero WH",
+      price: 9900,
+      delta: -3000,
+      note: "공식 치수 65×30mm · 3.5\" LCD 대응 · 전 포트 개방"
+    },
+    {
+      id: "pi3bplus",
+      name: "Raspberry Pi 3B+",
+      price: 12900,
+      delta: 0,
+      note: "공식 치수 85×56mm · USB×4/RJ45/HDMI/전원/이어폰/SD/CSI/DSI/GPIO 전 포트 개방 (실물 장착 테스트 후 순차 출고 안내!)"
+    }
+  ];
+  const CASE_SPECS = [
+    { k: "기종 선택", v: "Raspberry Pi 5 (85×56mm) · Raspberry Pi Zero WH (65×30mm) · Raspberry Pi 3B+ (85×56mm) 중 선택한 1종 전용으로 개별 출력" },
+    { k: "색상", v: CASE_COLOR + " 단일" },
+    { k: "구성품", v: "3D 프린팅 케이스 하우징 + 해당 기종 버튼 캡 (보드·배터리·SD카드·LCD 미포함)" },
+    { k: "소재 / 출력", v: "PLA Matte 매트 그레이 · 뱀부랩 A1 mini 출력·검수" },
+    { k: "제작 및 배송", v: "주문 확인 후 보통 2~4일 내 발송 (수작업 출력 특성상 미세한 적층 결이 있을 수 있음)" }
+  ];
+  const CASE_NOTICES = [
+    {
+      key: "case-only",
+      tone: "warn",
+      icon: "📦",
+      title: "케이스 단독 상품",
+      body: "라즈베리파이 보드·어댑터·배터리·SD카드·LCD는 포함되지 않습니다. (3D 프린팅 케이스 하우징 + 해당 기종 버튼 캡만 발송)"
+    },
+    {
+      key: "made-to-order",
+      tone: "warn",
+      icon: "🛠",
+      title: "제작 및 배송",
+      body: "주문 확인 후 뱀부랩 A1 mini로 출력·검수하여 보통 2~4일 내 발송됩니다. (수작업 출력 특성상 미세한 적층 결이 있을 수 있어요.)"
+    },
+    {
+      key: "no-refund",
+      tone: "danger",
+      icon: "⛔",
+      title: "단순변심 환불 안내",
+      body: "주문 후 개별 출력 제작되는 상품으로 단순 변심 교환·환불이 어렵습니다. (초기 파손·오배송은 별도 1:1 문의)"
+    }
+  ];
 
   const PRODUCTS = [
     {
@@ -2549,6 +2671,23 @@
       notices: CORE_NOTICES
     },
     {
+      id: "m323case",
+      cat: "case",
+      tag: "3D PRINTED CASE",
+      badges: ["CASE 01", "매트 그레이"],
+      name: "M323. Case",
+      desc: "매트 그레이 미니멀 3D 프린팅 라즈베리파이 케이스 (보드·배터리 미포함).",
+      price: 12900,
+      img: "m323-case-futuristic.png",
+      fixedColor: CASE_COLOR,
+      squareImg: true,
+      imgNote: CASE_IMG_NOTE,
+      variants: CASE_VARIANTS,
+      variantLabel: "기종 선택 (필수)",
+      specs: CASE_SPECS,
+      notices: CASE_NOTICES
+    },
+    {
       id: "custom",
       cat: "custom",
       tag: "1,000원 / 시간",
@@ -2568,6 +2707,7 @@
   let activeCat = "all";
   let currentProd = null;
   let currentColor = "";
+  let currentVariant = "";
   let currentQty = 1;
 
   // M323. Bit 10개 한정 판매 수량. Firebase(public/stock)를 읽기 전까지는 0/10으로 시작합니다.
@@ -2618,6 +2758,19 @@
     if (opts.length) return opts[0].name;
     return (p && p.fixedColor) ? p.fixedColor : "";
   }
+  // M323. Case 처럼 기종(variant)을 고르는 상품: 옵션마다 가격이 다르고, 장바구니 한 줄에는
+  // "기종 · 색상" 라벨을 color 로 저장합니다.
+  function variantOptions(p) { return (p && Array.isArray(p.variants)) ? p.variants : []; }
+  function variantById(p, id) { return variantOptions(p).find(v => v.id === id) || null; }
+  function variantByName(p, name) {
+    const n = String(name || "");
+    return variantOptions(p).find(v => n === v.name || n.indexOf(v.name + " · ") === 0) || null;
+  }
+  function lineColorFor(p, variantId) {
+    const v = variantById(p, variantId);
+    const base = defaultColor(p);
+    return v ? (v.name + " · " + base) : base;
+  }
   function cartKey(id, color) { return KEY_PREFIX + id + "_" + encodeURIComponent(color || ""); }
 
   function showToast(msg) {
@@ -2636,11 +2789,16 @@
           const val = JSON.parse(localStorage.getItem(k));
           if (val && val.qty > 0) {
             // 가격이 바뀐 상품은 장바구니에 남아 있는 옛 가격도 최신 상품 가격으로 맞춥니다.
+            // 기종 옵션 상품(M323. Case)은 선택한 기종의 가격으로 맞춥니다.
             const prod = PRODUCTS.find(p => p.id === val.id);
-            if (prod && (val.price !== prod.price || val.name !== prod.name)) {
-              val.price = prod.price;
-              val.name = prod.name;
-              try { localStorage.setItem(k, JSON.stringify(val)); } catch (e2) {}
+            if (prod) {
+              const pv = variantById(prod, val.variant) || variantByName(prod, val.color);
+              const unit = pv ? pv.price : prod.price;
+              if (val.price !== unit || val.name !== prod.name) {
+                val.price = unit;
+                val.name = prod.name;
+                try { localStorage.setItem(k, JSON.stringify(val)); } catch (e2) {}
+              }
             }
             items.push({ key: k, ...val });
           }
@@ -2693,7 +2851,7 @@
       try { val = JSON.parse(localStorage.getItem(k)); } catch (e) { return; }
       if (!val || !val.id) return;
       const prod = PRODUCTS.find(p => p.id === val.id);
-      if (!prod || !prod.fixedColor || colorOptions(prod).length) return;
+      if (!prod || !prod.fixedColor || colorOptions(prod).length || variantOptions(prod).length) return;
       const target = cartKey(prod.id, prod.fixedColor);
       const cur = merged[target] || { id: prod.id, name: prod.name || val.name, color: prod.fixedColor, price: val.price || prod.price, qty: 0 };
       cur.qty += Number(val.qty) || 0;
@@ -2770,6 +2928,10 @@
   const dImgNote = document.getElementById("dImgNote");
   const dSpecs = document.getElementById("dSpecs");
   const dNotices = document.getElementById("dNotices");
+  const dVariantOptions = document.getElementById("dVariantOptions");
+  const dVariantLabel = document.getElementById("dVariantLabel");
+  const dVariants = document.getElementById("dVariants");
+  const dVariantNote = document.getElementById("dVariantNote");
 
   function escHtml(s) {
     return String(s == null ? "" : s)
@@ -2779,7 +2941,10 @@
 
   function openDetail(p) {
     currentProd = p;
-    currentColor = defaultColor(p);
+    currentVariant = "";
+    const firstVariant = variantOptions(p)[0];
+    if (firstVariant) currentVariant = firstVariant.id;
+    currentColor = lineColorFor(p, currentVariant);
     currentQty = 1;
     dTitle.textContent = p.name;
     dImg.className = "detail-img" + (p.squareImg ? " square" : "");
@@ -2832,6 +2997,7 @@
     }
     if (hasOptions) renderColors();
     else dColors.innerHTML = "";
+    renderVariants();
     updateDetailQty();
     detailBackdrop.classList.add("open");
     const detailSheet = detailBackdrop.querySelector(".sheet");
@@ -2854,6 +3020,50 @@
       });
       dColors.appendChild(btn);
     });
+  }
+
+  // 기종 선택 옵션 (M323. Case) — 선택한 기종에 따라 단가·장바구니 라벨·합계가 바뀝니다.
+  function renderVariants() {
+    const opts = variantOptions(currentProd);
+    if (!opts.length) {
+      dVariantOptions.hidden = true;
+      dVariants.innerHTML = "";
+      dVariantNote.hidden = true;
+      dVariantNote.textContent = "";
+      return;
+    }
+    dVariantOptions.hidden = false;
+    dVariantLabel.textContent = currentProd.variantLabel || "기종 선택 (필수)";
+    dVariants.innerHTML = "";
+    opts.forEach(v => {
+      const active = v.id === currentVariant;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "variant-chip" + (active ? " active" : "");
+      btn.setAttribute("role", "radio");
+      btn.setAttribute("aria-checked", active ? "true" : "false");
+      btn.dataset.variant = v.id;
+      const deltaTxt = v.delta === 0 ? "+0원" : (v.delta > 0 ? "+" + fmt(v.delta) : fmt(v.delta));
+      btn.innerHTML = '<span class="vc-main"><span class="vc-radio" aria-hidden="true"></span><span class="vc-name">' + escHtml(v.name) + '</span></span>' +
+        '<span class="vc-price"><span class="vc-delta">' + escHtml(deltaTxt) + '</span><span class="vc-total">' + fmt(v.price) + '</span></span>';
+      btn.addEventListener("click", () => {
+        if (currentVariant === v.id) return;
+        currentVariant = v.id;
+        currentColor = lineColorFor(currentProd, currentVariant);
+        renderVariants();
+        updateDetailQty();
+      });
+      dVariants.appendChild(btn);
+    });
+    const cur = variantById(currentProd, currentVariant);
+    dVariantNote.textContent = cur && cur.note ? cur.note : "";
+    dVariantNote.hidden = !(cur && cur.note);
+  }
+
+  function currentPrice() {
+    if (!currentProd) return 0;
+    const v = variantById(currentProd, currentVariant);
+    return v ? v.price : currentProd.price;
   }
 
   // 남은 수량에서 장바구니에 이미 담긴 개수를 뺀, 이번에 더 담을 수 있는 최대 수량
@@ -2914,12 +3124,12 @@
         if (maxAdd >= 1 && currentQty > maxAdd) currentQty = maxAdd;
         if (currentQty < 1) currentQty = 1;
         dQty.textContent = String(currentQty);
-        dTotal.textContent = fmt(currentProd.price * currentQty);
+        dTotal.textContent = fmt(currentPrice() * currentQty);
       }
     } else {
       if (currentQty > QTY_HARD_MAX) currentQty = QTY_HARD_MAX;
       dQty.textContent = String(currentQty);
-      dTotal.textContent = fmt(currentProd.price * currentQty);
+      dTotal.textContent = fmt(currentPrice() * currentQty);
     }
     renderDetailStock(si);
   }
@@ -2968,11 +3178,13 @@
     }
     const key = cartKey(currentProd.id, currentColor);
     const prevQty = cartQtyOf(currentProd.id, currentColor);
+    const pickedVariant = variantById(currentProd, currentVariant);
     localStorage.setItem(key, JSON.stringify({
       id: currentProd.id,
       name: currentProd.name,
       color: currentColor,
-      price: currentProd.price,
+      variant: pickedVariant ? pickedVariant.id : undefined,
+      price: currentPrice(),
       qty: prevQty + addQty
     }));
     updateCartBadge();
