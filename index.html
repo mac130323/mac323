@@ -740,6 +740,31 @@
     color: var(--muted);
     overflow-wrap: anywhere;
   }
+  /* M323. Case: 구성 선택 (필수) — 케이스만 (보드 미포함) / 라즈베리파이 보드 포함 세트 */
+  .variant-chip.has-desc { flex-wrap: wrap; row-gap: 6px; align-items: flex-start; }
+  .variant-chip.has-desc .vc-main { min-height: 22px; }
+  .variant-chip .vc-desc {
+    flex: 1 0 100%;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .variant-chip:disabled,
+  .variant-chip.disabled {
+    cursor: not-allowed;
+    border-style: dashed;
+    background: var(--bg-sub);
+  }
+  .variant-chip:disabled .vc-main,
+  .variant-chip:disabled .vc-price { opacity: .5; }
+  .variant-chip:disabled .vc-delta { color: var(--muted); }
+  .variant-note.auto-switch {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+    color: var(--ink);
+    font-weight: 600;
+  }
   .fixed-spec {
     margin-top: 14px;
     font-size: 13px;
@@ -2133,7 +2158,7 @@
     </div>
     <div class="info-card">
       <strong>배송 안내</strong>
-      <span>M323. Bit는 주문 후 1~2일 내 출력·발송 · M323. Case는 주문 후 보통 2~4일 내 출력·발송 · M323. Core는 주문제작(최대 1개월, 보통 2~4주) · 30,000원 이상 무료배송 (미만 3,000원 / CU반값택배 가능)</span>
+      <span>M323. Bit는 주문 후 1~2일 내 출력·발송 · M323. Case는 주문 후 보통 2~4일 내 출력·발송 (보드 포함 세트는 제작 1~2주) · M323. Core는 주문제작(최대 1개월, 보통 2~4주) · 30,000원 이상 무료배송 (미만 3,000원 / CU반값택배 가능)</span>
     </div>
     <div class="info-card">
       <strong>소재 & 품질</strong>
@@ -2311,6 +2336,11 @@
       <div class="label" id="dVariantLabel">기종 선택 (필수)</div>
       <div class="variant-list" id="dVariants" role="radiogroup" aria-labelledby="dVariantLabel"></div>
       <div class="variant-note" id="dVariantNote" hidden></div>
+    </div>
+    <div id="dConfigOptions" hidden>
+      <div class="label" id="dConfigLabel">구성 선택 (필수)</div>
+      <div class="variant-list" id="dConfigs" role="radiogroup" aria-labelledby="dConfigLabel"></div>
+      <div class="variant-note" id="dConfigNote" hidden></div>
     </div>
     <div class="notice-stack" id="dNotices" hidden></div>
     <div class="spec-card" id="dSpecs" hidden></div>
@@ -2516,7 +2546,8 @@
   // Only products that offer a choice list `colors`. A product without `colors`
   // (M323. Bit, M323. Core, M323. Case) is sold in its single fixedColor spec, with no color selector UI.
   // A product with `variants` (M323. Case) additionally picks a required model option,
-  // which sets the unit price and is kept in the cart line's `color` label ("기종 · 색상").
+  // and a product with `configs` (M323. Case) picks a required build option (케이스만 / 보드 포함 세트).
+  // Both set the unit price and are kept in the cart line's `color` label ("기종 · 구성 · 색상").
   const COLORS = [
     { name: "매트 그레이 (기본)", hex: "#8e8e93" },
     { name: "매트 화이트", hex: "#f2f2f0" },
@@ -2555,38 +2586,56 @@
   const CORE_IMG_NOTE = "실제 제작품과 약간의 차이가 있을 수 있는 구상 이미지입니다.";
   const CORE_COLOR = "매트 그레이 (회색)";
 
-  // M323. Case (라즈베리파이 전용 3D 프린팅 케이스 단독 판매) — 기종 선택 옵션 · 안내
+  // M323. Case (라즈베리파이 전용 3D 프린팅 케이스) — 기종 선택 + 구성 선택(케이스만 / 보드 포함 세트) 옵션 · 안내
   const CASE_COLOR = "매트 그레이 (회색)";
   const CASE_IMG_NOTE = "실제 제작품과 약간의 차이가 있을 수 있는 구상 이미지입니다. 상판 'M323.' 옆의 파란 점은 M323. 로고의 블루 도트 포인트예요.";
+  // 기종(variants)별 케이스 단독 가격 + 보드 포함 세트(bundle) 가격·설명.
+  // 3B+는 보드 재고 변동으로 보드 포함 세트를 선택할 수 없습니다(bundle: null).
   const CASE_VARIANTS = [
     {
       id: "pi5",
       name: "Raspberry Pi 5",
       price: 12900,
       delta: 0,
-      note: "공식 치수 85×56mm · 정품 액티브 쿨러 대응 · 전 포트 개방 · 전원 버튼 플런저 포함"
+      note: "공식 치수 85×56mm · 정품 액티브 쿨러 대응 · 전 포트 개방 · 전원 버튼 플런저 포함",
+      bundle: {
+        price: 259000,
+        desc: "Pi 5 4GB 정품 보드 + 정품 액티브 쿨러 + M323. Case 조립 발송 (어댑터·SD카드 별매 · 주문 후 제작 1~2주)"
+      }
     },
     {
       id: "zerowh",
       name: "Raspberry Pi Zero WH",
       price: 9900,
       delta: -3000,
-      note: "공식 치수 65×30mm · 3.5\" LCD 대응 · 전 포트 개방"
+      note: "공식 치수 65×30mm · 3.5\" LCD 대응 · 전 포트 개방",
+      bundle: {
+        price: 54900,
+        desc: "Zero WH 정품 보드 + M323. Case 조립 발송 (어댑터·SD카드 별매 · 주문 후 제작 1~2주)"
+      }
     },
     {
       id: "pi3bplus",
       name: "Raspberry Pi 3B+",
       price: 12900,
       delta: 0,
-      note: "공식 치수 85×56mm · USB×4/RJ45/HDMI/전원/이어폰/SD/CSI/DSI/GPIO 전 포트 개방 (실물 장착 테스트 후 순차 출고 안내!)"
+      note: "공식 치수 85×56mm · USB×4/RJ45/HDMI/전원/이어폰/SD/CSI/DSI/GPIO 전 포트 개방 (실물 장착 테스트 후 순차 출고 안내!)",
+      bundle: null,
+      bundleDisabledNote: "3B+는 보드 재고 변동으로 케이스만 판매해요"
     }
+  ];
+  // 구성 선택 (필수): 기본은 케이스만. short 는 장바구니 한 줄 라벨에 쓰입니다.
+  const CASE_CONFIGS = [
+    { id: "case", name: "케이스만 (보드 미포함)", short: "케이스만" },
+    { id: "bundle", name: "라즈베리파이 보드 포함 세트", short: "보드 포함 세트" }
   ];
   const CASE_SPECS = [
     { k: "기종 선택", v: "Raspberry Pi 5 (85×56mm) · Raspberry Pi Zero WH (65×30mm) · Raspberry Pi 3B+ (85×56mm) 중 선택한 1종 전용으로 개별 출력" },
+    { k: "구성 선택", v: "케이스만 (보드 미포함) 또는 라즈베리파이 보드 포함 세트 — Pi 5 259,000원 (+246,100원) / Zero WH 54,900원 (+45,000원) · 3B+는 보드 재고 변동으로 케이스만 판매" },
     { k: "색상", v: CASE_COLOR + " 단일" },
-    { k: "구성품", v: "3D 프린팅 케이스 하우징 + 해당 기종 버튼 캡 (보드·배터리·SD카드·LCD 미포함)" },
+    { k: "구성품", v: "케이스만: 3D 프린팅 케이스 하우징 + 해당 기종 버튼 캡 (보드·배터리·SD카드·LCD 미포함) · 보드 포함 세트: 정품 보드(Pi 5는 정품 액티브 쿨러 포함) + M323. Case 조립 발송 (어댑터·SD카드 별매)" },
     { k: "소재 / 출력", v: "PLA Matte 매트 그레이 · 뱀부랩 A1 mini 출력·검수" },
-    { k: "제작 및 배송", v: "주문 확인 후 보통 2~4일 내 발송 (수작업 출력 특성상 미세한 적층 결이 있을 수 있음)" }
+    { k: "제작 및 배송", v: "케이스만: 주문 확인 후 보통 2~4일 내 발송 · 보드 포함 세트: 주문 후 제작 1~2주 (수작업 출력 특성상 미세한 적층 결이 있을 수 있음)" }
   ];
   const CASE_NOTICES = [
     {
@@ -2609,6 +2658,35 @@
       icon: "⛔",
       title: "단순변심 환불 안내",
       body: "주문 후 개별 출력 제작되는 상품으로 단순 변심 교환·환불이 어렵습니다. (초기 파손·오배송은 별도 1:1 문의)"
+    }
+  ];
+  // 보드 포함 세트를 골랐을 때 보여 주는 안내 (케이스 단독 상품 안내와 교체)
+  const CASE_BUNDLE_NOTICES = [
+    {
+      key: "bundle-set",
+      tone: "warn",
+      icon: "📦",
+      title: "보드 포함 세트 안내",
+      body: "라즈베리파이 정품 보드 + M323. Case 조립 발송입니다. (Pi 5는 정품 액티브 쿨러 포함 · 어댑터·SD카드 별매 · 주문 후 제작 1~2주)"
+    },
+    {
+      key: "made-to-order",
+      tone: "warn",
+      icon: "🛠",
+      title: "제작 및 배송",
+      body: "주문 확인 후 부품 구매·3D 출력·조립·검수하여 1~2주 내 발송됩니다. (수작업 출력 특성상 미세한 적층 결이 있을 수 있어요.)"
+    },
+    {
+      key: "bundle-no-refund",
+      tone: "danger",
+      icon: "⛔",
+      title: "환불 불가 안내",
+      lines: [
+        "보드 포함 세트는 주문 후 부품을 구매해 조립·제작하는 주문제작 상품입니다.",
+        "입금하신 시각부터는 원칙적으로 환불이 불가합니다.",
+        "단, 부품 구매 전에는 취소·환불이 가능하니 빠르게 1:1 문의로 말씀해 주세요!"
+      ],
+      foot: "※ 수령 직후 초기 하드웨어 불량·배송 중 파손은 별도 문의해 주세요."
     }
   ];
 
@@ -2676,7 +2754,7 @@
       tag: "3D PRINTED CASE",
       badges: ["CASE 01", "매트 그레이"],
       name: "M323. Case",
-      desc: "매트 그레이 미니멀 3D 프린팅 라즈베리파이 케이스 (보드·배터리 미포함).",
+      desc: "매트 그레이 미니멀 3D 프린팅 라즈베리파이 케이스. 케이스만(보드 미포함) 또는 라즈베리파이 보드 포함 세트로 선택할 수 있어요.",
       price: 12900,
       img: "m323-case-futuristic.png",
       fixedColor: CASE_COLOR,
@@ -2684,8 +2762,11 @@
       imgNote: CASE_IMG_NOTE,
       variants: CASE_VARIANTS,
       variantLabel: "기종 선택 (필수)",
+      configs: CASE_CONFIGS,
+      configLabel: "구성 선택 (필수)",
       specs: CASE_SPECS,
-      notices: CASE_NOTICES
+      notices: CASE_NOTICES,
+      bundleNotices: CASE_BUNDLE_NOTICES
     },
     {
       id: "custom",
@@ -2708,6 +2789,8 @@
   let currentProd = null;
   let currentColor = "";
   let currentVariant = "";
+  let currentConfig = "";
+  let configAutoNote = "";
   let currentQty = 1;
 
   // M323. Bit 10개 한정 판매 수량. Firebase(public/stock)를 읽기 전까지는 0/10으로 시작합니다.
@@ -2758,18 +2841,60 @@
     if (opts.length) return opts[0].name;
     return (p && p.fixedColor) ? p.fixedColor : "";
   }
-  // M323. Case 처럼 기종(variant)을 고르는 상품: 옵션마다 가격이 다르고, 장바구니 한 줄에는
-  // "기종 · 색상" 라벨을 color 로 저장합니다.
+  // M323. Case 처럼 기종(variant)·구성(config)을 고르는 상품: 옵션마다 가격이 다르고,
+  // 장바구니 한 줄에는 "기종 · 구성 · 색상" 라벨을 color 로 저장합니다.
   function variantOptions(p) { return (p && Array.isArray(p.variants)) ? p.variants : []; }
   function variantById(p, id) { return variantOptions(p).find(v => v.id === id) || null; }
   function variantByName(p, name) {
     const n = String(name || "");
     return variantOptions(p).find(v => n === v.name || n.indexOf(v.name + " · ") === 0) || null;
   }
-  function lineColorFor(p, variantId) {
+  function variantBundle(v) { return (v && v.bundle) ? v.bundle : null; }
+  function configOptions(p) { return (p && Array.isArray(p.configs)) ? p.configs : []; }
+  function configById(p, id) { return configOptions(p).find(c => c.id === id) || null; }
+  function configDefaultId(p) { const cs = configOptions(p); return cs.length ? cs[0].id : ""; }
+  // 기종 + 구성 조합의 단가. 3B+ 처럼 bundle 이 없는 기종은 케이스 단독가로 떨어집니다.
+  function priceFor(p, variantId, configId) {
+    const v = variantById(p, variantId);
+    if (!v) return p.price;
+    if (configId === "bundle") {
+      const b = variantBundle(v);
+      if (b) return b.price;
+    }
+    return v.price;
+  }
+  function lineColorFor(p, variantId, configId) {
     const v = variantById(p, variantId);
     const base = defaultColor(p);
-    return v ? (v.name + " · " + base) : base;
+    if (!v) return base;
+    const cfgs = configOptions(p);
+    if (!cfgs.length) return v.name + " · " + base;
+    const cfg = configById(p, configId) || cfgs[0];
+    return v.name + " · " + cfg.short + " · " + base;
+  }
+  // 장바구니에 저장된 오래된/부분 정보에서 기종·구성·라벨·단가를 다시 맞춥니다.
+  // 구성 정보가 없는 기존 M323. Case 항목은 기본값 '케이스만'으로 호환합니다.
+  function resolveCartLine(prod, val) {
+    const vs = variantOptions(prod);
+    if (!vs.length) return null;
+    const v = variantById(prod, val.variant) || variantByName(prod, val.color) || vs[0];
+    const cfgs = configOptions(prod);
+    let cfg = null;
+    if (cfgs.length) {
+      let cid = val.config;
+      if (!configById(prod, cid)) {
+        cid = String(val.color || "").indexOf("보드 포함 세트") >= 0 ? "bundle" : cfgs[0].id;
+      }
+      if (cid === "bundle" && !variantBundle(v)) cid = cfgs[0].id;
+      cfg = configById(prod, cid) || cfgs[0];
+    }
+    const cid = cfg ? cfg.id : undefined;
+    return {
+      variant: v,
+      config: cfg,
+      color: lineColorFor(prod, v.id, cid),
+      price: priceFor(prod, v.id, cid)
+    };
   }
   function cartKey(id, color) { return KEY_PREFIX + id + "_" + encodeURIComponent(color || ""); }
 
@@ -2789,14 +2914,28 @@
           const val = JSON.parse(localStorage.getItem(k));
           if (val && val.qty > 0) {
             // 가격이 바뀐 상품은 장바구니에 남아 있는 옛 가격도 최신 상품 가격으로 맞춥니다.
-            // 기종 옵션 상품(M323. Case)은 선택한 기종의 가격으로 맞춥니다.
+            // 기종·구성 옵션 상품(M323. Case)은 선택한 기종+구성 조합의 가격으로 맞춥니다.
             const prod = PRODUCTS.find(p => p.id === val.id);
             if (prod) {
-              const pv = variantById(prod, val.variant) || variantByName(prod, val.color);
-              const unit = pv ? pv.price : prod.price;
-              if (val.price !== unit || val.name !== prod.name) {
+              let unit = prod.price;
+              let color = val.color;
+              let variantId = val.variant;
+              let configId = val.config;
+              if (variantOptions(prod).length) {
+                const r = resolveCartLine(prod, val);
+                if (r) {
+                  unit = r.price;
+                  color = r.color;
+                  variantId = r.variant.id;
+                  configId = r.config ? r.config.id : undefined;
+                }
+              }
+              if (val.price !== unit || val.name !== prod.name || val.color !== color || val.variant !== variantId || val.config !== configId) {
                 val.price = unit;
                 val.name = prod.name;
+                val.color = color;
+                if (variantId !== undefined) val.variant = variantId; else delete val.variant;
+                if (configId !== undefined) val.config = configId; else delete val.config;
                 try { localStorage.setItem(k, JSON.stringify(val)); } catch (e2) {}
               }
             }
@@ -2813,17 +2952,27 @@
     cartCountEl.textContent = String(totalQty);
   }
 
-  // M323. Core / Core Pro가 장바구니에 있으면 결제 직전에 빨간색 환불 불가 경고를 보여 줍니다.
-  function hasCoreInCart(items) {
+  // M323. Core / Core Pro, 또는 M323. Case '보드 포함 세트'가 장바구니에 있으면
+  // 결제 직전에 빨간색 환불 불가 경고를 보여 줍니다. (케이스만 단독일 때는 표시하지 않음)
+  function hasRefundWarnInCart(items) {
     const list = items || getCartItems();
-    return list.some(it => it && (it.id === "m323core" || it.id === "m323corepro" || /^M323\. Core/i.test(String(it.name || ""))));
+    return list.some(it => {
+      if (!it) return false;
+      const id = String(it.id || "");
+      const name = String(it.name || "");
+      if (id === "m323core" || id === "m323corepro" || /^M323\. Core/i.test(name)) return true;
+      if (id === "m323case" || /^M323\. Case/i.test(name)) {
+        return it.config === "bundle" || String(it.color || "").indexOf("보드 포함 세트") >= 0;
+      }
+      return false;
+    });
   }
   function refundWarnHtml() {
     return '<p class="rw-main"><span aria-hidden="true">⛔</span><span>환불 불가 안내: 입금하신 시각부터는 환불이 불가합니다.</span></p>' +
       '<p class="rw-sub">해외직구 부품과 국내 구매 부품이 함께 포함돼 있어 환불 진행이 어렵습니다. <strong>단, 부품 구매 전이라면 취소·환불이 가능하니 바로 문의해 주세요!</strong></p>';
   }
   function updateRefundWarnings() {
-    const has = hasCoreInCart();
+    const has = hasRefundWarnInCart();
     const cartWarn = document.getElementById("cartRefundWarn");
     const payWarn = document.getElementById("payRefundWarn");
     const panelOpen = !!(payPanel && payPanel.classList.contains("open"));
@@ -2857,6 +3006,36 @@
       cur.qty += Number(val.qty) || 0;
       merged[target] = cur;
       if (k !== target || val.color !== prod.fixedColor) localStorage.removeItem(k);
+    });
+    Object.keys(merged).forEach(k => {
+      if (merged[k].qty > 0) localStorage.setItem(k, JSON.stringify(merged[k]));
+      else localStorage.removeItem(k);
+    });
+  }
+
+  // M323. Case 구성 선택(케이스만 / 보드 포함 세트)이 생기기 전에 담은 장바구니 항목은
+  // '케이스만'으로 보고, 새 라벨("기종 · 구성 · 색상")의 키로 옮기고 단가를 맞춥니다.
+  // 같은 옵션이 여러 키에 나뉘어 있으면 하나로 합칩니다.
+  function migrateCaseCartItems() {
+    const keys = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(KEY_PREFIX)) keys.push(k);
+    }
+    const merged = {};
+    keys.forEach(k => {
+      let val;
+      try { val = JSON.parse(localStorage.getItem(k)); } catch (e) { return; }
+      if (!val || !val.id) return;
+      const prod = PRODUCTS.find(p => p.id === val.id);
+      if (!prod || !variantOptions(prod).length || !configOptions(prod).length) return;
+      const r = resolveCartLine(prod, val);
+      if (!r) return;
+      const target = cartKey(prod.id, r.color);
+      const cur = merged[target] || { id: prod.id, name: prod.name, color: r.color, variant: r.variant.id, config: r.config.id, price: r.price, qty: 0 };
+      cur.qty += Number(val.qty) || 0;
+      merged[target] = cur;
+      if (k !== target) localStorage.removeItem(k);
     });
     Object.keys(merged).forEach(k => {
       if (merged[k].qty > 0) localStorage.setItem(k, JSON.stringify(merged[k]));
@@ -2932,6 +3111,10 @@
   const dVariantLabel = document.getElementById("dVariantLabel");
   const dVariants = document.getElementById("dVariants");
   const dVariantNote = document.getElementById("dVariantNote");
+  const dConfigOptions = document.getElementById("dConfigOptions");
+  const dConfigLabel = document.getElementById("dConfigLabel");
+  const dConfigs = document.getElementById("dConfigs");
+  const dConfigNote = document.getElementById("dConfigNote");
 
   function escHtml(s) {
     return String(s == null ? "" : s)
@@ -2944,7 +3127,9 @@
     currentVariant = "";
     const firstVariant = variantOptions(p)[0];
     if (firstVariant) currentVariant = firstVariant.id;
-    currentColor = lineColorFor(p, currentVariant);
+    currentConfig = configDefaultId(p);
+    configAutoNote = "";
+    currentColor = lineColorFor(p, currentVariant, currentConfig);
     currentQty = 1;
     dTitle.textContent = p.name;
     dImg.className = "detail-img" + (p.squareImg ? " square" : "");
@@ -2958,20 +3143,6 @@
     dImgNote.textContent = p.imgNote || "";
     dImgNote.hidden = !p.imgNote;
     dDesc.textContent = p.desc;
-    if (Array.isArray(p.notices) && p.notices.length) {
-      dNotices.hidden = false;
-      dNotices.innerHTML = p.notices.map(n => {
-        const paras = Array.isArray(n.lines) ? n.lines : [n.body];
-        return '<div class="notice-box ' + escHtml(n.tone || "warn") + '" role="note" data-role="notice-box" data-notice="' + escHtml(n.key || "") + '">' +
-          '<div class="notice-head"><span class="ic" aria-hidden="true">' + escHtml(n.icon || "") + '</span>' + escHtml(n.title || "") + '</div>' +
-          paras.filter(Boolean).map(t => '<p>' + escHtml(t) + '</p>').join("") +
-          (n.foot ? '<p class="notice-foot">' + escHtml(n.foot) + '</p>' : "") +
-        '</div>';
-      }).join("");
-    } else {
-      dNotices.hidden = true;
-      dNotices.innerHTML = "";
-    }
     if (Array.isArray(p.specs) && p.specs.length) {
       dSpecs.hidden = false;
       dSpecs.innerHTML = '<div class="spec-head">사양 / 구성</div><dl class="spec-list">' +
@@ -2998,6 +3169,7 @@
     if (hasOptions) renderColors();
     else dColors.innerHTML = "";
     renderVariants();
+    renderDetailNotices(p);
     updateDetailQty();
     detailBackdrop.classList.add("open");
     const detailSheet = detailBackdrop.querySelector(".sheet");
@@ -3022,6 +3194,30 @@
     });
   }
 
+  function renderDetailNotices(p) {
+    const prod = p || currentProd;
+    if (!prod) return;
+    let list = Array.isArray(prod.notices) ? prod.notices : [];
+    // M323. Case '보드 포함 세트'는 "케이스 단독 상품" 안내 대신 세트 안내·환불 불가 안내를 보여 줍니다.
+    if (Array.isArray(prod.bundleNotices) && configOptions(prod).length && currentConfig === "bundle") {
+      list = prod.bundleNotices;
+    }
+    if (list.length) {
+      dNotices.hidden = false;
+      dNotices.innerHTML = list.map(n => {
+        const paras = Array.isArray(n.lines) ? n.lines : [n.body];
+        return '<div class="notice-box ' + escHtml(n.tone || "warn") + '" role="note" data-role="notice-box" data-notice="' + escHtml(n.key || "") + '">' +
+          '<div class="notice-head"><span class="ic" aria-hidden="true">' + escHtml(n.icon || "") + '</span>' + escHtml(n.title || "") + '</div>' +
+          paras.filter(Boolean).map(t => '<p>' + escHtml(t) + '</p>').join("") +
+          (n.foot ? '<p class="notice-foot">' + escHtml(n.foot) + '</p>' : "") +
+        '</div>';
+      }).join("");
+    } else {
+      dNotices.hidden = true;
+      dNotices.innerHTML = "";
+    }
+  }
+
   // 기종 선택 옵션 (M323. Case) — 선택한 기종에 따라 단가·장바구니 라벨·합계가 바뀝니다.
   function renderVariants() {
     const opts = variantOptions(currentProd);
@@ -3030,6 +3226,7 @@
       dVariants.innerHTML = "";
       dVariantNote.hidden = true;
       dVariantNote.textContent = "";
+      renderConfigs();
       return;
     }
     dVariantOptions.hidden = false;
@@ -3049,8 +3246,16 @@
       btn.addEventListener("click", () => {
         if (currentVariant === v.id) return;
         currentVariant = v.id;
-        currentColor = lineColorFor(currentProd, currentVariant);
+        let autoMsg = "";
+        // 보드 포함 세트를 고른 상태에서 3B+로 바꾸면 케이스만으로 자동 전환합니다.
+        if (currentConfig === "bundle" && !variantBundle(v)) {
+          currentConfig = configDefaultId(currentProd) || "case";
+          autoMsg = (v.bundleDisabledNote || "이 기종은 보드 포함 세트를 선택할 수 없어요") + " · 케이스만으로 자동 전환했어요";
+        }
+        configAutoNote = autoMsg;
+        currentColor = lineColorFor(currentProd, currentVariant, currentConfig);
         renderVariants();
+        renderDetailNotices(currentProd);
         updateDetailQty();
       });
       dVariants.appendChild(btn);
@@ -3058,12 +3263,83 @@
     const cur = variantById(currentProd, currentVariant);
     dVariantNote.textContent = cur && cur.note ? cur.note : "";
     dVariantNote.hidden = !(cur && cur.note);
+    renderConfigs();
+  }
+
+  // 구성 선택 옵션 (M323. Case) — 케이스만 (보드 미포함) / 라즈베리파이 보드 포함 세트
+  function renderConfigs() {
+    const cfgs = configOptions(currentProd);
+    if (!cfgs.length) {
+      dConfigOptions.hidden = true;
+      dConfigs.innerHTML = "";
+      dConfigNote.hidden = true;
+      dConfigNote.textContent = "";
+      dConfigNote.classList.remove("auto-switch");
+      return;
+    }
+    dConfigOptions.hidden = false;
+    dConfigLabel.textContent = currentProd.configLabel || "구성 선택 (필수)";
+    const v = variantById(currentProd, currentVariant);
+    const basePrice = v ? v.price : currentProd.price;
+    dConfigs.innerHTML = "";
+    cfgs.forEach(cfg => {
+      const active = cfg.id === currentConfig;
+      const isBundle = cfg.id === "bundle";
+      const bundle = isBundle ? variantBundle(v) : null;
+      const disabled = isBundle && !bundle;
+      const price = isBundle ? (bundle ? bundle.price : 0) : basePrice;
+      const delta = isBundle && bundle ? bundle.price - basePrice : 0;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "variant-chip config-chip" + (active ? " active" : "") + (disabled ? " disabled" : "") + (isBundle ? " has-desc" : "");
+      btn.setAttribute("role", "radio");
+      btn.setAttribute("aria-checked", active ? "true" : "false");
+      btn.dataset.config = cfg.id;
+      if (disabled) {
+        btn.disabled = true;
+        btn.setAttribute("aria-disabled", "true");
+      }
+      const deltaTxt = disabled ? "선택 불가" : (delta === 0 ? "+0원" : "+" + fmt(delta));
+      let html = '<span class="vc-main"><span class="vc-radio" aria-hidden="true"></span><span class="vc-name">' + escHtml(cfg.name) + '</span></span>' +
+        '<span class="vc-price"><span class="vc-delta">' + escHtml(deltaTxt) + '</span>' +
+        (disabled ? '' : '<span class="vc-total">' + fmt(price) + '</span>') + '</span>';
+      if (isBundle) {
+        const desc = disabled
+          ? ((v && v.bundleDisabledNote) || "지금은 선택할 수 없어요")
+          : (bundle && bundle.desc ? bundle.desc : "");
+        html += '<span class="vc-desc">' + escHtml(desc) + '</span>';
+      }
+      btn.innerHTML = html;
+      if (!disabled) {
+        btn.addEventListener("click", () => {
+          if (currentConfig === cfg.id) return;
+          currentConfig = cfg.id;
+          configAutoNote = "";
+          currentColor = lineColorFor(currentProd, currentVariant, currentConfig);
+          renderConfigs();
+          renderDetailNotices(currentProd);
+          updateDetailQty();
+        });
+      }
+      dConfigs.appendChild(btn);
+    });
+    if (configAutoNote) {
+      dConfigNote.textContent = configAutoNote;
+      dConfigNote.hidden = false;
+      dConfigNote.classList.add("auto-switch");
+    } else {
+      dConfigNote.textContent = "";
+      dConfigNote.hidden = true;
+      dConfigNote.classList.remove("auto-switch");
+    }
   }
 
   function currentPrice() {
     if (!currentProd) return 0;
-    const v = variantById(currentProd, currentVariant);
-    return v ? v.price : currentProd.price;
+    if (variantOptions(currentProd).length) {
+      return priceFor(currentProd, currentVariant, currentConfig);
+    }
+    return currentProd.price;
   }
 
   // 남은 수량에서 장바구니에 이미 담긴 개수를 뺀, 이번에 더 담을 수 있는 최대 수량
@@ -3179,11 +3455,13 @@
     const key = cartKey(currentProd.id, currentColor);
     const prevQty = cartQtyOf(currentProd.id, currentColor);
     const pickedVariant = variantById(currentProd, currentVariant);
+    const pickedConfig = configById(currentProd, currentConfig);
     localStorage.setItem(key, JSON.stringify({
       id: currentProd.id,
       name: currentProd.name,
       color: currentColor,
       variant: pickedVariant ? pickedVariant.id : undefined,
+      config: pickedConfig ? pickedConfig.id : undefined,
       price: currentPrice(),
       qty: prevQty + addQty
     }));
@@ -3439,6 +3717,7 @@
   });
 
   migrateFixedColorCartItems();
+  migrateCaseCartItems();
   renderGrid();
   updateCartBadge();
 
@@ -3939,7 +4218,12 @@ const orderSavedNote = $("orderSavedNote");
 
 function cartSnapshot() {
   const raw = store.getCartItems ? store.getCartItems() : [];
-  const items = raw.map(it => ({ id: it.id, name: it.name, color: it.color, price: Number(it.price) || 0, qty: Number(it.qty) || 0 }));
+  const items = raw.map(it => {
+    const o = { id: it.id, name: it.name, color: it.color, price: Number(it.price) || 0, qty: Number(it.qty) || 0 };
+    if (it.variant) o.variant = it.variant;
+    if (it.config) o.config = it.config;
+    return o;
+  });
   const subtotal = items.reduce((s, it) => s + it.price * it.qty, 0);
   const shipping = subtotal === 0 || subtotal >= 30000 ? 0 : 3000;
   return { items: items, subtotal: subtotal, shipping: shipping, total: subtotal + shipping };
