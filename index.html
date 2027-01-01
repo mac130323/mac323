@@ -2591,6 +2591,84 @@
   .oc-points-line { margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg-sub); font-size: 12.5px; font-weight: 700; color: var(--muted); line-height: 1.5; }
   .oc-points-line strong { font-size: 15px; font-weight: 800; color: var(--ink); }
 
+  /* ── 5단계: 평균 별점(상품명 옆) + 리뷰 작성/목록 + 주문코드 STL 매핑 ── */
+  .p-name-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
+  .p-rating {
+    display: inline-flex; align-items: center; gap: 2px;
+    font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em;
+    color: #b25e00; white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .p-rating:empty { display: none; }
+  .p-rating.zero { color: var(--muted); font-weight: 700; font-size: 11.5px; }
+  .sheet-title-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; min-width: 0; }
+  .sheet-rating { font-size: 13px; }
+  @media (prefers-color-scheme: dark) { .p-rating { color: #ffd60a; } .p-rating.zero { color: var(--muted); } }
+
+  .rev-box { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .rev-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .rev-title { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; }
+  .rev-avg { font-weight: 700; color: var(--muted); font-size: 12.5px; margin-left: 4px; }
+  .rev-toggle { min-height: 36px !important; padding: 0 12px !important; font-size: 12px !important; border-radius: 999px !important; }
+  .rev-list { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .rev-empty { margin: 4px 0; font-size: 12.5px; color: var(--muted); }
+  .rev-item { padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-sub); }
+  .rev-item-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; }
+  .rev-stars { display: inline-flex; gap: 1px; font-size: 13px; line-height: 1; }
+  .rev-star.on { color: #f5a623; }
+  .rev-star.off { color: color-mix(in srgb, var(--muted) 35%, transparent); }
+  .rev-who { font-size: 12.5px; font-weight: 800; color: var(--ink); }
+  .rev-own { padding: 2px 6px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, var(--card)); color: var(--accent); font-size: 10.5px; font-weight: 800; }
+  .rev-date { margin-left: auto; color: var(--muted); font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .rev-text { margin: 6px 0 0; font-size: 13px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; color: var(--ink); }
+  .rev-del { margin-top: 8px; min-height: 32px !important; padding: 0 10px !important; font-size: 11.5px !important; }
+  .rev-gate { margin-top: 10px; padding: 10px 12px; border-radius: 12px; border: 1px dashed var(--line); background: var(--bg-sub); }
+  .rev-note { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+  .rev-note.ok { color: #1a6e2e; font-weight: 700; margin-top: 6px; }
+  .rev-note.err { color: #dc2626; font-weight: 700; margin-top: 6px; }
+  .rev-gate-btn { margin-top: 8px; min-height: 38px !important; padding: 0 14px !important; font-size: 12.5px !important; }
+  .rev-code-row { display: flex; gap: 6px; margin-top: 8px; }
+  .rev-code-input { flex: 1 1 auto; min-width: 0; min-height: 42px !important; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px !important; letter-spacing: .02em; background: var(--card) !important; }
+  .rev-code-btn { flex: 0 0 auto; min-height: 42px !important; padding: 0 12px !important; font-size: 12px !important; white-space: nowrap; }
+  .rev-form { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); }
+  .rev-pick-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .rev-pick-lbl { font-size: 12px; font-weight: 800; color: var(--muted); }
+  .rev-stars-pick { display: inline-flex; gap: 2px; }
+  .rev-star-btn { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg-sub); color: color-mix(in srgb, var(--muted) 45%, transparent); font-size: 20px; line-height: 1; cursor: pointer; transition: transform .1s ease, color .1s ease; }
+  .rev-star-btn.on { color: #f5a623; border-color: color-mix(in srgb, #f5a623 55%, var(--line)); background: color-mix(in srgb, #f5a623 12%, var(--card)); }
+  .rev-star-btn:active { transform: scale(0.92); }
+  .rev-star-val { font-size: 12px; font-weight: 800; color: var(--muted); }
+  .rev-name-input { min-height: 42px !important; font-size: 13px !important; background: var(--bg-sub) !important; }
+  .rev-textarea { min-height: 74px !important; font-size: 13px !important; background: var(--bg-sub) !important; }
+  .rev-form-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .rev-count { font-size: 11.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .rev-submit { width: auto !important; min-height: 42px !important; margin-top: 0 !important; padding: 0 18px !important; border-radius: 12px !important; font-size: 13px !important; }
+  .rev-own-note { margin-top: 2px; }
+  .os-reviews { margin-top: 12px; }
+  .oc-review-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .rev-order-btn { min-height: 36px !important; padding: 0 12px !important; font-size: 12px !important; border-radius: 999px !important; font-weight: 700; }
+  @media (prefers-color-scheme: dark) { .rev-note.ok { color: #6fe08c; } .rev-note.err { color: #ff8a80; } }
+
+  /* 관리자 주문코드 조회 — STL 매핑 카드 */
+  .oc-stl-wrap { margin-top: 12px; padding: 12px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); background: color-mix(in srgb, var(--accent) 6%, var(--bg-sub)); }
+  .oc-stl-title { font-size: 12.5px; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+  .oc-stl-block { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 10px 11px; margin-top: 8px; }
+  .oc-stl-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12.5px; }
+  .oc-stl-head strong { font-weight: 800; letter-spacing: -0.01em; }
+  .oc-stl-badge { margin-left: auto; padding: 2px 7px; border-radius: 999px; background: var(--accent-fill); color: #fff; font-size: 10.5px; font-weight: 800; }
+  .oc-stl-files { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
+  .oc-stl-file { padding: 8px 9px; border-radius: 10px; background: var(--bg-sub); border: 1px solid var(--line); }
+  .oc-stl-file-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .oc-stl-name { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; font-weight: 800; color: var(--ink); word-break: break-all; }
+  .oc-stl-copy { flex: 0 0 auto; min-height: 30px !important; padding: 0 10px !important; font-size: 11.5px !important; border-radius: 999px !important; }
+  .oc-stl-path { margin-top: 3px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 10.5px; color: var(--muted); word-break: break-all; }
+  .oc-stl-role { margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--ink); line-height: 1.4; word-break: keep-all; }
+  .oc-stl-set { margin-top: 3px; font-size: 11.5px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+  .oc-stl-note { margin: 8px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+  .oc-stl-custom { margin: 8px 0 0; padding: 8px 10px; border-radius: 9px; background: var(--bg-sub); border: 1px solid var(--line); font-size: 12.5px; font-weight: 800; line-height: 1.45; word-break: keep-all; }
+  .oc-stl-all { margin-top: 8px; min-height: 34px !important; padding: 0 12px !important; font-size: 11.5px !important; border-radius: 999px !important; }
+  .rev-admin-card .rev-text { margin-top: 8px; }
+  .rev-admin-card .msg-actions { margin-top: 8px; }
+
 </style>
 </head>
 <body>
@@ -2700,7 +2778,7 @@
         </div>
         <div class="p-body">
           <div class="p-tag">M323OS 1.0 · 초경량 터치 키오스크</div>
-          <h3 class="p-name" id="osName1">M323OS 1.0</h3>
+          <div class="p-name-row"><h3 class="p-name" id="osName1">M323OS 1.0</h3><span class="p-rating" id="osRating1" data-rating-for="m323os-1.0"></span></div>
           <p class="p-desc">무거운 브라우저 없이 Python + Tkinter만으로 도는 3.5인치 터치 미니 데스크톱.</p>
           <div class="os-flags">
             <span class="os-flag">공식 제품 미포함 · 커뮤니티 무료 배포</span>
@@ -2716,6 +2794,7 @@
             <span class="os-price"><strong>무료 (0원)</strong><span>장바구니 없이 바로 다운로드</span></span>
             <a class="os-dl" href="downloads/m323os-1.0.zip" download="m323os-1.0.zip" type="application/zip" data-os-id="m323os-1.0">ZIP 다운로드</a>
           </div>
+          <div class="rev-box os-reviews" data-rev-box="m323os-1.0" aria-label="M323OS 1.0 리뷰"></div>
         </div>
       </article>
 
@@ -2726,7 +2805,7 @@
         </div>
         <div class="p-body">
           <div class="p-tag">M323OS 2.0-demo · 웹 대시보드</div>
-          <h3 class="p-name" id="osName2">M323OS 2.0-demo (Proto-0)</h3>
+          <div class="p-name-row"><h3 class="p-name" id="osName2">M323OS 2.0-demo (Proto-0)</h3><span class="p-rating" id="osRating2" data-rating-for="m323os-2.0-demo"></span></div>
           <p class="p-desc">모니터 없이 브라우저로 접속하는 실시간 하드웨어 대시보드. Python 표준 라이브러리만 사용.</p>
           <div class="os-flags">
             <span class="os-flag">공식 제품 미포함 · 커뮤니티 무료 배포</span>
@@ -2742,6 +2821,7 @@
             <span class="os-price"><strong>무료 (0원)</strong><span>장바구니 없이 바로 다운로드</span></span>
             <a class="os-dl" href="downloads/m323os-2.0-demo.zip" download="m323os-2.0-demo.zip" type="application/zip" data-os-id="m323os-2.0-demo">ZIP 다운로드</a>
           </div>
+          <div class="rev-box os-reviews" data-rev-box="m323os-2.0-demo" aria-label="M323OS 2.0-demo 리뷰"></div>
         </div>
       </article>
     </div>
@@ -2872,6 +2952,7 @@
     <button class="tab atab" id="atabMessages" data-atab="messages" type="button" role="tab" aria-selected="false">고객 메시지</button>
     <button class="tab atab" id="atabMembers" data-atab="members" type="button" role="tab" aria-selected="false">가입 회원</button>
     <button class="tab atab" id="atabOrderCodes" data-atab="ordercodes" type="button" role="tab" aria-selected="false">주문코드 조회</button>
+    <button class="tab atab" id="atabReviews" data-atab="reviews" type="button" role="tab" aria-selected="false">리뷰 관리</button>
   </div>
 
   <div class="admin-panel" id="adminOrdersPanel" role="tabpanel" aria-labelledby="atabOrders">
@@ -2985,13 +3066,21 @@
     <div class="msg-admin-bar"><span class="admin-count" id="orderCodesCount"></span></div>
     <div id="adminOrderCodesBody"><p class="empty-note">주문코드를 불러오는 중…</p></div>
   </div>
+
+  <div class="admin-panel" id="adminReviewsPanel" role="tabpanel" aria-labelledby="atabReviews" hidden>
+    <div class="member-note">
+      고객이 남긴 리뷰와 별점(5점 만점)이에요. 상품명 옆 평균 별점에는 <strong>모든 리뷰</strong>가 바로 반영돼요. 부적절한 리뷰는 <strong>삭제</strong>할 수 있어요. (관리자 전용 · 삭제는 되돌릴 수 없어요)
+    </div>
+    <div class="msg-admin-bar"><span class="admin-count" id="reviewAdminCount"></span></div>
+    <div id="adminReviewsBody"><p class="empty-note">리뷰를 불러오는 중…</p></div>
+  </div>
 </section>
 
 <!-- Product Detail Sheet -->
 <div class="backdrop" id="detailBackdrop">
   <div class="sheet" role="dialog" aria-modal="true">
     <div class="sheet-head">
-      <h2 id="dTitle"></h2>
+      <div class="sheet-title-row"><h2 id="dTitle"></h2><span class="p-rating sheet-rating" id="dRating" data-rating-for=""></span></div>
       <button class="close-btn" id="dClose" type="button" aria-label="닫기">×</button>
     </div>
     <img id="dImg" class="detail-img" alt="">
@@ -3030,6 +3119,7 @@
       <div id="dTotal" style="font-size:19px;font-weight:800"></div>
     </div>
     <button class="primary-btn" id="dAddBtn" type="button">장바구니 담기</button>
+    <div class="rev-box" id="dReviews" data-rev-slot="detail" aria-label="상품 리뷰"></div>
   </div>
 </div>
 
@@ -3936,7 +4026,7 @@
         </div>
         <div class="p-body">
           <div class="p-tag">${p.tag}</div>
-          <h3 class="p-name">${p.name}</h3>
+          <div class="p-name-row"><h3 class="p-name">${p.name}</h3><span class="p-rating" data-rating-for="${p.id}"></span></div>
           <p class="p-desc">${p.desc}</p>
           ${si ? `<div class="limit-meter ${tone}" data-role="limit-meter" aria-label="한정판 판매 현황 ${si.sold}/${si.limit}">
             <div class="limit-track"><div class="limit-fill" style="width:${si.pct}%"></div></div>
@@ -3958,11 +4048,13 @@
       });
       grid.appendChild(el);
     });
+    applyReviewBadges();
   }
 
   // Detail modal
   const detailBackdrop = document.getElementById("detailBackdrop");
   const dTitle = document.getElementById("dTitle");
+  const dRating = document.getElementById("dRating");
   const dImg = document.getElementById("dImg");
   const dDesc = document.getElementById("dDesc");
   const dColors = document.getElementById("dColors");
@@ -3989,6 +4081,32 @@
   const dConfigs = document.getElementById("dConfigs");
   const dConfigNote = document.getElementById("dConfigNote");
 
+  // 상품명 옆 평균 별점(5점 만점) — module(리뷰)에서 계산한 요약을 받아 표시합니다.
+  let reviewSummary = {};
+  function applyReviewBadges() {
+    const els = document.querySelectorAll("[data-rating-for]");
+    for (let i = 0; i < els.length; i++) {
+      const el = els[i];
+      const id = el.getAttribute("data-rating-for");
+      if (!id) continue;
+      const s = reviewSummary && reviewSummary[id];
+      const cnt = (s && Number(s.count) > 0) ? Number(s.count) : 0;
+      if (cnt > 0) {
+        el.textContent = "★ " + Number(s.avg).toFixed(1) + " (" + cnt + ")";
+        el.classList.add("has");
+        el.classList.remove("zero");
+      } else {
+        el.textContent = "리뷰 0";
+        el.classList.add("zero");
+        el.classList.remove("has");
+      }
+    }
+  }
+  function setReviewSummary(map) {
+    reviewSummary = map || {};
+    applyReviewBadges();
+  }
+
   function escHtml(s) {
     return String(s == null ? "" : s)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -4005,6 +4123,7 @@
     currentColor = lineColorFor(p, currentVariant, currentConfig);
     currentQty = 1;
     dTitle.textContent = p.name;
+    if (dRating) { dRating.setAttribute("data-rating-for", p.id); applyReviewBadges(); }
     dImg.className = "detail-img" + (p.squareImg ? " square" : "");
     if (p.img) {
       dImg.src = p.img;
@@ -4050,6 +4169,14 @@
       detailSheet.scrollTop = 0;
       requestAnimationFrame(() => { detailSheet.scrollTop = 0; });
     }
+    if (window.MacReviews && typeof window.MacReviews.openFor === "function") {
+      try { window.MacReviews.openFor(p.id); } catch (eRev) {}
+    }
+  }
+
+  function openDetailById(id) {
+    const p = PRODUCTS.find(function (x) { return x.id === id; });
+    if (p) openDetail(p);
   }
 
   function renderColors() {
@@ -4789,7 +4916,7 @@
   function getStock() { return { sold: stockState.sold, limit: stockState.limit }; }
 
   // Expose store helpers for the Firebase (auth/orders) module below
-  window.MacStore = { getCartItems, fmt, buildOrderText, refreshOrderText, showToast, revealInSheet, hideLaunchGate, enterStoreGate, setStock, getStock, setPointDiscount, getPointDiscount };
+  window.MacStore = { getCartItems, fmt, buildOrderText, refreshOrderText, showToast, revealInSheet, hideLaunchGate, enterStoreGate, setStock, getStock, setPointDiscount, getPointDiscount, setReviewSummary, applyReviewBadges, openDetailById };
 })();
 </script>
 
@@ -4884,6 +5011,22 @@ let adminOrderCodeQuery = "";
 let orderCodesPurgeNote = "";
 let orderCodeLookupToken = 0;
 let adminMemberQuery = "";
+
+/* ── 5단계: 리뷰·별점 상태 (모듈 평가 중에도 안전하게 맨 위 선언) ── */
+var reviews = [];               // 공개 리뷰 목록 (reviews 컬렉션)
+var reviewsStatus = "idle";     // idle | ok | pending(규칙 게시 대기) | error
+var reviewsLoading = false;
+var reviewsMutSeq = 0;
+var reviewSummaryMap = {};      // targetId -> { count, sum, avg }
+var reviewExpanded = {};        // targetId -> true/false (펼침 상태)
+var reviewDrafts = {};          // targetId -> { rating, comment, displayName, codeMsg, codeOk }
+var reviewElig = {};            // targetId -> { status: loading|ok|no, reason, uid }
+var reviewBusy = {};
+var revAuthUid = "";
+var revMyOrders = null;
+var revMyOrdersUid = "";
+var detailReviewTarget = "";
+var maybeFocusReview = "";
 
 function esc(s) {
   return String(s == null ? "" : s)
@@ -5075,6 +5218,7 @@ function renderAuthUI(user) {
   if (store.refreshOrderText) store.refreshOrderText();
   syncMessagesForAuth();
   if (inquiryBackdrop.classList.contains("open")) syncInquiryModal();
+  syncReviewsForAuth();
   if (adminViewActive) renderBriefing();
 }
 
@@ -5615,6 +5759,7 @@ function renderOrders(list) {
       itemsHtml(o) + totalsHtml(o) +
       '<div class="oc-meta">결제수단: ' + esc(o.payMethod || "-") + '</div>' +
       trackingHtml(o) +
+      orderReviewButtonsHtml(o) +
     '</article>'
   ).join("") + '</div>';
 }
@@ -5634,6 +5779,15 @@ async function openOrders() {
   }
 }
 ordersBtn.addEventListener("click", openOrders);
+ordersBody.addEventListener("click", function (e) {
+  const btn = e.target.closest ? e.target.closest("[data-order-review]") : null;
+  if (!btn) return;
+  const tid = btn.getAttribute("data-order-review");
+  if (!REVIEW_TARGETS[tid]) return;
+  ordersBackdrop.classList.remove("open"); // 주문내역 시트를 닫고 상품 상세(리뷰 쓰기)로 이동
+  requestWriteReview(tid);
+  if (store.openDetailById) store.openDetailById(tid);
+});
 $("oClose").addEventListener("click", () => ordersBackdrop.classList.remove("open"));
 ordersBackdrop.addEventListener("click", (e) => { if (e.target === ordersBackdrop) ordersBackdrop.classList.remove("open"); });
 
@@ -6155,6 +6309,7 @@ async function loadAdminData(showLoading, force) {
   }
   updateAdminStats();
   renderBriefing();
+  loadReviews();
 }
 
 function switchAdminTab(tab) {
@@ -6170,9 +6325,12 @@ function switchAdminTab(tab) {
   if (membersPanel) membersPanel.hidden = tab !== "members";
   const orderCodesPanel = $("adminOrderCodesPanel");
   if (orderCodesPanel) orderCodesPanel.hidden = tab !== "ordercodes";
+  const reviewsPanel = $("adminReviewsPanel");
+  if (reviewsPanel) reviewsPanel.hidden = tab !== "reviews";
   if (tab === "messages") renderAdminMessagesPanel();
   if (tab === "members") renderAdminMembersPanel();
   if (tab === "ordercodes") renderAdminOrderCodesPanel();
+  if (tab === "reviews") renderAdminReviewsPanel();
 }
 Array.from(document.querySelectorAll(".atab")).forEach(t => t.addEventListener("click", () => switchAdminTab(t.dataset.atab)));
 const memberFilterEl = $("memberFilter");
@@ -6937,7 +7095,9 @@ function applyOsDownloadSnapshot(snap) {
 }
 
 async function trackOsDownload(osId) {
-  if (!isOsDownloadId(osId) || !db) return;
+  if (!isOsDownloadId(osId)) return;
+  markOsDownloaded(osId); // 리뷰 작성 자격용: 이 브라우저에서 ZIP 다운로드를 눌렀다는 기록(localStorage)
+  if (!db) return;
   try {
     if (await isVisitExcluded()) return; // 관리자 기기 제외
     await setDoc(doc(db, ANALYTICS_DOWNLOAD_COL, osId), { count: increment(1), updatedAt: serverTimestamp() }, { merge: true });
@@ -7152,6 +7312,12 @@ function aiFactsText(f) {
   if (f.osDlOk) seg.push("OS 다운로드 합계 " + f.osDlTotal + "회 (M323OS 1.0 " + f.osDl1 + "회 · 2.0-demo " + f.osDl2 + "회)");
   else if (f.osDlStatus === "pending") seg.push("OS 다운로드 규칙 게시 대기");
   else if (f.osDlStatus === "error") seg.push("OS 다운로드 불러오기 실패");
+  if (reviewsStatus === "ok") {
+    let rSum = 0;
+    reviews.forEach(function (r) { rSum += Number(r.rating) || 0; });
+    seg.push("리뷰 " + reviews.length + "건" + (reviews.length ? (" · 평균 ★ " + (Math.round((rSum / reviews.length) * 10) / 10).toFixed(1)) : ""));
+  } else if (reviewsStatus === "pending") seg.push("리뷰 규칙 게시 대기");
+  else if (reviewsStatus === "error") seg.push("리뷰 불러오기 실패");
   seg.push("M323. Bit 한정 판매 " + f.sold + "/10" + (f.stockOk ? "" : " (규칙 게시 대기)"));
   return seg.join(" · ");
 }
@@ -8406,6 +8572,7 @@ async function handleGenerateOrderCode() {
     }
     if (!code) throw (lastErr || new Error("order-code-failed"));
     lastOrderCode = code;
+    saveMyOrderCode(code, currentUser.uid);
     showOrderCodeResult(code, rec, shipMethod, vals);
     toast("주문코드를 발급했어요 · " + code);
   } catch (err) {
@@ -8474,6 +8641,7 @@ function adminOrderCodesHtml(list) {
         occRow("자동 삭제", delMs ? (esc(fmtKst(oc.deleteAfter)) + ' <span class="occ-sub">(배송완료 +7일)</span>') : '<span class="occ-sub">배송완료 후 +7일</span>') +
         occRow("회원", esc((oc.memberName || "-") + " · " + (oc.email || "-"))) +
       '</div>' +
+      orderStlMapHtml(oc) +
       (needDeduct ? '<p class="occ-note">⚠ 사용 포인트 ' + usedPts + ' P가 아직 차감되지 않았어요. 가입 회원 탭에서 직접 차감하거나 입금 확인을 다시 확인해 주세요.</p>' : '') +
       '<div class="occ-actions">' +
         (st === ORDER_CODE_STATUS.WAIT ? '<button class="admin-save" type="button" data-role="oc-paid">입금 확인' + (usedPts ? ' (' + usedPts + ' P 차감)' : '') + '</button>' : "") +
@@ -8838,6 +9006,757 @@ async function handleMemberPointClick(e) {
   if (mBody) mBody.addEventListener("click", handleMemberPointClick);
 })();
 
+/* ══════════ 5단계: 리뷰 · 별점(5점 만점) — 상품명 옆 평균 별점 + 리뷰 작성/목록 ══════════
+   - Firestore: reviews/{targetId}_{uid}  (1계정 1상품(또는 1OS) 1리뷰 · 수정은 같은 문서 update)
+   - 읽기: 공개(누구나) → 상품 카드·상세 시트·M323OS 카드에 평균 별점(★ 4.8 (3))과 리뷰 목록 표시
+   - 쓰기 자격:
+     · 유료 상품(macbit · m323case · custom): 로그인 + 이메일 인증 회원 중
+       '배송완료'로 표시된 본인 orders 또는 order_codes 기록이 있는 구매자
+       (order_codes는 규칙상 본인 문서 get만 허용 → 이 브라우저에서 발급받은 코드는 localStorage에 저장해 자동 확인,
+        다른 기기·저장 삭제 시 리뷰 영역에서 주문코드로 직접 확인 가능)
+     · 무료 M323OS(m323os-1.0 · m323os-2.0-demo): 이 브라우저에서 ZIP 다운로드를 누른 기록(localStorage)이 있으면 바로 작성
+   - 모든 표시 값은 esc()로 이스케이프(XSS 방어) */
+
+const REVIEW_TARGETS = {
+  "macbit": { type: "product", label: "M323. Bit (._. )" },
+  "m323case": { type: "product", label: "M323. Case" },
+  "custom": { type: "product", label: "커스텀 3D 출력대행" },
+  "m323os-1.0": { type: "os", label: "M323OS 1.0" },
+  "m323os-2.0-demo": { type: "os", label: "M323OS 2.0-demo (Proto-0)" }
+};
+const REVIEW_TARGET_IDS = Object.keys(REVIEW_TARGETS);
+const OS_DL_MARK_PREFIX = "mac323_osdl_";
+const MY_ORDER_CODES_KEY = "mac323_my_order_codes";
+
+/* ── 주문 품목 → 리뷰 대상 / STL 매핑 공통 판별 ── */
+function productTargetOfItem(it) {
+  if (!it) return "";
+  const id = String(it.id || "");
+  const name = String(it.name || "");
+  if (id === "macbit" || id === "bit" || /^(?:M323|Mac)\.?\s*Bit/i.test(name)) return "macbit";
+  if (id === "m323case" || /^M323\.?\s*Case/i.test(name)) return "m323case";
+  if (id === "custom" || /출력\s*대행/.test(name)) return "custom";
+  return "";
+}
+function itemsIncludeProduct(items, targetId) {
+  if (!Array.isArray(items)) return false;
+  for (let i = 0; i < items.length; i++) {
+    if (productTargetOfItem(items[i]) === targetId) return true;
+  }
+  return false;
+}
+function isDeliveredStatus(status) {
+  return String(status || "").replace(/\s+/g, "") === "배송완료";
+}
+
+/* ── 내 주문내역: 배송완료 주문에 '리뷰 쓰기' 버튼 ── */
+function orderReviewButtonsHtml(o) {
+  if (!isDeliveredStatus(o && o.status)) return "";
+  const items = Array.isArray(o.items) ? o.items : [];
+  const seen = {};
+  const btns = [];
+  items.forEach(function (it) {
+    const tid = productTargetOfItem(it);
+    if (!tid || seen[tid]) return;
+    seen[tid] = true;
+    btns.push('<button class="ghost-btn rev-order-btn" type="button" data-order-review="' + esc(tid) + '">★ ' + esc(REVIEW_TARGETS[tid].label) + ' 리뷰 쓰기</button>');
+  });
+  if (!btns.length) return "";
+  return '<div class="oc-review-row" data-role="order-reviews">' + btns.join("") + '</div>';
+}
+
+/* ── 이 브라우저에 저장한 주문코드 (리뷰 구매 확인용) ── */
+function readSavedOrderCodes() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(MY_ORDER_CODES_KEY) || "[]");
+    return Array.isArray(arr) ? arr.filter(function (x) { return x && typeof x.code === "string"; }) : [];
+  } catch (e) { return []; }
+}
+function saveMyOrderCode(code, uid) {
+  if (!code || !uid) return;
+  const arr = readSavedOrderCodes().filter(function (x) { return x.code !== code; });
+  arr.unshift({ code: code, uid: uid, at: Date.now() });
+  try { localStorage.setItem(MY_ORDER_CODES_KEY, JSON.stringify(arr.slice(0, 20))); } catch (e) {}
+}
+function mySavedOrderCodes(uid) {
+  const seen = {};
+  const out = [];
+  readSavedOrderCodes().forEach(function (x) {
+    if (x.uid && x.uid !== uid) return;
+    if (seen[x.code]) return;
+    seen[x.code] = true;
+    out.push(x.code);
+  });
+  return out;
+}
+
+/* ── M323OS ZIP 다운로드 마커 (무료 OS 리뷰 자격) ── */
+function hasOsDownloadMarker(osId) {
+  try { return !!localStorage.getItem(OS_DL_MARK_PREFIX + osId); } catch (e) { return false; }
+}
+function markOsDownloaded(osId) {
+  if (!REVIEW_TARGETS[osId] || REVIEW_TARGETS[osId].type !== "os") return;
+  try { localStorage.setItem(OS_DL_MARK_PREFIX + osId, String(Date.now())); } catch (e) {}
+  if (currentUser && reviewElig[osId]) {
+    reviewElig[osId] = { status: "ok", reason: "", uid: currentUser.uid };
+  }
+  rerenderTarget(osId);
+}
+
+/* ── 평균 별점 요약 → 상품명 옆 배지(★ 4.8 (3)) ── */
+function refreshReviewSummary() {
+  const map = {};
+  REVIEW_TARGET_IDS.forEach(function (t) { map[t] = { count: 0, sum: 0, avg: 0 }; });
+  reviews.forEach(function (r) {
+    const m = map[r.targetId];
+    if (!m) return;
+    const n = Math.max(1, Math.min(5, Math.floor(Number(r.rating) || 0)));
+    m.count += 1;
+    m.sum += n;
+  });
+  REVIEW_TARGET_IDS.forEach(function (t) {
+    const m = map[t];
+    m.avg = m.count ? Math.round((m.sum / m.count) * 10) / 10 : 0;
+  });
+  reviewSummaryMap = map;
+  if (store.setReviewSummary) store.setReviewSummary(map);
+}
+
+/* ── 공개 리뷰 읽기 (reviews 컬렉션 · 규칙 read: true) ── */
+async function loadReviews() {
+  if (!db) return;
+  if (reviewsLoading) return;
+  reviewsLoading = true;
+  const mutAtStart = reviewsMutSeq;
+  let snap = null, err = null;
+  try {
+    snap = await getDocs(collection(db, "reviews"));
+  } catch (e) {
+    err = e;
+  }
+  reviewsLoading = false;
+  if (mutAtStart !== reviewsMutSeq) { loadReviews(); return; }
+  if (err) {
+    const denied = err && err.code === "permission-denied";
+    reviewsStatus = denied ? "pending" : "error";
+    if (!denied) console.warn("[M323.] 리뷰 불러오기 보류", err && err.code);
+  } else {
+    const list = [];
+    const docs = (snap && snap.docs) ? snap.docs : [];
+    for (let i = 0; i < docs.length; i++) {
+      const d = docs[i];
+      const v = (typeof d.data === "function") ? (d.data() || {}) : {};
+      const targetId = String(v.targetId || "");
+      if (!REVIEW_TARGETS[targetId]) continue;
+      const rating = Math.floor(Number(v.rating));
+      if (!(rating >= 1 && rating <= 5)) continue;
+      const cMs = toMs(v.createdAt) || toMs(v.updatedAt) || 0;
+      list.push({
+        id: String(d.id || (targetId + "_" + String(v.uid || ""))),
+        uid: String(v.uid || ""),
+        targetId: targetId,
+        targetType: REVIEW_TARGETS[targetId].type,
+        rating: rating,
+        comment: String(v.comment || "").slice(0, 500),
+        displayName: String(v.displayName || "").slice(0, 40),
+        createdAt: v.createdAt,
+        createdAtMs: cMs,
+        updatedAtMs: toMs(v.updatedAt) || cMs
+      });
+    }
+    list.sort(function (a, b) { return (b.createdAtMs - a.createdAtMs) || String(a.id).localeCompare(String(b.id)); });
+    reviews = list;
+    reviewsStatus = "ok";
+  }
+  refreshReviewSummary();
+  renderAllReviewBoxes();
+  if (detailReviewTarget) renderDetailReviewBox();
+  if (adminViewActive) { renderAdminReviewsPanel(); renderBriefing(); }
+}
+
+/* ── 작성 자격 확인 ── */
+function kickEligibility(targetId) {
+  if (!currentUser || !db) return;
+  const uid = currentUser.uid;
+  reviewElig[targetId] = { status: "loading", uid: uid };
+  checkEligibility(targetId, uid).then(function (res) {
+    if (!currentUser || currentUser.uid !== uid) return;
+    reviewElig[targetId] = Object.assign({ uid: uid }, res);
+    rerenderTarget(targetId);
+  }, function () {
+    if (!currentUser || currentUser.uid !== uid) return;
+    reviewElig[targetId] = { uid: uid, status: "no", reason: "not-purchased" };
+    rerenderTarget(targetId);
+  });
+}
+async function checkEligibility(targetId, uid) {
+  const def = REVIEW_TARGETS[targetId];
+  if (!def) return { status: "no", reason: "unknown" };
+  if (def.type === "os") {
+    return hasOsDownloadMarker(targetId) ? { status: "ok", reason: "" } : { status: "no", reason: "os-download" };
+  }
+  try {
+    const ok = await buyerHasDelivered(targetId, uid);
+    return ok ? { status: "ok", reason: "" } : { status: "no", reason: "not-purchased" };
+  } catch (e) {
+    return { status: "no", reason: "not-purchased" };
+  }
+}
+async function buyerHasDelivered(targetId, uid) {
+  // ① orders 컬렉션 — 고객 본인 주문 목록 조회 허용(규칙: uid == auth.uid)
+  if (revMyOrdersUid !== uid || !revMyOrders) {
+    try {
+      const snap = await getDocs(query(collection(db, "orders"), where("uid", "==", uid)));
+      const arr = [];
+      const docs = (snap && snap.docs) ? snap.docs : [];
+      for (let i = 0; i < docs.length; i++) {
+        const o = Object.assign({ id: docs[i].id }, docs[i].data() || {});
+        if (String(o.uid || "") === uid) arr.push(o);
+      }
+      revMyOrders = arr;
+    } catch (e) {
+      revMyOrders = [];
+    }
+    revMyOrdersUid = uid;
+  }
+  for (let i = 0; i < revMyOrders.length; i++) {
+    const o = revMyOrders[i];
+    if (isDeliveredStatus(o.status) && itemsIncludeProduct(o.items, targetId)) return true;
+  }
+  // ② 이 브라우저에 저장된 order_codes — 본인 문서 get만 허용되므로 코드별로 확인
+  const codes = mySavedOrderCodes(uid);
+  for (let j = 0; j < codes.length; j++) {
+    try {
+      const snap = await getDoc(doc(db, "order_codes", codes[j]));
+      if (!snap || typeof snap.exists !== "function" || !snap.exists()) continue;
+      const d = snap.data() || {};
+      if (String(d.uid || "") !== uid) continue;
+      if (isDeliveredStatus(d.status) && itemsIncludeProduct(d.items, targetId)) return true;
+    } catch (e) { /* 없는 코드/권한 거부는 무시 */ }
+  }
+  return false;
+}
+async function verifyOrderCodeFor(targetId, code) {
+  try {
+    const snap = await getDoc(doc(db, "order_codes", code));
+    if (!snap || typeof snap.exists !== "function" || !snap.exists()) {
+      return { ok: false, msg: "주문코드 " + code + "를 찾지 못했어요. 코드를 다시 확인해 주세요." };
+    }
+    const d = snap.data() || {};
+    if (String(d.uid || "") !== currentUser.uid) {
+      return { ok: false, msg: "이 주문코드는 다른 계정의 주문이에요." };
+    }
+    if (!isDeliveredStatus(d.status)) {
+      return { ok: false, msg: "아직 배송완료 전이에요. 배송완료가 된 뒤 리뷰를 작성할 수 있어요." };
+    }
+    if (!itemsIncludeProduct(d.items, targetId)) {
+      return { ok: false, msg: "이 주문에는 해당 상품이 없어요." };
+    }
+    saveMyOrderCode(code, currentUser.uid);
+    return { ok: true, msg: "배송완료가 확인됐어요. 이제 리뷰를 작성할 수 있어요." };
+  } catch (err) {
+    const denied = err && err.code === "permission-denied";
+    return { ok: false, msg: denied
+      ? "주문코드를 확인하지 못했어요. 코드(M323-XXXXXX)와 계정이 맞는지 확인해 주세요."
+      : "주문코드를 확인하지 못했어요. 잠시 후 다시 시도해 주세요." };
+  }
+}
+
+/* ── 리뷰 UI 렌더링 ── */
+function starsHtml(n) {
+  const k = Math.max(0, Math.min(5, Math.floor(Number(n) || 0)));
+  let out = '<span class="rev-stars" aria-label="' + k + '점 (5점 만점)">';
+  for (let i = 1; i <= 5; i++) {
+    out += '<span class="rev-star ' + (i <= k ? "on" : "off") + '" aria-hidden="true">★</span>';
+  }
+  return out + '</span>';
+}
+function reviewItemHtml(r) {
+  const own = !!(currentUser && r.uid === currentUser.uid);
+  const canDel = own || isAdmin(currentUser);
+  return '<article class="rev-item" data-review-id="' + esc(r.id) + '">' +
+    '<div class="rev-item-top">' + starsHtml(r.rating) +
+      '<strong class="rev-who">' + esc(r.displayName || "고객") + '</strong>' +
+      (own ? '<span class="rev-own">내 리뷰</span>' : "") +
+      '<span class="rev-date">' + esc(fmtKst(r.createdAtMs || r.createdAt)) + '</span>' +
+    '</div>' +
+    '<p class="rev-text">' + esc(r.comment) + '</p>' +
+    (canDel ? '<button class="ghost-btn danger-btn rev-del" type="button" data-rev-action="delete" data-review-id="' + esc(r.id) + '">삭제</button>' : "") +
+  '</article>';
+}
+function reviewFormHtml(targetId) {
+  if (!currentUser) {
+    return '<div class="rev-gate" data-rev-gate="login"><p class="rev-note">로그인 후 리뷰를 작성할 수 있어요.</p>' +
+      '<button class="ghost-btn rev-gate-btn" type="button" data-rev-action="login">로그인 / 가입</button></div>';
+  }
+  if (currentUser.emailVerified === false && !isAdmin(currentUser)) {
+    return '<div class="rev-gate" data-rev-gate="verify"><p class="rev-note">이메일 인증 후 리뷰를 작성할 수 있어요.</p>' +
+      '<button class="ghost-btn rev-gate-btn" type="button" data-rev-action="verify">인증 메일 확인하기</button></div>';
+  }
+  const uid = currentUser.uid;
+  const eg = reviewElig[targetId];
+  if (!eg || eg.uid !== uid || eg.status === "loading") {
+    if (!eg || eg.uid !== uid) kickEligibility(targetId);
+    return '<div class="rev-gate" data-rev-gate="loading"><p class="rev-note">구매 정보를 확인하는 중…</p></div>';
+  }
+  if (eg.status !== "ok") {
+    if (eg.reason === "os-download") {
+      return '<div class="rev-gate" data-rev-gate="os-download"><p class="rev-note">먼저 ZIP 다운로드를 눌러 보신 뒤 리뷰를 남길 수 있어요.</p></div>';
+    }
+    const d = reviewDrafts[targetId] || {};
+    return '<div class="rev-gate" data-rev-gate="not-purchased">' +
+      '<p class="rev-note">배송완료된 주문(주문내역 또는 주문코드)이 확인된 구매자만 리뷰를 작성할 수 있어요.</p>' +
+      '<div class="rev-code-row">' +
+        '<input class="inq-input rev-code-input" data-rev-code-input="' + esc(targetId) + '" type="text" maxlength="14" autocomplete="off" spellcheck="false" placeholder="주문코드 M323-XXXXXX" aria-label="주문코드로 구매 확인">' +
+        '<button class="ghost-btn rev-code-btn" type="button" data-rev-action="check-code" data-rev-target="' + esc(targetId) + '">주문코드로 확인</button>' +
+      '</div>' +
+      (d.codeMsg ? '<p class="rev-note rev-code-msg' + (d.codeOk ? " ok" : " err") + '" data-rev-code-msg="' + esc(targetId) + '">' + esc(d.codeMsg) + '</p>' : "") +
+    '</div>';
+  }
+  const own = reviews.find(function (r) { return r.targetId === targetId && r.uid === uid; });
+  const draft = reviewDrafts[targetId] || {};
+  const rating = draft.rating || (own ? own.rating : 0);
+  const comment = draft.comment !== undefined ? draft.comment : (own ? own.comment : "");
+  const name = draft.displayName !== undefined ? draft.displayName : (own ? own.displayName : accountDisplayName(currentUser));
+  let stars = "";
+  for (let i = 1; i <= 5; i++) {
+    stars += '<button class="rev-star-btn' + (i <= rating ? " on" : "") + '" type="button" role="radio" aria-checked="' + (i === rating ? "true" : "false") +
+      '" data-rev-action="star" data-rev-target="' + esc(targetId) + '" data-star="' + i + '" aria-label="' + i + '점">★</button>';
+  }
+  return '<form class="rev-form" data-rev-form="' + esc(targetId) + '" novalidate>' +
+    '<div class="rev-pick-row"><span class="rev-pick-lbl">별점 (5점 만점)</span>' +
+      '<div class="rev-stars-pick" role="radiogroup" aria-label="별점 선택 (5점 만점)" data-rating="' + rating + '">' + stars + '</div>' +
+      '<span class="rev-star-val" data-rev-star-val="' + esc(targetId) + '">' + (rating ? rating + "점" : "별점 선택") + '</span>' +
+    '</div>' +
+    '<input class="inq-input rev-name-input" data-rev-name="' + esc(targetId) + '" type="text" maxlength="40" autocomplete="off" placeholder="닉네임 (최대 40자)" value="' + esc(name) + '" aria-label="리뷰 작성자 닉네임">' +
+    '<textarea class="inq-textarea rev-textarea" data-rev-comment="' + esc(targetId) + '" maxlength="500" rows="3" placeholder="상품은 어떠셨나요? (1~500자)">' + esc(comment) + '</textarea>' +
+    '<div class="rev-form-foot"><span class="rev-count" data-rev-count="' + esc(targetId) + '">' + String(comment).length + '/500</span>' +
+      '<button class="admin-save rev-submit" type="submit" data-rev-action="submit" data-rev-target="' + esc(targetId) + '">' + (own ? "리뷰 수정" : "리뷰 등록") + '</button></div>' +
+    (own ? '<p class="rev-note rev-own-note">이미 리뷰를 작성했어요. 내용을 고쳐 저장하면 바로 수정돼요.</p>' : "") +
+  '</form>';
+}
+function renderReviewBoxInto(container, targetId, mode) {
+  if (!container) return;
+  const def = REVIEW_TARGETS[targetId];
+  if (!def) { container.innerHTML = ""; return; }
+  const sum = reviewSummaryMap[targetId] || { count: 0, avg: 0 };
+  const expanded = reviewExpanded[targetId] === undefined ? (mode === "detail") : !!reviewExpanded[targetId];
+  const list = reviews.filter(function (r) { return r.targetId === targetId; });
+  const avgTxt = sum.count ? ("★ " + Number(sum.avg).toFixed(1) + " · 리뷰 " + sum.count + "개") : "아직 리뷰가 없어요";
+  let html = '<div class="rev-head">' +
+    '<div class="rev-title">리뷰 <span class="rev-avg">' + esc(avgTxt) + '</span></div>' +
+    '<button class="ghost-btn rev-toggle" type="button" data-rev-action="toggle" data-rev-target="' + esc(targetId) + '" aria-expanded="' + (expanded ? "true" : "false") + '">' +
+      (expanded ? "리뷰 접기" : ("리뷰 보기 / 쓰기" + (sum.count ? " (" + sum.count + ")" : ""))) + '</button>' +
+  '</div>';
+  if (expanded) {
+    html += '<div class="rev-list">' + (list.length ? list.map(reviewItemHtml).join("") : '<p class="rev-empty">아직 작성된 리뷰가 없어요. 첫 리뷰를 남겨 보세요!</p>') + '</div>';
+    html += reviewFormHtml(targetId);
+  }
+  container.innerHTML = html;
+  if (maybeFocusReview === targetId && expanded) {
+    maybeFocusReview = "";
+    setTimeout(function () { if (container.scrollIntoView) container.scrollIntoView({ block: "center", behavior: "smooth" }); }, 80);
+  }
+}
+function renderAllReviewBoxes() {
+  const boxes = document.querySelectorAll("[data-rev-box]");
+  for (let i = 0; i < boxes.length; i++) {
+    const el = boxes[i];
+    const tid = el.getAttribute("data-rev-box");
+    if (tid && REVIEW_TARGETS[tid]) renderReviewBoxInto(el, tid, "os");
+  }
+}
+function renderDetailReviewBox() {
+  const box = $("dReviews");
+  if (!box) return;
+  if (!detailReviewTarget) { box.hidden = true; return; }
+  box.hidden = false;
+  renderReviewBoxInto(box, detailReviewTarget, "detail");
+}
+function rerenderTarget(targetId) {
+  if (!targetId) return;
+  if (detailReviewTarget === targetId) renderDetailReviewBox();
+  const boxes = document.querySelectorAll('[data-rev-box="' + targetId + '"]');
+  for (let i = 0; i < boxes.length; i++) renderReviewBoxInto(boxes[i], targetId, "os");
+}
+function onDetailOpen(targetId) {
+  detailReviewTarget = REVIEW_TARGETS[targetId] ? targetId : "";
+  const box = $("dReviews");
+  if (!box) return;
+  if (!detailReviewTarget) { box.hidden = true; box.innerHTML = ""; return; }
+  box.hidden = false;
+  renderReviewBoxInto(box, detailReviewTarget, "detail");
+}
+function requestWriteReview(targetId) {
+  if (!REVIEW_TARGETS[targetId]) return;
+  reviewExpanded[targetId] = true;
+  maybeFocusReview = targetId;
+}
+function syncReviewsForAuth() {
+  const uid = currentUser ? currentUser.uid : "";
+  if (uid !== revAuthUid) {
+    revAuthUid = uid;
+    reviewElig = {};
+    revMyOrders = null;
+    revMyOrdersUid = "";
+    reviewDrafts = {};
+    reviewBusy = {};
+  }
+  renderAllReviewBoxes();
+  if (detailReviewTarget) renderDetailReviewBox();
+  if (adminViewActive) renderAdminReviewsPanel();
+}
+
+/* ── 리뷰 저장 · 수정 · 삭제 ── */
+async function handleSubmitReview(targetId, form) {
+  if (!REVIEW_TARGETS[targetId] || !form) return;
+  if (!currentUser) { toast("로그인 후 리뷰를 작성할 수 있어요"); return; }
+  if (reviewBusy[targetId]) return;
+  if (!db) { toast("지금은 리뷰를 저장할 수 없어요. 잠시 후 다시 시도해 주세요"); return; }
+  const pick = form.querySelector(".rev-stars-pick");
+  const rating = Math.floor(Number(pick && pick.getAttribute("data-rating")) || 0);
+  if (!(rating >= 1 && rating <= 5)) { toast("별점을 1~5점 중에서 선택해 주세요"); return; }
+  const ta = form.querySelector(".rev-textarea");
+  const comment = String(ta ? ta.value : "").trim();
+  if (comment.length < 1) { toast("리뷰 내용을 입력해 주세요"); if (ta) ta.focus(); return; }
+  if (comment.length > 500) { toast("리뷰는 500자까지 쓸 수 있어요"); return; }
+  const nameEl = form.querySelector(".rev-name-input");
+  let displayName = String(nameEl ? nameEl.value : "").trim().replace(/\s+/g, " ");
+  if (!displayName) displayName = accountDisplayName(currentUser) || "고객";
+  if (displayName.length > 40) displayName = displayName.slice(0, 40);
+  const uid = currentUser.uid;
+  const def = REVIEW_TARGETS[targetId];
+  const reviewId = targetId + "_" + uid;
+  const existing = reviews.find(function (r) { return r.id === reviewId || (r.targetId === targetId && r.uid === uid); });
+  const btn = form.querySelector(".rev-submit");
+  reviewBusy[targetId] = true;
+  if (btn) { btn.disabled = true; btn.textContent = "저장 중…"; }
+  try {
+    if (existing) {
+      await updateDoc(doc(db, "reviews", existing.id || reviewId), {
+        rating: rating, comment: comment, displayName: displayName, updatedAt: serverTimestamp()
+      });
+    } else {
+      await setDoc(doc(db, "reviews", reviewId), {
+        uid: uid, targetId: targetId, targetType: def.type,
+        rating: rating, comment: comment, displayName: displayName,
+        createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+      });
+    }
+    reviewsMutSeq++;
+    const nowMs = Date.now();
+    if (existing) {
+      existing.rating = rating;
+      existing.comment = comment;
+      existing.displayName = displayName;
+      existing.updatedAtMs = nowMs;
+      if (!existing.createdAtMs) existing.createdAtMs = nowMs;
+    } else {
+      reviews.unshift({
+        id: reviewId, uid: uid, targetId: targetId, targetType: def.type,
+        rating: rating, comment: comment, displayName: displayName,
+        createdAt: nowMs, createdAtMs: nowMs, updatedAtMs: nowMs
+      });
+    }
+    delete reviewDrafts[targetId];
+    refreshReviewSummary();
+    renderAllReviewBoxes();
+    if (detailReviewTarget) renderDetailReviewBox();
+    if (adminViewActive) renderAdminReviewsPanel();
+    toast(existing ? "리뷰를 수정했어요 · ★ " + rating + "점" : "리뷰를 등록했어요 · ★ " + rating + "점");
+    reviewBusy[targetId] = false;
+    loadReviews();
+    return;
+  } catch (err) {
+    const denied = err && err.code === "permission-denied";
+    toast(denied ? "리뷰 저장 권한이 없어요. 잠시 후 다시 시도해 주세요" : "리뷰 저장에 실패했어요. 잠시 후 다시 시도해 주세요");
+    if (!denied) console.warn("[M323.] 리뷰 저장 보류", err && err.code);
+  }
+  reviewBusy[targetId] = false;
+  const curBtn = document.querySelector('form.rev-form[data-rev-form="' + targetId + '"] .rev-submit');
+  if (curBtn) { curBtn.disabled = false; curBtn.textContent = existing ? "리뷰 수정" : "리뷰 등록"; }
+}
+async function deleteReview(reviewId) {
+  if (!reviewId || !db) return;
+  const r = reviews.find(function (x) { return x.id === reviewId; });
+  if (!r) return;
+  const own = !!(currentUser && r.uid === currentUser.uid);
+  if (!own && !isAdmin(currentUser)) { toast("본인 리뷰 또는 관리자만 삭제할 수 있어요"); return; }
+  const ok = window.confirm("이 리뷰를 삭제할까요?\n삭제한 리뷰는 되돌릴 수 없어요.");
+  if (!ok) return;
+  try {
+    await deleteDoc(doc(db, "reviews", reviewId));
+    reviewsMutSeq++;
+    const targetId = r.targetId;
+    reviews = reviews.filter(function (x) { return x.id !== reviewId; });
+    delete reviewDrafts[targetId];
+    refreshReviewSummary();
+    renderAllReviewBoxes();
+    if (detailReviewTarget) renderDetailReviewBox();
+    if (adminViewActive) renderAdminReviewsPanel();
+    toast("리뷰를 삭제했어요");
+  } catch (err) {
+    const denied = err && err.code === "permission-denied";
+    console.warn("[M323.] 리뷰 삭제 보류", err && err.code);
+    toast(denied ? "리뷰 삭제 권한이 없어요" : "리뷰 삭제에 실패했어요. 잠시 후 다시 시도해 주세요");
+  }
+}
+async function handleCheckOrderCode(targetId, btn) {
+  if (!currentUser) { toast("로그인 후 주문코드를 확인할 수 있어요"); return; }
+  const gate = btn && btn.closest ? btn.closest(".rev-gate") : null;
+  const inp = gate ? gate.querySelector(".rev-code-input") : null;
+  const raw = inp ? inp.value : "";
+  const d = reviewDrafts[targetId] || (reviewDrafts[targetId] = {});
+  const code = orderCodeFromQuery(raw);
+  if (!code) {
+    d.codeMsg = "주문코드 형식(M323-XXXXXX)을 확인해 주세요.";
+    d.codeOk = false;
+    rerenderTarget(targetId);
+    return;
+  }
+  if (btn.disabled) return;
+  btn.disabled = true;
+  btn.textContent = "확인 중…";
+  const res = await verifyOrderCodeFor(targetId, code);
+  d.codeMsg = res.msg;
+  d.codeOk = !!res.ok;
+  if (res.ok) {
+    reviewElig[targetId] = { status: "ok", reason: "", uid: currentUser.uid };
+    toast(res.msg);
+  }
+  rerenderTarget(targetId);
+}
+
+/* ── 관리자: 리뷰 관리 목록 ── */
+function renderAdminReviewsPanel() {
+  const body = $("adminReviewsBody"), cnt = $("reviewAdminCount");
+  if (!body) return;
+  if (reviewsStatus === "pending") {
+    if (cnt) cnt.textContent = "리뷰 · 규칙 게시 대기";
+    body.innerHTML = '<p class="empty-note"><strong>규칙 게시 대기</strong><br>Firestore 보안 규칙에 reviews 규칙(공개 읽기 · 본인만 쓰기 · 관리자 삭제)을 게시하면 고객 리뷰가 여기에 표시돼요.</p>';
+    return;
+  }
+  if (reviewsStatus === "error") {
+    if (cnt) cnt.textContent = "리뷰 · 불러오기 실패";
+    body.innerHTML = '<p class="empty-note">리뷰를 불러오지 못했어요. 잠시 후 새로고침을 눌러 주세요.</p>';
+    return;
+  }
+  let rSum = 0;
+  reviews.forEach(function (r) { rSum += Number(r.rating) || 0; });
+  const avgAll = reviews.length ? Math.round((rSum / reviews.length) * 10) / 10 : 0;
+  if (cnt) cnt.textContent = "리뷰 " + reviews.length + "건" + (reviews.length ? (" · 평균 ★ " + avgAll.toFixed(1)) : "") + " · 최신순";
+  if (!reviews.length) {
+    body.innerHTML = '<p class="empty-note">아직 작성된 리뷰가 없어요. 고객이 배송완료 후(또는 M323OS 다운로드 후) 리뷰를 남기면 여기에 표시돼요.</p>';
+    return;
+  }
+  body.innerHTML = '<div class="orders-list">' + reviews.map(function (r) {
+    const def = REVIEW_TARGETS[r.targetId] || { label: r.targetId };
+    return '<article class="order-card rev-admin-card" data-review-id="' + esc(r.id) + '">' +
+      '<div class="oc-top"><div><span class="oc-no">' + esc(def.label) + '</span><span class="oc-date">' + esc(fmtKst(r.createdAtMs || r.createdAt)) + '</span></div>' + starsHtml(r.rating) + '</div>' +
+      '<div class="oc-meta">작성자: <strong>' + esc(r.displayName || "고객") + '</strong> · ' + (r.targetType === "os" ? "무료 OS" : "유료 상품") + ' · ★ ' + (Math.floor(Number(r.rating)) || 0) + '점</div>' +
+      '<p class="rev-text">' + esc(r.comment) + '</p>' +
+      '<div class="msg-actions"><button class="ghost-btn danger-btn" type="button" data-rev-admin-delete="' + esc(r.id) + '">삭제</button></div>' +
+    '</article>';
+  }).join("") + '</div>';
+}
+
+/* ── 리뷰 이벤트 (문서 위임) ── */
+function bindReviewEvents() {
+  document.addEventListener("click", function (e) {
+    const target = e.target;
+    if (!target || !target.closest) return;
+    const actEl = target.closest("[data-rev-action]");
+    if (actEl) {
+      const action = actEl.getAttribute("data-rev-action");
+      const tid = actEl.getAttribute("data-rev-target") || "";
+      if (action === "toggle") {
+        if (!REVIEW_TARGETS[tid]) return;
+        const mode = actEl.closest("#dReviews") ? "detail" : "os";
+        const cur = reviewExpanded[tid] === undefined ? (mode === "detail") : !!reviewExpanded[tid];
+        reviewExpanded[tid] = !cur;
+        rerenderTarget(tid);
+      } else if (action === "login") {
+        openAuthModal({ tab: "login" });
+      } else if (action === "verify") {
+        openAuthVerifyModal();
+      } else if (action === "star") {
+        const wrap = actEl.closest(".rev-stars-pick");
+        const n = Math.floor(Number(actEl.getAttribute("data-star")) || 0);
+        if (!wrap || !(n >= 1 && n <= 5)) return;
+        wrap.setAttribute("data-rating", String(n));
+        Array.prototype.forEach.call(wrap.querySelectorAll(".rev-star-btn"), function (b) {
+          const k = Math.floor(Number(b.getAttribute("data-star")) || 0);
+          b.classList.toggle("on", k <= n);
+          b.setAttribute("aria-checked", k === n ? "true" : "false");
+        });
+        const valEl = wrap.parentNode ? wrap.parentNode.querySelector(".rev-star-val") : null;
+        if (valEl) valEl.textContent = n + "점";
+        const d = reviewDrafts[tid] || (reviewDrafts[tid] = {});
+        d.rating = n;
+      } else if (action === "check-code") {
+        handleCheckOrderCode(tid, actEl);
+      } else if (action === "delete") {
+        const rid = actEl.getAttribute("data-review-id");
+        if (rid) deleteReview(rid);
+      }
+      return;
+    }
+    const admDel = target.closest("[data-rev-admin-delete]");
+    if (admDel) {
+      if (!isAdmin(currentUser)) return;
+      deleteReview(admDel.getAttribute("data-rev-admin-delete"));
+    }
+  });
+  document.addEventListener("input", function (e) {
+    const t = e.target;
+    if (!t || !t.classList) return;
+    if (t.classList.contains("rev-textarea")) {
+      const tid = t.getAttribute("data-rev-comment") || "";
+      const d = reviewDrafts[tid] || (reviewDrafts[tid] = {});
+      d.comment = t.value;
+      const form = t.closest(".rev-form");
+      const cnt = form ? form.querySelector(".rev-count") : null;
+      if (cnt) cnt.textContent = String(t.value.length) + "/500";
+    } else if (t.classList.contains("rev-name-input")) {
+      const tid = t.getAttribute("data-rev-name") || "";
+      const d = reviewDrafts[tid] || (reviewDrafts[tid] = {});
+      d.displayName = t.value;
+    }
+  });
+  document.addEventListener("submit", function (e) {
+    const form = e.target && e.target.closest ? e.target.closest("form.rev-form") : null;
+    if (!form) return;
+    e.preventDefault();
+    handleSubmitReview(form.getAttribute("data-rev-form") || "", form);
+  });
+}
+
+function initReviewSystem() {
+  window.MacReviews = {
+    openFor: function (targetId) { onDetailOpen(targetId); },
+    requestWrite: function (targetId) { requestWriteReview(targetId); }
+  };
+  bindReviewEvents();
+  renderAllReviewBoxes();
+  loadReviews();
+}
+
+/* ══════════ 관리자 주문코드 조회 → 실제 워크스페이스 STL 파일 매핑 ══════════
+   - STL 원본은 공개 저장소(GitHub Pages)에 올리지 않습니다. 관리자 주문코드 카드에만 파일명·경로·권장 세팅을 안내합니다.
+   - 파일명·권장 세팅은 실제 워크스페이스 STL과 각 폴더 README에서 확인한 값만 사용합니다:
+     · downloads/mac-keychain-dot/README_PIP.md  (v3 Print-in-Place · 2027-01-01)
+     · downloads/m323-case-futuristic/README.md  (v2 Sculpted · 출력 세팅 §6) */
+const STL_DIR_KEYCHAIN = "downloads/mac-keychain-dot/";
+const STL_DIR_CASE = "downloads/m323-case-futuristic/";
+const STL_SET_KEYCHAIN = "0.16mm · 벽 4 · 상/하단 4/4 · 인필 15% 자이로이드 · 서포트/브림 끄기 · 분할(Split) 금지";
+const STL_SET_CASE_SHELL = "0.20mm · 벽 3 · 상/하단 5층 · 인필 15% 자이로이드 · 서포트 없음 · 브림 3mm";
+const STL_SET_CASE_TRAY = "0.20mm · 벽 3 · 인필 15% 자이로이드 · 서포트 없음 · 브림 5mm";
+const STL_SET_CASE_BTN = "0.20mm · 서포트 없음 · 브림 불필요";
+const STL_KEYCHAIN_FILES = [
+  { name: "mac_keychain_dot_pip_keychain.stl", role: "v3 일체형 키링용 — 본체+고리+다이얼(Print-in-Place) 1파일", setting: STL_SET_KEYCHAIN },
+  { name: "mac_keychain_dot_pip_noloop.stl", role: "v3 일체형 노루프(책상 토이) — 고리만 없는 같은 본체 (선택)", setting: STL_SET_KEYCHAIN }
+];
+const STL_CASE_FILES = {
+  pi5: {
+    label: "M323. Case — Raspberry Pi 5",
+    files: [
+      { name: "m323_case_pi5_outer_shell.stl", role: "Pi 5 외부 쉘 v2 (닫힌 끝벽이 베드 · 출력 자세 저장됨)", setting: STL_SET_CASE_SHELL },
+      { name: "m323_case_pi5_tray.stl", role: "Pi 5 내부 슬라이드 트레이 (트레이 판이 베드)", setting: STL_SET_CASE_TRAY },
+      { name: "m323_case_pi5_pwr_btn.stl", role: "Pi 5 전원 버튼 플런저 캡 (캡 앞면이 베드)", setting: STL_SET_CASE_BTN }
+    ]
+  },
+  pi3bplus: {
+    label: "M323. Case — Raspberry Pi 3B+",
+    files: [
+      { name: "m323_case_3bplus_outer_shell.stl", role: "3B+ 외부 쉘 v2 (닫힌 끝벽이 베드)", setting: STL_SET_CASE_SHELL },
+      { name: "m323_case_3bplus_tray.stl", role: "3B+ 내부 슬라이드 트레이 (트레이 판이 베드)", setting: STL_SET_CASE_TRAY }
+    ]
+  },
+  zero: {
+    label: "M323. Case — Raspberry Pi Zero WH",
+    files: [
+      { name: "m323_case_zero_outer_shell.stl", role: "Zero WH 외부 쉘 v2 (닫힌 끝벽이 베드)", setting: STL_SET_CASE_SHELL },
+      { name: "m323_case_zero_tray.stl", role: "Zero WH 내부 슬라이드 트레이 (트레이 판이 베드)", setting: STL_SET_CASE_TRAY }
+    ]
+  }
+};
+function stlVariantOfItem(it) {
+  const vraw = String((it && it.variant) || "").toLowerCase();
+  if (vraw === "pi5") return "pi5";
+  if (vraw === "zerowh" || vraw === "zero") return "zero";
+  if (vraw === "pi3bplus") return "pi3bplus";
+  const hint = [it && it.variant, it && it.color, it && it.name].join(" ").toLowerCase();
+  if (/3b\s*\+|3bplus|3b plus/.test(hint)) return "pi3bplus";
+  if (/zero/.test(hint)) return "zero";
+  if (/pi\s*5|pi5/.test(hint)) return "pi5";
+  return "";
+}
+function stlFileHtml(dir, f) {
+  return '<div class="oc-stl-file">' +
+    '<div class="oc-stl-file-top"><code class="oc-stl-name">' + esc(f.name) + '</code>' +
+      '<button class="copy-chip oc-stl-copy" type="button" data-copy="' + esc(f.name) + '" data-copy-label="파일명">파일명 복사</button></div>' +
+    '<div class="oc-stl-path">' + esc(dir + f.name) + '</div>' +
+    '<div class="oc-stl-role">' + esc(f.role) + '</div>' +
+    '<div class="oc-stl-set">권장 세팅: ' + esc(f.setting) + '</div>' +
+  '</div>';
+}
+function stlBlockHtml(b) {
+  if (b.custom) {
+    return '<div class="oc-stl-block" data-stl-for="custom">' +
+      '<div class="oc-stl-head"><span class="oc-stl-ico" aria-hidden="true">🧩</span><strong>' + esc(b.title) + '</strong><span class="oc-stl-badge">STL 매핑</span></div>' +
+      '<p class="oc-stl-custom">' + esc(b.message) + '</p>' +
+      (b.note ? '<p class="oc-stl-note">' + esc(b.note) + '</p>' : "") +
+    '</div>';
+  }
+  const all = (b.files || []).map(function (f) { return f.name; }).join("\n");
+  return '<div class="oc-stl-block" data-stl-for="' + esc(b.key) + '">' +
+    '<div class="oc-stl-head"><span class="oc-stl-ico" aria-hidden="true">🧩</span><strong>' + esc(b.title) + '</strong><span class="oc-stl-badge">STL 매핑</span></div>' +
+    '<div class="oc-stl-files">' + (b.files || []).map(function (f) { return stlFileHtml(b.dir, f); }).join("") + '</div>' +
+    (b.note ? '<p class="oc-stl-note">' + esc(b.note) + '</p>' : "") +
+    '<button class="ghost-btn oc-stl-all" type="button" data-copy="' + esc(all) + '" data-copy-label="전체 파일명">전체 파일명 복사</button>' +
+  '</div>';
+}
+function orderStlMapHtml(oc) {
+  const items = Array.isArray(oc && oc.items) ? oc.items : [];
+  if (!items.length) return "";
+  const blocks = [];
+  const unknown = [];
+  items.forEach(function (it) {
+    const tid = productTargetOfItem(it);
+    if (!tid) { unknown.push(String((it && (it.name || it.id)) || "알 수 없는 품목")); return; }
+    const qty = Math.max(1, Math.floor(Number(it && it.qty) || 1));
+    const qtyTxt = qty > 1 ? " × " + qty : "";
+    if (tid === "macbit") {
+      blocks.push({ key: "macbit", title: "M323. Bit (._. )" + qtyTxt, dir: STL_DIR_KEYCHAIN, files: STL_KEYCHAIN_FILES,
+        note: "한 STL 안에 본체·다이얼 2셸이 들어 있어요. Bambu Studio에서 분할(Split)하지 말고 그대로 출력 · 출력 자세가 저장돼 있어 회전 금지 · 엘리펀트풋 보정 0.10~0.15mm." });
+    } else if (tid === "m323case") {
+      const v = stlVariantOfItem(it);
+      if (v && STL_CASE_FILES[v]) {
+        const cf = STL_CASE_FILES[v];
+        blocks.push({ key: "m323case_" + v, title: cf.label + qtyTxt, dir: STL_DIR_CASE, files: cf.files,
+          note: "STL이 이미 출력 자세(zmin=0)로 저장되어 있어요. 보드 포함 세트도 케이스 STL은 동일해요(보드는 별도 구매·조립)." });
+      } else {
+        Object.keys(STL_CASE_FILES).forEach(function (k) {
+          const cf = STL_CASE_FILES[k];
+          blocks.push({ key: "m323case_" + k, title: cf.label, dir: STL_DIR_CASE, files: cf.files,
+            note: "주문 옵션에서 기종을 확인하지 못해 3기종 STL을 모두 표시했어요 — 주문 품목의 기종(color/variant)을 확인해 주세요." });
+        });
+      }
+    } else if (tid === "custom") {
+      blocks.push({ custom: true, title: "커스텀 3D 출력대행" + qtyTxt, message: "고객님이 보내주신 .stl 파일 사용 (1:1 문의/DM 확인)",
+        note: "고객이 보낸 STL 파일을 확인한 뒤 뽑아 주세요. Bambu Studio 권장: 0.20mm · 벽 3 · 인필 15% 자이로이드 · 서포트 없음 (형상에 따라 조정)." });
+    }
+  });
+  let html = '<div class="oc-stl-wrap" data-role="oc-stl-map">' +
+    '<div class="oc-stl-title"><span aria-hidden="true">🖨</span> 이 주문의 STL 파일 (Bambu Studio로 옮겨 출력)</div>';
+  if (blocks.length) html += blocks.map(stlBlockHtml).join("");
+  if (unknown.length) html += '<p class="oc-stl-note">매핑 정보가 없는 품목: ' + esc(unknown.join(", ")) + ' — 고객 문의로 확인해 주세요.</p>';
+  html += '<p class="oc-stl-note">※ STL 원본은 공개 사이트에 올리지 않고 이 관리자 화면에만 파일명을 안내해요. (경로는 작업 공간 기준)</p></div>';
+  return html;
+}
+
+initReviewSystem();
+
 /* ── 번호/코드 복사 (운송장 · 주문 코드 · 계좌번호) ── */
 document.addEventListener("click", async (e) => {
   const btn = e.target.closest ? e.target.closest("[data-copy]") : null;
@@ -8848,7 +9767,7 @@ document.addEventListener("click", async (e) => {
   try {
     if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("no clipboard");
     await navigator.clipboard.writeText(text);
-    toast(label + "를 복사했어요");
+    toast(label + (/[명]$/.test(label) ? "을" : "를") + " 복사했어요");
   } catch (err) {
     toast(label + ": " + text);
   }
