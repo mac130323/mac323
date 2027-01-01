@@ -2396,6 +2396,139 @@
     .os-title { font-size: 20px; }
     .os-dl { width: 100%; }
   }
+  /* ══════════ 3단계: 포인트 칩 · 전문 결제창 · 관리자 회원검색/포인트 · 주문코드 ══════════ */
+  .point-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    min-height: 36px; padding: 0 12px; border-radius: 999px;
+    border: 1px solid color-mix(in srgb, #34c759 42%, var(--line));
+    background: color-mix(in srgb, #34c759 12%, var(--card));
+    font-size: 12px; font-weight: 700; color: var(--ink); white-space: nowrap;
+  }
+  .point-chip strong { font-weight: 800; font-variant-numeric: tabular-nums; color: #1a6e2e; }
+  .point-chip .pc-unit { font-weight: 600; color: var(--muted); font-size: 11px; }
+  .point-chip[hidden] { display: none !important; }
+  @media (prefers-color-scheme: dark) { .point-chip strong { color: #6fe08c; } }
+  @media (max-width: 600px) { .point-chip { min-height: 32px; padding: 0 10px; font-size: 11px; } }
+
+  .pay-sec { margin: 0 0 14px; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); }
+  .pay-sec-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .pay-sec-step { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; background: var(--accent-fill); color: #fff; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+  .pay-sec-title { margin: 0; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px; }
+  .pay-sec-sub { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .req { display: inline-block; padding: 1px 6px; border-radius: 999px; background: color-mix(in srgb, #dc2626 14%, var(--card)); color: #dc2626; font-size: 10.5px; font-weight: 800; letter-spacing: 0; }
+  .opt { display: inline-block; padding: 1px 6px; border-radius: 999px; background: var(--pill); color: var(--muted); font-size: 10.5px; font-weight: 700; }
+  .ship-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ship-card { position: relative; display: flex; align-items: center; gap: 9px; text-align: left; padding: 11px 26px 11px 12px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--bg-sub); color: var(--ink); cursor: pointer; min-height: 64px; }
+  .ship-card.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--card)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent); }
+  .ship-card .sc-ico { font-size: 20px; line-height: 1; flex: 0 0 auto; }
+  .ship-card .sc-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .ship-card strong { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+  .ship-card .sc-txt span { font-size: 11px; line-height: 1.35; color: var(--muted); word-break: keep-all; }
+  .ship-card .sc-radio { position: absolute; top: 9px; right: 9px; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--card); }
+  .ship-card.active .sc-radio { border-color: var(--accent); }
+  .ship-card.active .sc-radio::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--accent); }
+  @media (max-width: 430px) { .ship-cards { grid-template-columns: 1fr; } }
+
+  .ship-fields { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+  .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 520px) { .pay-grid { grid-template-columns: 1fr; } }
+  .pay-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .pay-field.full { grid-column: 1 / -1; }
+  .pay-field label, .pay-field .pay-label { font-size: 12px; font-weight: 700; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+  .pay-field .inq-input, .pay-field .inq-select { min-height: 44px; font-size: 14px; background: var(--bg-sub); }
+  .pay-err { margin: 5px 0 0; font-size: 12px; font-weight: 700; line-height: 1.4; color: #dc2626; word-break: keep-all; }
+  .pay-err::before { content: "⚠ "; }
+  .pay-note { margin: 10px 0 0; padding: 9px 11px; border-radius: 10px; background: var(--bg-sub); border: 1px dashed var(--line); font-size: 11.5px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+  @media (prefers-color-scheme: dark) { .pay-err { color: #ff8a80; } }
+
+  .cv-cards { display: flex; gap: 8px; }
+  .cv-card { flex: 1 1 0; min-height: 44px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg-sub); color: var(--ink); font-size: 14px; font-weight: 800; cursor: pointer; letter-spacing: .01em; }
+  .cv-card.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); color: var(--accent); }
+
+  .store-finder { margin-top: 12px; padding: 12px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); background: color-mix(in srgb, var(--accent) 5%, var(--card)); }
+  .sf-title { font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; }
+  .sf-sub { margin: 4px 0 9px; font-size: 11.5px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+  .sf-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sf-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink) !important; font-size: 12px; font-weight: 700; text-decoration: none; cursor: pointer; }
+  .sf-btn:active { transform: scale(0.96); }
+  .sf-btn.sf-dim { opacity: .45; }
+  .sf-geo { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); color: var(--accent) !important; background: color-mix(in srgb, var(--accent) 10%, var(--card)); }
+  .sf-geo-note { margin: 8px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--ink); background: var(--bg-sub); border-radius: 9px; padding: 8px 10px; word-break: keep-all; }
+  .sf-note { margin: 10px 0 12px; font-size: 11.5px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+
+  .point-box { display: flex; flex-direction: column; gap: 9px; }
+  .point-bal { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .point-bal strong { font-size: 17px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .point-bal .pb-unit { font-size: 11.5px; font-weight: 600; }
+  .point-use-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .point-input { flex: 1 1 120px; max-width: 190px; min-height: 44px !important; text-align: right; font-variant-numeric: tabular-nums; font-weight: 800; font-size: 15px !important; background: var(--bg-sub) !important; }
+  .point-txt { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .point-all-btn { min-height: 40px; padding: 0 14px; font-size: 12.5px; font-weight: 800; }
+  .point-guest-note { margin: 0; font-size: 12px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+
+  .receipt { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); margin: 0 0 14px; display: flex; flex-direction: column; gap: 7px; }
+  .rc-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted); font-weight: 600; }
+  .rc-row > span:last-child { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .rc-row .rc-sub { font-size: 11px; font-weight: 600; color: var(--muted); }
+  .rc-row.discount > span:last-child { color: #1a6e2e; }
+  .rc-row.total { margin-top: 3px; padding-top: 9px; border-top: 1px dashed var(--line); font-size: 14px; font-weight: 800; color: var(--ink); }
+  .rc-row.total > span:last-child { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: var(--accent); }
+  @media (prefers-color-scheme: dark) { .rc-row.discount > span:last-child { color: #6fe08c; } .rc-row.total > span:last-child { color: #79bdff; } }
+
+  .pay-title-sub { margin-top: 16px; }
+
+  .pay-missing { margin: 12px 0 0; padding: 11px 13px; border-radius: 12px; border: 1px solid color-mix(in srgb, #dc2626 45%, var(--line)); background: color-mix(in srgb, #dc2626 8%, var(--card)); color: #dc2626; font-size: 12.5px; font-weight: 700; line-height: 1.55; }
+  .pay-missing strong { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 800; }
+  .pay-missing ul { margin: 0; padding-left: 18px; }
+  .pay-missing li { margin: 1px 0; word-break: keep-all; }
+  @media (prefers-color-scheme: dark) { .pay-missing { color: #ff8a80; } }
+
+  .order-code-btn { width: 100%; min-height: 54px; margin-top: 12px; border: none; border-radius: 14px; background: linear-gradient(135deg, #0071e3, #2997ff); color: #fff; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer; box-shadow: 0 6px 18px color-mix(in srgb, #0071e3 32%, transparent); }
+  .order-code-btn:not(:disabled):active { transform: scale(0.985); filter: brightness(0.96); }
+  .order-code-btn:disabled { opacity: .65; cursor: default; box-shadow: none; }
+
+  .order-code-result { margin-top: 12px; padding: 16px 14px; border-radius: 16px; border: 2px solid color-mix(in srgb, var(--accent) 55%, var(--line)); background: color-mix(in srgb, var(--accent) 8%, var(--card)); text-align: center; }
+  .ocr-label { font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: .04em; }
+  .ocr-code { margin: 4px 0 8px; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 30px; font-weight: 800; letter-spacing: 0.06em; color: var(--ink); word-break: break-all; }
+  .ocr-copy { min-height: 42px; padding: 0 20px; font-weight: 800; }
+  .ocr-guide { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--card); border: 1px solid color-mix(in srgb, #dc2626 35%, var(--line)); color: #dc2626; font-size: 13px; font-weight: 800; line-height: 1.5; word-break: keep-all; }
+  .ocr-sub { margin: 8px 0 0; font-size: 12px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+  .ocr-sub strong { color: var(--ink); }
+  @media (prefers-color-scheme: dark) { .ocr-guide { color: #ff8a80; } }
+
+  .member-search { display: flex; gap: 8px; margin: 0 0 10px; }
+  .member-search-input { flex: 1 1 auto; min-width: 0; min-height: 44px; background: var(--card); font-size: 14px; }
+  .member-search-clear { flex: 0 0 auto; min-height: 44px; padding: 0 14px; }
+  .member-points-row { display: flex; align-items: baseline; gap: 6px; margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--line); font-size: 12.5px; color: var(--muted); font-weight: 700; }
+  .member-points-row .mp-bal { font-size: 16px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .member-points-row .mp-unit { font-size: 11.5px; font-weight: 600; }
+  .member-point-ctl { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .point-grant-input { flex: 0 1 96px; min-width: 76px; min-height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); font-size: 13px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .point-reason-input { flex: 1 1 120px; min-width: 90px; min-height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); font-size: 12.5px; }
+  .mp-btn { flex: 0 0 auto; min-height: 40px !important; width: auto !important; margin-top: 0 !important; padding: 0 13px; border-radius: 10px; font-size: 12.5px !important; font-weight: 800; }
+  .mp-btn.ghost-btn { background: transparent; }
+
+  .oc-search-row { display: flex; gap: 8px; margin: 0 0 8px; }
+  .oc-search-row .ghost-btn { flex: 0 0 auto; white-space: nowrap; min-height: 46px; padding: 0 16px; }
+  .oc-search-input { flex: 1 1 auto; min-width: 0; min-height: 46px; background: var(--card); font-size: 14px; font-family: "JetBrains Mono", Pretendard, monospace; letter-spacing: .02em; }
+  .oc-search-note { margin: 0 0 8px; font-size: 12.5px; font-weight: 700; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+  .oc-search-note.err { color: #dc2626; }
+  .oc-search-note.ok { color: #1a6e2e; }
+  .purge-note { margin: 0 0 10px; padding: 9px 12px; border-radius: 10px; background: color-mix(in srgb, #34c759 14%, var(--card)); border: 1px solid color-mix(in srgb, #34c759 35%, var(--line)); font-size: 12.5px; font-weight: 700; color: #1a6e2e; }
+  @media (prefers-color-scheme: dark) { .purge-note { color: #6fe08c; } .oc-search-note.ok { color: #6fe08c; } .oc-search-note.err { color: #ff8a80; } }
+  .oc-code-big { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 19px; font-weight: 800; letter-spacing: .04em; }
+  .occ-grid { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; font-size: 12.5px; line-height: 1.55; }
+  .occ-row { display: flex; gap: 8px; }
+  .occ-k { flex: 0 0 78px; font-weight: 800; color: var(--muted); font-size: 11.5px; padding-top: 1px; }
+  .occ-v { flex: 1 1 auto; min-width: 0; word-break: break-word; color: var(--ink); }
+  .occ-sub { color: var(--muted); font-size: 11.5px; font-weight: 600; }
+  .occ-note { margin-top: 8px; padding: 8px 10px; border-radius: 9px; background: color-mix(in srgb, #ff9f0a 14%, var(--card)); border: 1px solid color-mix(in srgb, #ff9f0a 40%, var(--line)); font-size: 12px; font-weight: 700; color: #8a5300; line-height: 1.45; word-break: keep-all; }
+  @media (prefers-color-scheme: dark) { .occ-note { color: #ffb95e; } }
+  .occ-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .occ-actions .admin-save, .occ-actions .confirm-btn, .occ-actions .ghost-btn { width: auto; flex: 1 1 auto; min-height: 44px; margin-top: 0; padding: 0 16px; }
+  .oc-points-line { margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg-sub); font-size: 12.5px; font-weight: 700; color: var(--muted); line-height: 1.5; }
+  .oc-points-line strong { font-size: 15px; font-weight: 800; color: var(--ink); }
+
 </style>
 </head>
 <body>
@@ -2445,6 +2578,7 @@
       <span class="avatar-fallback" id="accountAvatarFallback">U</span>
       <span class="name" id="accountName"></span>
     </span>
+    <span class="point-chip" id="myPointChip" hidden aria-label="내 보유 포인트">보유 포인트: <strong id="myPointChipVal">0 P</strong> <span class="pc-unit">(1P = 1원)</span></span>
     <button class="pill-btn" id="ordersBtn" type="button" hidden>주문내역</button>
     <button class="pill-btn msg-btn" id="msgBtn" type="button" hidden aria-label="메시지">메시지<span class="msg-badge" id="msgBadge" hidden>0</span></button>
     <button class="pill-btn" id="inquiryBtn" type="button">문의하기</button>
@@ -2656,6 +2790,7 @@
     <button class="tab atab" id="atabInquiries" data-atab="inquiries" type="button" role="tab" aria-selected="false">문의 관리</button>
     <button class="tab atab" id="atabMessages" data-atab="messages" type="button" role="tab" aria-selected="false">고객 메시지</button>
     <button class="tab atab" id="atabMembers" data-atab="members" type="button" role="tab" aria-selected="false">가입 회원</button>
+    <button class="tab atab" id="atabOrderCodes" data-atab="ordercodes" type="button" role="tab" aria-selected="false">주문코드 조회</button>
   </div>
 
   <div class="admin-panel" id="adminOrdersPanel" role="tabpanel" aria-labelledby="atabOrders">
@@ -2737,7 +2872,12 @@
   <div class="admin-panel" id="adminMembersPanel" role="tabpanel" aria-labelledby="atabMembers" hidden>
     <div class="member-note">
       <strong>Google 로그인</strong>과 <strong>이메일·비밀번호</strong>로 가입한 회원을 모두 집계해요. 관리자 계정은 세지 않으며, 이 목록은 관리자 페이지 안에서만 보여요.<br>
-      표시 항목: 가입 방식 · 인증 여부 · 닉네임 · 이메일 · 최초/최근 로그인 시각(KST). 비밀번호는 Firebase Auth에만 암호화되어 저장되고 Firestore에는 저장하지 않아요.
+      표시 항목: 가입 방식 · 인증 여부 · 닉네임 · 이메일 · 최초/최근 로그인 시각(KST) · <strong>포인트 잔액</strong>. 비밀번호는 Firebase Auth에만 암호화되어 저장되고 Firestore에는 저장하지 않아요.<br>
+      <strong>포인트</strong>는 관리자만 지급·차감할 수 있고(1P = 1원), 고객은 본인 잔액만 볼 수 있어요. (고객이 자기 포인트를 올릴 수 없어요)
+    </div>
+    <div class="member-search" id="memberSearchRow" hidden>
+      <input class="inq-input member-search-input" id="memberSearchInput" type="search" placeholder="이름 · 닉네임 · 이메일 검색" autocomplete="off" aria-label="회원 이름, 닉네임, 이메일 실시간 검색">
+      <button class="ghost-btn member-search-clear" id="memberSearchClear" type="button" hidden>지우기</button>
     </div>
     <div class="member-filter" id="memberFilter" role="group" aria-label="가입 방식 필터" hidden>
       <button class="method-chip member-filter-chip active" data-mfilter="all" type="button" aria-pressed="true">전체 <span id="mfAllCount">0</span></button>
@@ -2746,6 +2886,23 @@
     </div>
     <div class="msg-admin-bar"><span class="admin-count" id="memberSummary"></span></div>
     <div id="adminMembersBody"><p class="empty-note">가입 회원을 불러오는 중…</p></div>
+  </div>
+
+  <div class="admin-panel" id="adminOrderCodesPanel" role="tabpanel" aria-labelledby="atabOrderCodes" hidden>
+    <div class="member-note">
+      고객이 <strong>입금 메시지(입금자명)로 보낸 주문 코드</strong>(<code>M323-XXXXXX</code>)를 붙여넣으면 배송 정보를 바로 조회해요. 주문 코드 · 배송 정보 · 보내는 분 계좌 정보는 <strong>관리자만</strong> 볼 수 있어요.<br>
+      · <strong>입금 확인</strong>을 누르면 상태가 <code>배송중</code>으로 바뀌고, 고객이 사용한 포인트가 회원 포인트에서 자동 차감돼요.<br>
+      · <strong>배송완료</strong>를 누르면 <code>deliveredAt</code>과 <code>deleteAfter(배송완료 +7일)</code>가 저장돼요.<br>
+      · <strong>배송완료 7일이 지난 주문 코드는 이 관리자 페이지를 열거나 새로고침할 때 서버에서 자동으로 영구 삭제</strong>돼요. (무료 Spark 요금제 · Cloud Functions 없이 동작)
+    </div>
+    <div class="oc-search-row">
+      <input class="inq-input oc-search-input" id="orderCodeSearch" type="search" placeholder="주문 코드(M323-XXXXXX) · 이름 · 전화번호 검색" autocomplete="off" spellcheck="false" aria-label="주문코드 / 배송정보 조회 검색">
+      <button class="ghost-btn" id="orderCodeSearchBtn" type="button">조회</button>
+    </div>
+    <p class="oc-search-note" id="orderCodeSearchNote">고객이 입금 메시지로 보낸 주문 코드(M323-XXXXXX)를 붙여넣거나, 이름·전화번호로 검색해 보세요.</p>
+    <p class="purge-note" id="orderCodesPurgeNote" role="status" hidden></p>
+    <div class="msg-admin-bar"><span class="admin-count" id="orderCodesCount"></span></div>
+    <div id="adminOrderCodesBody"><p class="empty-note">주문코드를 불러오는 중…</p></div>
   </div>
 </section>
 
@@ -2809,9 +2966,168 @@
 
     <button class="primary-btn" id="payBtn" type="button">결제하기</button>
 
-    <div class="pay-panel" id="payPanel" aria-label="결제 방법 선택">
+    <div class="pay-panel" id="payPanel" aria-label="주문 · 결제 정보 입력">
       <div class="refund-warn" id="payRefundWarn" role="alert" aria-label="환불 불가 안내" hidden></div>
-      <div class="pay-title">결제 방법을 선택해 주세요</div>
+
+      <!-- ── 1. 배송 방식 (필수) ── -->
+      <section class="pay-sec" id="shipSec" aria-labelledby="shipSecTitle">
+        <div class="pay-sec-head">
+          <span class="pay-sec-step" aria-hidden="true">1</span>
+          <h3 class="pay-sec-title" id="shipSecTitle">배송 방식 <span class="req">필수</span></h3>
+        </div>
+        <div class="ship-cards" id="shipMethodCards" role="radiogroup" aria-label="배송 방식 선택">
+          <button class="ship-card" type="button" data-ship="general" role="radio" aria-checked="false">
+            <span class="sc-ico" aria-hidden="true">📦</span>
+            <span class="sc-txt"><strong>일반 편의점 택배</strong><span>수령인 이름 · 전화번호 · 주소 입력</span></span>
+            <span class="sc-radio" aria-hidden="true"></span>
+          </button>
+          <button class="ship-card" type="button" data-ship="half" role="radio" aria-checked="false">
+            <span class="sc-ico" aria-hidden="true">🏪</span>
+            <span class="sc-txt"><strong>반값택배</strong><span>CU / GS25 근처 편의점으로 받아요</span></span>
+            <span class="sc-radio" aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="pay-err" id="errShipMethod" hidden></p>
+
+        <div class="ship-fields" id="shipGeneralFields" hidden>
+          <div class="pay-grid">
+            <div class="pay-field">
+              <label for="shipName">수령인 이름 <span class="req">필수</span></label>
+              <input class="inq-input" id="shipName" type="text" maxlength="40" autocomplete="name" placeholder="받으시는 분 이름">
+              <p class="pay-err" id="errShipName" hidden></p>
+            </div>
+            <div class="pay-field">
+              <label for="shipPhone">전화번호 <span class="req">필수</span></label>
+              <input class="inq-input" id="shipPhone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="010-0000-0000">
+              <p class="pay-err" id="errShipPhone" hidden></p>
+            </div>
+            <div class="pay-field full">
+              <label for="shipAddr">받는 주소 (기본 주소) <span class="req">필수</span></label>
+              <input class="inq-input" id="shipAddr" type="text" maxlength="120" autocomplete="street-address" placeholder="도로명 또는 지번 주소">
+              <p class="pay-err" id="errShipAddr" hidden></p>
+            </div>
+            <div class="pay-field full">
+              <label for="shipAddrDetail">상세 주소 <span class="opt">선택</span></label>
+              <input class="inq-input" id="shipAddrDetail" type="text" maxlength="120" autocomplete="address-line2" placeholder="동·호수 등 상세 주소 (없으면 비워 두세요)">
+            </div>
+          </div>
+        </div>
+
+        <div class="ship-fields" id="shipHalfFields" hidden>
+          <div class="pay-field">
+            <span class="pay-label" id="halfCarrierLabel">반값택배 택배사 선택 <span class="req">필수</span></span>
+            <div class="cv-cards" id="halfCarrierCards" role="radiogroup" aria-labelledby="halfCarrierLabel">
+              <button class="cv-card" type="button" data-carrier="CU" role="radio" aria-checked="false">CU</button>
+              <button class="cv-card" type="button" data-carrier="GS25" role="radio" aria-checked="false">GS25</button>
+            </div>
+            <p class="pay-err" id="errHalfCarrier" hidden></p>
+          </div>
+
+          <div class="store-finder" id="storeFinder">
+            <div class="sf-title">근처 <span id="sfBrand">CU · GS25</span> 편의점 찾기</div>
+            <p class="sf-sub">아래 지도·공식 점포찾기 버튼으로 근처 점포를 찾은 뒤, 아래 <strong>편의점 점포명 / 지점</strong>에 적어 주세요. (별도 API 키 없이 지도 앱으로 바로 열려요)</p>
+            <div class="sf-btns" id="storeFinderBtns">
+              <a class="sf-btn" id="sfNaver" href="https://map.naver.com/p/search/CU%20GS25%20%ED%8E%B8%EC%9D%98%EC%A0%90" target="_blank" rel="noopener noreferrer">네이버지도로 찾기</a>
+              <a class="sf-btn" id="sfKakao" href="https://map.kakao.com/?q=CU%20GS25%20%ED%8E%B8%EC%9D%98%EC%A0%90" target="_blank" rel="noopener noreferrer">카카오맵으로 찾기</a>
+              <a class="sf-btn" id="sfGoogle" href="https://www.google.com/maps/search/CU%20GS25%20%ED%8E%B8%EC%9D%98%EC%A0%90" target="_blank" rel="noopener noreferrer">구글지도로 찾기</a>
+              <a class="sf-btn" id="sfCU" href="https://cu.bgfretail.com/store/list.do?category=store" target="_blank" rel="noopener noreferrer">CU 공식 점포찾기</a>
+              <a class="sf-btn" id="sfGS25" href="https://gs25.gsretail.com/gscvs/ko/store-services/locations" target="_blank" rel="noopener noreferrer">GS25 공식 점포찾기</a>
+              <button class="sf-btn sf-geo" id="sfGeoBtn" type="button">📍 내 위치로 찾기</button>
+            </div>
+            <p class="sf-geo-note" id="sfGeoNote" hidden></p>
+          </div>
+          <p class="sf-note">※ 반값택배는 편의점에 도착하면 받는 분이 직접 찾아가시는 방식이에요. 고르신 택배사(CU·GS25)와 <strong>점포명(지점)</strong>을 정확히 적어 주세요.</p>
+
+          <div class="pay-grid">
+            <div class="pay-field full">
+              <label for="halfStore">편의점 점포명 / 지점 <span class="req">필수</span></label>
+              <input class="inq-input" id="halfStore" type="text" maxlength="60" placeholder="예: CU 동탄목동점 / GS25 동탄역점">
+              <p class="pay-err" id="errHalfStore" hidden></p>
+            </div>
+            <div class="pay-field">
+              <label for="halfName">수령인 이름 <span class="req">필수</span></label>
+              <input class="inq-input" id="halfName" type="text" maxlength="40" autocomplete="name" placeholder="받으시는 분 이름">
+              <p class="pay-err" id="errHalfName" hidden></p>
+            </div>
+            <div class="pay-field">
+              <label for="halfPhone">전화번호 <span class="req">필수</span></label>
+              <input class="inq-input" id="halfPhone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="010-0000-0000">
+              <p class="pay-err" id="errHalfPhone" hidden></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── 2. 보내는 고객님 계좌정보 (환불/입금 확인용, 필수) ── -->
+      <section class="pay-sec" id="senderAcctSec" aria-labelledby="senderAcctTitle">
+        <div class="pay-sec-head">
+          <span class="pay-sec-step" aria-hidden="true">2</span>
+          <h3 class="pay-sec-title" id="senderAcctTitle">보내는 고객님 계좌정보 <span class="req">필수</span> <span class="pay-sec-sub">환불/입금 확인용</span></h3>
+        </div>
+        <div class="pay-grid">
+          <div class="pay-field">
+            <label for="senderBank">은행 <span class="req">필수</span></label>
+            <select class="inq-select" id="senderBank" aria-label="은행 선택">
+              <option value="">은행을 선택해 주세요</option>
+              <option value="토스뱅크">토스뱅크</option>
+              <option value="카카오뱅크">카카오뱅크</option>
+              <option value="KB국민은행">KB국민은행</option>
+              <option value="신한은행">신한은행</option>
+              <option value="우리은행">우리은행</option>
+              <option value="하나은행">하나은행</option>
+              <option value="NH농협은행">NH농협은행</option>
+              <option value="IBK기업은행">IBK기업은행</option>
+              <option value="우체국">우체국</option>
+              <option value="케이뱅크">케이뱅크</option>
+              <option value="SC제일은행">SC제일은행</option>
+              <option value="부산은행">부산은행</option>
+              <option value="대구은행">대구은행</option>
+              <option value="광주은행">광주은행</option>
+              <option value="전북은행">전북은행</option>
+              <option value="경남은행">경남은행</option>
+              <option value="수협은행">수협은행</option>
+              <option value="__custom">직접 입력</option>
+            </select>
+            <input class="inq-input" id="senderBankInput" type="text" maxlength="20" placeholder="은행 이름 직접 입력" aria-label="은행 이름 직접 입력" hidden>
+            <p class="pay-err" id="errSenderBank" hidden></p>
+            <p class="pay-err" id="errSenderBankInput" hidden></p>
+          </div>
+          <div class="pay-field">
+            <label for="senderAccount">계좌번호 <span class="req">필수</span></label>
+            <input class="inq-input" id="senderAccount" type="text" inputmode="numeric" maxlength="30" placeholder="'-' 빼고 숫자만 입력">
+            <p class="pay-err" id="errSenderAccount" hidden></p>
+          </div>
+        </div>
+        <p class="pay-note" id="senderAcctNote">입금 확인 및 오배송·오류 환불용으로만 사용되며, 배송완료 7일 후 서버에서 자동 삭제돼요.</p>
+      </section>
+
+      <!-- ── 3. 포인트 사용 (1P = 1원) ── -->
+      <section class="pay-sec" id="pointSec" aria-labelledby="pointSecTitle">
+        <div class="pay-sec-head">
+          <span class="pay-sec-step" aria-hidden="true">3</span>
+          <h3 class="pay-sec-title" id="pointSecTitle">포인트 사용 <span class="pay-sec-sub">1P = 1원</span></h3>
+        </div>
+        <div class="point-box">
+          <div class="point-bal" id="payPointBalanceRow">보유 포인트: <strong id="payPointBalance">0 P</strong> <span class="pb-unit">(1P = 1원)</span></div>
+          <div class="point-use-row" id="pointUseRow" hidden>
+            <input class="inq-input point-input" id="usePointsInput" type="number" inputmode="numeric" min="0" step="1" value="0" aria-label="사용할 포인트 (1P = 1원)">
+            <span class="point-txt">P 사용</span>
+            <button class="ghost-btn point-all-btn" id="useAllPointsBtn" type="button">전액 사용</button>
+          </div>
+          <p class="point-guest-note" id="pointGuestNote">로그인한 회원만 보유 포인트를 사용할 수 있어요. (1P = 1원)</p>
+          <p class="pay-err" id="errUsePoints" hidden></p>
+        </div>
+      </section>
+
+      <!-- ── 4. 결제 금액 (영수증) ── -->
+      <section class="receipt" id="receiptSec" aria-label="결제 금액 요약">
+        <div class="rc-row"><span>상품 합계</span><span id="rcSubtotal">0원</span></div>
+        <div class="rc-row"><span>배송비 <span class="rc-sub">(3만원↑ 무료)</span></span><span id="rcShipping">0원</span></div>
+        <div class="rc-row discount"><span>포인트 할인</span><span id="rcPointDiscount">-0원</span></div>
+        <div class="rc-row total"><span>최종 입금할 금액</span><span id="rcFinal">0원</span></div>
+      </section>
+
+      <div class="pay-title pay-title-sub">결제 방법을 선택해 주세요</div>
 
       <a class="pay-opt" href="https://www.instagram.com/brand._mac/" target="_blank" rel="noopener noreferrer">
         <span class="pay-ico" aria-hidden="true">
@@ -2844,11 +3160,11 @@
           <strong id="bankAmount">0원</strong>
         </div>
         <div class="bank-guide" id="bankGuide">
-          <strong>입금자명 꼭 확인해 주세요</strong>
-          <p>입금자명에 로그인한 계정 이름을 꼭 적어서 보내 주세요. 입금 확인 후 관리자가 직접 주문 확인을 눌러 드립니다.</p>
-          <p class="bank-guide-example" id="bankHolderHint">로그인 후 표시되는 계정 이름으로 입금해 주세요.</p>
+          <strong>입금자명(메시지)에 주문 코드를 꼭 적어 주세요</strong>
+          <p>입금하실 때 <strong>입금자명(메시지)란에 맨 아래에서 발급받은 주문 코드(M323-XXXXXX)를 꼭 붙여넣어</strong> 보내주셔야 원활하게 배송이 가능해요!</p>
+          <p class="bank-guide-example" id="bankHolderHint">입금자명(메시지)란에 발급받은 주문 코드(M323-XXXXXX)를 적어 주세요.</p>
         </div>
-        <p class="bank-note">입금 후 인스타 DM으로 성함/배송 정보 남겨 주세요.</p>
+        <p class="bank-note">입금 확인 후 관리자가 주문 코드로 배송 정보를 확인해 순서대로 보내 드려요.</p>
       </div>
 
       <div class="order-save-box" id="orderSaveBox">
@@ -2861,6 +3177,12 @@
         <button class="order-save-btn" id="orderSaveBtn" type="button">이 주문 기록하기 (주문내역에 저장)</button>
         <div class="order-saved-note" id="orderSavedNote" role="status"></div>
       </div>
+
+      <!-- ── 5. 필수 항목 안내(빨간 글씨) + 주문코드 생성하기 ── -->
+      <div class="pay-missing" id="payMissing" role="alert" hidden></div>
+      <button class="order-code-btn" id="orderCodeBtn" type="button">주문코드 생성하기</button>
+      <p class="pay-err" id="orderCodeError" role="alert" hidden></p>
+      <div class="order-code-result" id="orderCodeResult" role="status" aria-live="polite" hidden></div>
     </div>
 
     <textarea class="order-box" id="orderPreview" rows="4" readonly style="display:none"></textarea>
@@ -3965,11 +4287,21 @@
     updateRefundWarnings();
   }
 
+  let pointDiscount = 0;
+  function setPointDiscount(n) {
+    const v = Math.max(0, Math.floor(Number(n) || 0));
+    if (v === pointDiscount) return;
+    pointDiscount = v;
+    updateBankAmount();
+  }
+  function getPointDiscount() { return pointDiscount; }
+
   function updateBankAmount() {
     const items = getCartItems();
     const sub = items.reduce((s, it) => s + it.price * it.qty, 0);
     const ship = sub >= 30000 || sub === 0 ? 0 : 3000;
-    bankAmount.textContent = fmt(sub + ship);
+    const use = Math.min(pointDiscount, sub + ship);
+    bankAmount.textContent = fmt(Math.max(0, sub + ship - use));
   }
 
   function closeCart() {
@@ -3986,12 +4318,14 @@
   function buildOrderText(items) {
     const sub = items.reduce((s, it) => s + it.price * it.qty, 0);
     const ship = sub >= 30000 || sub === 0 ? 0 : 3000;
+    const use = Math.min(pointDiscount, sub + ship);
     const holder = bankHolderName();
     const lines = [
       "[M323. 주문서]",
       ...items.map(it => `- ${it.name} (${it.color}) × ${it.qty}개 = ${fmt(it.price * it.qty)}`),
       `배송비: ${ship === 0 ? "무료" : fmt(ship)}`,
-      `총 결제예상: ${fmt(sub + ship)}`,
+      ...(use > 0 ? [`포인트 할인: -${fmt(use)}`] : []),
+      `총 결제예상: ${fmt(Math.max(0, sub + ship - use))}`,
       holder ? `계좌이체 시 입금자명: ${holder} (로그인 계정 이름)` : "계좌이체 시 입금자명에 로그인 계정 이름을 적어 주세요.",
       "받으실 분 / 주소 / 연락처:"
     ];
@@ -4374,7 +4708,7 @@
   function getStock() { return { sold: stockState.sold, limit: stockState.limit }; }
 
   // Expose store helpers for the Firebase (auth/orders) module below
-  window.MacStore = { getCartItems, fmt, buildOrderText, refreshOrderText, showToast, revealInSheet, hideLaunchGate, enterStoreGate, setStock, getStock };
+  window.MacStore = { getCartItems, fmt, buildOrderText, refreshOrderText, showToast, revealInSheet, hideLaunchGate, enterStoreGate, setStock, getStock, setPointDiscount, getPointDiscount };
 })();
 </script>
 
@@ -4389,7 +4723,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {
   getFirestore, collection, addDoc, doc, updateDoc, deleteDoc, getDocs, query, where, serverTimestamp,
-  getDoc, setDoc, increment
+  getDoc, setDoc, increment, Timestamp
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -4446,6 +4780,30 @@ let selectedMethod = "";
 let savedSignature = "";
 let saving = false;
 
+/* ── 3단계: 포인트 · 전문 결제창 · 주문코드 상태/상수 (모듈 평가 중에도 안전하게 맨 위 선언) ── */
+const SHIP_GENERAL = "일반 편의점 택배";
+const SHIP_HALF = "반값택배";
+const ORDER_CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // 혼동 문자 0·O·1·I 제외
+const ORDER_CODE_RE = /^M323-[A-HJ-NP-Z2-9]{6}$/;
+const ORDER_CODE_STATUS = { WAIT: "입금대기", SHIPPING: "배송중", DONE: "배송완료" };
+const ORDER_CODE_STATUS_CLASS = { "입금대기": "st-wait", "배송중": "st-shipped", "배송완료": "st-done" };
+const STORE_BANK_LABEL = "토스뱅크 1908-1365-9358";
+let myPoints = 0;
+let myPointsStatus = "none";      // none | ok | pending | error
+let checkoutShip = "";            // "" | "general" | "half"
+let checkoutCarrier = "";         // "" | "CU" | "GS25"
+let payValidationShown = false;
+let orderCodeBusy = false;
+let lastOrderCode = "";
+let storeGeo = null;
+let adminOrderCodes = [];
+let adminOrderCodesOk = true;
+let adminOrderCodesStatus = "idle";   // idle | ok | pending | error
+let adminOrderCodeQuery = "";
+let orderCodesPurgeNote = "";
+let orderCodeLookupToken = 0;
+let adminMemberQuery = "";
+
 function esc(s) {
   return String(s == null ? "" : s)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -4495,8 +4853,8 @@ function updateBankGuide() {
   if (!hint) return;
   const nm = accountDisplayName(currentUser);
   hint.textContent = nm
-    ? ("입금자명 예시: " + nm)
-    : "로그인 후 표시되는 계정 이름으로 입금해 주세요.";
+    ? ("입금자명(메시지) 예시: M323-XXXXXX (주문 코드) · 주문자 " + nm)
+    : "입금자명(메시지)란에 발급받은 주문 코드(M323-XXXXXX)를 적어 주세요.";
 }
 
 /* ── Auth UI ── */
@@ -4632,6 +4990,7 @@ function renderAuthUI(user) {
   }
   updateNavForView();
   updateBankGuide();
+  loadMyPoints();
   if (store.refreshOrderText) store.refreshOrderText();
   syncMessagesForAuth();
   if (inquiryBackdrop.classList.contains("open")) syncInquiryModal();
@@ -5164,11 +5523,12 @@ function trackingHtml(o) {
     '</div>';
 }
 function renderOrders(list) {
+  const ptsLine = myPointsLineHtml();
   if (!list.length) {
-    ordersBody.innerHTML = '<p class="empty-note">아직 주문내역이 없어요.<br>장바구니에서 결제 방법을 고른 뒤 <strong>이 주문 기록하기</strong>를 눌러 보세요.</p>';
+    ordersBody.innerHTML = ptsLine + '<p class="empty-note">아직 주문내역이 없어요.<br>장바구니에서 결제 방법을 고른 뒤 <strong>이 주문 기록하기</strong>를 눌러 보세요.</p>';
     return;
   }
-  ordersBody.innerHTML = '<div class="orders-list">' + list.map(o =>
+  ordersBody.innerHTML = ptsLine + '<div class="orders-list">' + list.map(o =>
     '<article class="order-card">' +
       '<div class="oc-top"><div><span class="oc-no">' + esc(o.orderNo || o.id) + '</span><span class="oc-date">' + esc(fmtDate(o.createdAt)) + '</span></div>' + badgeHtml(o.status) + '</div>' +
       itemsHtml(o) + totalsHtml(o) +
@@ -5185,6 +5545,7 @@ async function openOrders() {
     const snap = await getDocs(query(collection(db, "orders"), where("uid", "==", currentUser.uid)));
     const list = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
     list.sort((a, b) => toMs(b.createdAt) - toMs(a.createdAt));
+    await loadMyPoints();
     renderOrders(list);
   } catch (err) {
     console.error("[M323.] 주문내역 불러오기 실패", err);
@@ -5220,7 +5581,8 @@ function fmtKst(ts) {
 /* ── 회원 기록 (Firestore: users/{uid}, 관리자 페이지에서만 읽기) ──
    - Google 로그인과 이메일·비밀번호 가입 회원을 모두 기록합니다(관리자 계정은 저장·집계하지 않음).
    - 저장 필드: uid, email, displayName(닉네임), role("member"), provider("google"|"password"),
-     emailVerified(boolean), firstLoginAt, lastLoginAt 뿐.
+     emailVerified(boolean), firstLoginAt, lastLoginAt, points(초기 0 고정) 뿐.
+     · points는 관리자만 바꿀 수 있음(보안 규칙). 고객은 본인 문서만 읽기 가능.
      비밀번호·전화번호·프로필 사진 URL 등은 저장하지 않음(비밀번호는 Firebase Auth에만 암호화 저장).
    - 보안 규칙상 읽기·목록은 관리자만 가능하므로, 회원 본인은 읽지 않고 쓰기만 합니다.
    - users 규칙이 아직 게시되지 않았으면(permission-denied) 조용히 보류 상태로 둡니다(콘솔 에러 없음). */
@@ -5261,7 +5623,8 @@ function registerMemberIfNeeded(user, opts) {
           provider: provider,
           emailVerified: verified,
           firstLoginAt: serverTimestamp(),
-          lastLoginAt: serverTimestamp()
+          lastLoginAt: serverTimestamp(),
+          points: 0
         });
         memberRegisterStatus = "ok";
       } catch (err2) {
@@ -5292,15 +5655,25 @@ function adminMemberCounts() {
   return { total: adminMembers.length, google: google, password: password, pwdVerified: pwdVerified, pwdPending: pwdPending };
 }
 
+function memberMatchesQuery(m, qNorm) {
+  if (!qNorm) return true;
+  const hay = String((m && m.displayName) || "") + " " + String((m && m.email) || "");
+  return String(hay).toUpperCase().replace(/[^0-9A-Z가-힣]/g, "").indexOf(qNorm) >= 0;
+}
+
 function renderAdminMembersPanel() {
   const body = $("adminMembersBody");
   const sum = $("memberSummary");
   const filter = $("memberFilter");
+  const searchRow = $("memberSearchRow");
+  const searchInput = $("memberSearchInput");
+  const clearBtn = $("memberSearchClear");
   if (!body) return;
   if (filter) filter.hidden = true;
+  if (searchRow) searchRow.hidden = true;
   if (adminMembersStatus === "pending") {
     if (sum) sum.textContent = "전체 회원수 (관리자 제외) · 규칙 게시 대기";
-    body.innerHTML = '<p class="empty-note"><strong>규칙 게시 대기</strong><br>Firestore 보안 규칙에 users/{uid} 규칙(본인만 쓰기 · 관리자만 읽기)을 게시하면 그때부터 전체 회원수와 구글/일반 가입 회원 목록·인증 상태가 표시돼요.<br>가입·로그인한 회원은 규칙 게시 후 다음 로그인 때 등록되고, 관리자 계정은 세지 않아요.</p>';
+    body.innerHTML = '<p class="empty-note"><strong>규칙 게시 대기</strong><br>Firestore 보안 규칙에 users/{uid} 규칙(본인만 쓰기 · 본인/관리자만 읽기 · 관리자만 points 변경)을 게시하면 그때부터 전체 회원수와 구글/일반 가입 회원 목록·인증 상태·포인트가 표시돼요.<br>가입·로그인한 회원은 규칙 게시 후 다음 로그인 때 등록되고, 관리자 계정은 세지 않아요.</p>';
     return;
   }
   if (!adminMembersOk) {
@@ -5321,21 +5694,30 @@ function renderAdminMembersPanel() {
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
   }
+  if (searchRow) searchRow.hidden = false;
+  if (searchInput && searchInput.value !== adminMemberQuery) searchInput.value = adminMemberQuery;
+  if (clearBtn) clearBtn.hidden = !adminMemberQuery;
+
   const filterLabel = adminMemberFilter === "google" ? "구글" : (adminMemberFilter === "password" ? "일반" : "");
   let list = adminMembers;
-  if (adminMemberFilter === "google") list = adminMembers.filter(function (m) { return memberProviderOf(m) === "google"; });
-  else if (adminMemberFilter === "password") list = adminMembers.filter(function (m) { return memberProviderOf(m) === "password"; });
+  if (adminMemberFilter === "google") list = list.filter(function (m) { return memberProviderOf(m) === "google"; });
+  else if (adminMemberFilter === "password") list = list.filter(function (m) { return memberProviderOf(m) === "password"; });
+  const qNorm = String(adminMemberQuery || "").trim().toUpperCase().replace(/[^0-9A-Z가-힣]/g, "");
+  if (qNorm) list = list.filter(function (m) { return memberMatchesQuery(m, qNorm); });
 
   if (sum) {
     let s = "전체 회원수 (관리자 제외) " + c.total + "명 (구글 " + c.google + " · 일반 " + c.password + ")";
     if (c.pwdPending > 0) s += " · 일반 인증 대기 " + c.pwdPending + "명";
     if (filterLabel) s += " · " + filterLabel + " " + list.length + "명 보기 중";
+    if (adminMemberQuery) s += " · 검색 ‘" + adminMemberQuery + "’ " + list.length + "명";
     sum.textContent = s + " · 최근 로그인순";
   }
   if (!list.length) {
-    const emptyTxt = adminMemberFilter === "google"
-      ? "아직 구글 가입 회원이 없어요."
-      : (adminMemberFilter === "password" ? "아직 일반 가입 회원이 없어요." : "아직 가입한 회원이 없어요. (관리자 계정은 세지 않아요)");
+    const emptyTxt = adminMemberQuery
+      ? ("‘" + esc(adminMemberQuery) + "’ 검색 결과가 없어요. 다른 이름·닉네임·이메일로 검색해 보세요.")
+      : (adminMemberFilter === "google"
+        ? "아직 구글 가입 회원이 없어요."
+        : (adminMemberFilter === "password" ? "아직 일반 가입 회원이 없어요." : "아직 가입한 회원이 없어요. (관리자 계정은 세지 않아요)"));
     body.innerHTML = '<p class="empty-note">' + emptyTxt + '</p>';
     return;
   }
@@ -5346,12 +5728,21 @@ function renderAdminMembersPanel() {
     const provTxt = prov === "password" ? "이메일" : "Google";
     const verified = memberVerifiedOf(m);
     const verifyBadge = verified ? '<span class="status-badge st-done">인증됨</span>' : '<span class="status-badge st-wait">인증 대기</span>';
+    const ptsRaw = Math.floor(Number(m.points));
+    const pts = (isFinite(ptsRaw) && ptsRaw > 0) ? ptsRaw : 0;
     return '<article class="order-card member-card" data-member-uid="' + esc(m.id) + '" data-provider="' + prov + '" data-verified="' + (verified ? "true" : "false") + '">' +
       '<div class="oc-top"><div><span class="oc-no">' + esc(name) + '</span><span class="oc-date">최근 로그인 ' + esc(fmtKst(m.lastLoginAt)) + '</span></div>' +
       '<div class="member-badges"><span class="provider-badge ' + (prov === "password" ? "p-password" : "p-google") + '">' + provTxt + '</span>' + verifyBadge + '</div></div>' +
       '<div class="oc-meta">가입 계정(이메일): <strong class="member-email">' + esc(email) + '</strong></div>' +
       '<div class="oc-meta">가입 방식: ' + provTxt + ' · 이메일 인증: ' + (verified ? "인증됨" : "인증 대기") + '</div>' +
       '<div class="oc-meta">최초 로그인: ' + esc(fmtKst(m.firstLoginAt)) + ' · 최근 로그인: ' + esc(fmtKst(m.lastLoginAt)) + '</div>' +
+      '<div class="member-points-row"><span class="mp-label">포인트</span><strong class="mp-bal" data-role="member-points">' + pts + ' P</strong><span class="mp-unit">(1P = 1원)</span></div>' +
+      '<div class="member-point-ctl">' +
+        '<input class="point-grant-input" type="number" inputmode="numeric" min="0" step="1" placeholder="포인트" data-role="point-amount" aria-label="' + esc(name) + ' 님에게 지급하거나 차감할 포인트">' +
+        '<input class="point-reason-input" type="text" maxlength="40" placeholder="사유 (선택)" data-role="point-reason" aria-label="포인트 지급/차감 사유 (선택)">' +
+        '<button class="admin-save mp-btn" type="button" data-role="point-add">+ 지급</button>' +
+        '<button class="ghost-btn mp-btn danger-btn" type="button" data-role="point-sub">- 차감</button>' +
+      '</div>' +
       '</article>';
   }).join("") + '</div>';
 }
@@ -5575,6 +5966,8 @@ async function loadAdminData(showLoading, force) {
     if (adminMessagesBody) adminMessagesBody.innerHTML = '<p class="empty-note">보낸 메시지를 불러오는 중…</p>';
     const membersBodyEl = $("adminMembersBody");
     if (membersBodyEl) membersBodyEl.innerHTML = '<p class="empty-note">가입 회원을 불러오는 중…</p>';
+    const ocBodyEl = $("adminOrderCodesBody");
+    if (ocBodyEl) ocBodyEl.innerHTML = '<p class="empty-note">주문코드를 불러오는 중…</p>';
   }
   const results = await Promise.allSettled([
     getDocs(collection(db, "orders")),
@@ -5582,7 +5975,8 @@ async function loadAdminData(showLoading, force) {
     getDoc(doc(db, "public", "stock")),
     getDocs(collection(db, ANALYTICS_COL)),
     getDocs(collection(db, "admin_messages")),
-    getDocs(collection(db, "users"))
+    getDocs(collection(db, "users")),
+    getDocs(collection(db, "order_codes"))
   ]);
   if (results[0].status === "fulfilled") {
     adminOrdersOk = true;
@@ -5639,6 +6033,21 @@ async function loadAdminData(showLoading, force) {
     // users 규칙 미게시(permission-denied)는 콘솔 에러 없이 조용히 "규칙 게시 대기"로 둡니다.
     if (adminMembersStatus === "error") console.warn("[M323.] 가입 회원 불러오기 보류", mErr && mErr.code);
   }
+  if (results[6] && results[6].status === "fulfilled") {
+    adminOrderCodesOk = true;
+    adminOrderCodesStatus = "ok";
+    adminOrderCodes = results[6].value.docs.map(d => Object.assign({ id: d.id }, d.data()));
+    adminOrderCodes.sort((a, b) => toMs(b.createdAt) - toMs(a.createdAt));
+    // 배송완료 +7일이 지난 주문코드는 관리자 페이지를 열거나 새로고침할 때 서버에서 자동 영구 삭제(Spark 무료 요금제 호환)
+    await purgeExpiredOrderCodes();
+  } else if (results[6]) {
+    const ocErr = results[6].reason;
+    adminOrderCodesOk = false;
+    adminOrderCodes = [];
+    adminOrderCodesStatus = (ocErr && ocErr.code === "permission-denied") ? "pending" : "error";
+    // order_codes 규칙 미게시(permission-denied)는 콘솔 에러 없이 조용히 "규칙 게시 대기"로 둡니다.
+    if (adminOrderCodesStatus === "error") console.warn("[M323.] 주문코드 불러오기 보류", ocErr && ocErr.code);
+  }
   adminLoading = false;
   adminRefreshBtn.disabled = false;
   adminRefreshBtn.textContent = "새로고침";
@@ -5650,6 +6059,7 @@ async function loadAdminData(showLoading, force) {
     renderAdminInquiriesPanel();
     renderAdminMessagesPanel();
     renderAdminMembersPanel();
+    renderAdminOrderCodesPanel();
     lastAdminSig = sig;
     adminPanelsReady = true;
   }
@@ -5668,8 +6078,11 @@ function switchAdminTab(tab) {
   if (adminMessagesPanel) adminMessagesPanel.hidden = tab !== "messages";
   const membersPanel = $("adminMembersPanel");
   if (membersPanel) membersPanel.hidden = tab !== "members";
+  const orderCodesPanel = $("adminOrderCodesPanel");
+  if (orderCodesPanel) orderCodesPanel.hidden = tab !== "ordercodes";
   if (tab === "messages") renderAdminMessagesPanel();
   if (tab === "members") renderAdminMembersPanel();
+  if (tab === "ordercodes") renderAdminOrderCodesPanel();
 }
 Array.from(document.querySelectorAll(".atab")).forEach(t => t.addEventListener("click", () => switchAdminTab(t.dataset.atab)));
 const memberFilterEl = $("memberFilter");
@@ -6470,7 +6883,12 @@ function briefingFacts() {
     membersPassword: mc.password,
     membersPasswordVerified: mc.pwdVerified,
     membersPasswordPending: mc.pwdPending,
-    membersLatest: adminMembers.length ? adminMembers[0] : null
+    membersLatest: adminMembers.length ? adminMembers[0] : null,
+    orderCodesStatus: adminOrderCodesStatus,
+    orderCodesTotal: adminOrderCodes.length,
+    orderCodesWait: adminOrderCodes.filter(function (oc) { return orderCodeStatusOf(oc) === ORDER_CODE_STATUS.WAIT; }).length,
+    orderCodesShipping: adminOrderCodes.filter(function (oc) { return orderCodeStatusOf(oc) === ORDER_CODE_STATUS.SHIPPING; }).length,
+    orderCodesDone: adminOrderCodes.filter(function (oc) { return orderCodeStatusOf(oc) === ORDER_CODE_STATUS.DONE; }).length
   };
 }
 
@@ -6569,8 +6987,9 @@ function aiFactsText(f) {
     seg.push("주문 데이터 불러오기 실패");
   }
   if (f.inqOk) seg.push("문의 " + f.inqTotal + "건 (미답변 " + f.unanswered + ")");
-  if (f.msgOk && f.msgTotal > 0) seg.push("보낸 고객 메시지 " + f.msgTotal + "건 (안 읽음 " + f.msgUnread + ")");
   else seg.push("문의 데이터 불러오기 실패");
+  if (f.msgOk && f.msgTotal > 0) seg.push("보낸 고객 메시지 " + f.msgTotal + "건 (안 읽음 " + f.msgUnread + ")");
+  else if (!f.msgOk) seg.push("고객 메시지 불러오기 실패");
   if (f.visitOk) seg.push("방문 오늘 " + f.todayVisits + "명 · 어제 " + f.yesterdayVisits + "명 · 최근 7일 " + f.weekVisits + "명");
   else if (visitState.readStatus === "pending") seg.push("방문 집계 규칙 게시 대기");
   else if (visitState.readStatus === "error") seg.push("방문수 불러오기 실패");
@@ -6581,6 +7000,9 @@ function aiFactsText(f) {
   }
   else if (f.membersStatus === "pending") seg.push("회원 규칙 게시 대기");
   else if (f.membersStatus === "error") seg.push("회원 불러오기 실패");
+  if (f.orderCodesStatus === "ok") seg.push("주문코드 " + f.orderCodesTotal + "건 (입금대기 " + f.orderCodesWait + " · 배송중 " + f.orderCodesShipping + " · 배송완료 " + f.orderCodesDone + ")");
+  else if (f.orderCodesStatus === "pending") seg.push("주문코드 규칙 게시 대기");
+  else if (f.orderCodesStatus === "error") seg.push("주문코드 불러오기 실패");
   seg.push("M323. Bit 한정 판매 " + f.sold + "/10" + (f.stockOk ? "" : " (규칙 게시 대기)"));
   return seg.join(" · ");
 }
@@ -6751,7 +7173,9 @@ function adminDataSig() {
     visitState.readStatus,
     visitState.counts,
     adminMembersStatus,
-    adminMembers.map(function (m) { return [m.id, m.email || "", m.displayName || "", toMs(m.firstLoginAt), toMs(m.lastLoginAt), m.role || "", m.provider || "", (typeof m.emailVerified === "boolean" ? (m.emailVerified ? 1 : 0) : "-")]; })
+    adminMembers.map(function (m) { return [m.id, m.email || "", m.displayName || "", toMs(m.firstLoginAt), toMs(m.lastLoginAt), m.role || "", m.provider || "", (typeof m.emailVerified === "boolean" ? (m.emailVerified ? 1 : 0) : "-"), Math.floor(Number(m.points) || 0)]; }),
+    adminOrderCodesStatus,
+    adminOrderCodes.map(function (oc) { return [orderCodeKey(oc), oc.status || "", toMs(oc.createdAt), toMs(oc.deleteAfter), Number(oc.usedPoints) || 0, oc.pointsDeducted ? 1 : 0]; })
   ]);
 }
 function afterAdminChange() {
@@ -6763,7 +7187,7 @@ function afterAdminChange() {
 function adminFieldFocused() {
   const ae = document.activeElement;
   if (!ae || !ae.closest) return false;
-  return !!(ae.closest("#adminOrdersBody") || ae.closest("#adminInquiriesBody") || ae.closest("#adminStockCard") || ae.closest("#msgComposeCard") || ae.closest("#msgSendBackdrop"));
+  return !!(ae.closest("#adminOrdersBody") || ae.closest("#adminInquiriesBody") || ae.closest("#adminStockCard") || ae.closest("#msgComposeCard") || ae.closest("#msgSendBackdrop") || ae.closest("#adminMembersPanel") || ae.closest("#adminOrderCodesPanel"));
 }
 function pollAdminData(force) {
   if (!adminPollEnabled) return;
@@ -7418,18 +7842,827 @@ if (msgInboxBody) msgInboxBody.addEventListener("click", async function (e) {
 renderAdminMessagesPanel();
 updateMessageIndicators();
 
-/* ── 운송장 번호 복사 ── */
+/* ══════════ 3단계 A: 포인트 · 전문 결제창(배송 방식 · 보내는 계좌 · 포인트 · 주문코드) ══════════
+   - 주문코드 = order_codes/{code} (M323-XXXXXX · 혼동 문자 0·O·1·I 제외)
+   - 고객은 주문코드 문서에 usedPoints만 기록하고, 실제 포인트 차감은 관리자가 '입금 확인'을 누를 때
+     관리자 권한으로 users/{uid}.points에서 차감합니다(보안 규칙상 고객은 points 변경 불가).
+   - 규칙 게시 전(permission-denied)에는 콘솔 에러 없이 안내 문구로만 표시합니다. */
+
+function genOrderCode() {
+  const buf = new Uint32Array(6);
+  (window.crypto || window.msCrypto).getRandomValues(buf);
+  let tail = "";
+  for (let i = 0; i < 6; i++) tail += ORDER_CODE_CHARS[buf[i] % ORDER_CODE_CHARS.length];
+  return "M323-" + tail;
+}
+
+function isCustomerUser(u) { return !!u && !isAdmin(u); }
+
+function myPointsLabel() {
+  if (myPointsStatus === "ok") return myPoints + " P";
+  if (myPointsStatus === "pending") return "– P (규칙 게시 후 표시)";
+  if (myPointsStatus === "error") return "– P (불러오기 실패)";
+  return "… P";
+}
+
+function myPointsLineHtml() {
+  if (!isCustomerUser(currentUser)) return "";
+  return '<div class="oc-points-line">' + esc(accountDisplayName(currentUser) || "회원") + ' 님 · 보유 포인트: <strong>' + esc(myPointsLabel()) + '</strong> (1P = 1원)</div>';
+}
+
+function renderMyPoints() {
+  const cust = isCustomerUser(currentUser);
+  const chip = $("myPointChip"), chipVal = $("myPointChipVal");
+  if (chip) chip.hidden = !cust;
+  if (chipVal) chipVal.textContent = cust ? myPointsLabel() : "0 P";
+  const bal = $("payPointBalance");
+  if (bal) bal.textContent = cust ? myPointsLabel() : "0 P";
+  const useRow = $("pointUseRow"), guestNote = $("pointGuestNote");
+  if (useRow) useRow.hidden = !cust;
+  if (guestNote) {
+    guestNote.hidden = cust;
+    guestNote.textContent = isAdmin(currentUser)
+      ? "관리자 계정은 포인트를 사용하지 않아요. (고객 회원만 사용 가능 · 1P = 1원)"
+      : "로그인한 회원만 보유 포인트를 사용할 수 있어요. (1P = 1원)";
+  }
+  const canUse = cust && myPointsStatus === "ok";
+  const inp = $("usePointsInput");
+  if (inp) { inp.disabled = !canUse; if (!canUse) inp.value = "0"; }
+  const allBtn = $("useAllPointsBtn");
+  if (allBtn) allBtn.disabled = !canUse;
+  renderCheckoutReceipt();
+}
+
+async function loadMyPoints() {
+  if (!isCustomerUser(currentUser)) {
+    myPoints = 0; myPointsStatus = "none";
+    renderMyPoints();
+    return;
+  }
+  if (!db) { myPoints = 0; myPointsStatus = "error"; renderMyPoints(); return; }
+  const uid = currentUser.uid;
+  try {
+    const snap = await getDoc(doc(db, "users", uid));
+    if (!currentUser || currentUser.uid !== uid) return;
+    const data = (snap && typeof snap.exists === "function" && snap.exists()) ? (snap.data() || {}) : {};
+    const pts = Math.floor(Number(data.points));
+    myPoints = (isFinite(pts) && pts > 0) ? pts : 0;
+    myPointsStatus = "ok";
+  } catch (err) {
+    if (!currentUser || currentUser.uid !== uid) return;
+    myPoints = 0;
+    myPointsStatus = (err && err.code === "permission-denied") ? "pending" : "error";
+    if (myPointsStatus === "error") console.warn("[M323.] 포인트 불러오기 보류", err && err.code);
+  }
+  renderMyPoints();
+}
+
+function checkoutBase() {
+  const raw = (store.getCartItems ? store.getCartItems() : []) || [];
+  const items = raw.map(function (it) { return { id: it.id, name: it.name, color: it.color, price: Number(it.price) || 0, qty: Number(it.qty) || 0 }; });
+  const subtotal = items.reduce(function (s, it) { return s + it.price * it.qty; }, 0);
+  const shipping = (subtotal === 0 || subtotal >= 30000) ? 0 : 3000;
+  return { items: items, subtotal: subtotal, shipping: shipping, payable: subtotal + shipping };
+}
+
+function pointUsableFor(payable) {
+  if (!isCustomerUser(currentUser) || myPointsStatus !== "ok") return 0;
+  return Math.max(0, Math.min(Math.floor(myPoints), Math.floor(payable)));
+}
+
+function readUsedPoints(payable) {
+  const inp = $("usePointsInput");
+  const errEl = $("errUsePoints");
+  if (!inp) return 0;
+  if (inp.disabled) { inp.value = "0"; if (errEl) { errEl.hidden = true; errEl.textContent = ""; } return 0; }
+  const digits = String(inp.value || "").replace(/[^0-9]/g, "");
+  let v = digits ? parseInt(digits, 10) : 0;
+  if (!isFinite(v) || v < 0) v = 0;
+  const max = pointUsableFor(payable);
+  if (v > max) {
+    v = max;
+    try { inp.value = String(v); } catch (e) {}
+    if (errEl) {
+      errEl.textContent = max === 0
+        ? "지금은 사용할 수 있는 포인트가 없어요."
+        : ("보유 포인트·결제 금액 한도 안에서 최대 " + max + " P까지 사용할 수 있어요. (자동으로 조정했어요)");
+      errEl.hidden = false;
+    }
+  } else if (errEl) { errEl.hidden = true; errEl.textContent = ""; }
+  return v;
+}
+
+function renderCheckoutReceipt() {
+  const base = checkoutBase();
+  const used = readUsedPoints(base.payable);
+  const final = Math.max(0, base.payable - used);
+  const setText = function (id, t) { const el = $(id); if (el) el.textContent = t; };
+  setText("rcSubtotal", fmtWon(base.subtotal));
+  setText("rcShipping", base.shipping === 0 ? "무료" : fmtWon(base.shipping));
+  setText("rcPointDiscount", "-" + fmtWon(used));
+  setText("rcFinal", fmtWon(final));
+  if (store.setPointDiscount) store.setPointDiscount(used);
+  return { base: base, used: used, final: final };
+}
+
+function readShipValues() {
+  const v = function (id) { const el = $(id); return el ? String(el.value || "").trim() : ""; };
+  return {
+    general: { name: v("shipName"), phone: v("shipPhone"), addr: v("shipAddr"), addrDetail: v("shipAddrDetail") },
+    half: { store: v("halfStore"), name: v("halfName"), phone: v("halfPhone") },
+    bankSel: v("senderBank"), bankCustom: v("senderBankInput"), account: v("senderAccount")
+  };
+}
+function phoneDigits(p) { return String(p || "").replace(/[^0-9]/g, ""); }
+function phoneOk(p) { const d = phoneDigits(p); return d.length >= 9 && d.length <= 11; }
+function accountNoOk(a) { const d = String(a || "").replace(/[^0-9]/g, ""); return d.length >= 8 && d.length <= 20; }
+function senderBankName(v) { return v.bankSel === "__custom" ? v.bankCustom : v.bankSel; }
+
+function collectCheckoutErrors() {
+  const errs = [];
+  const add = function (errId, inputId, msg) { errs.push({ errId: errId, inputId: inputId, msg: msg }); };
+  const v = readShipValues();
+  if (!currentUser) add("errAuth", "", "로그인 — 주문코드를 만들려면 로그인/가입이 필요해요");
+  else if (isCustomerUser(currentUser) && currentUser.emailVerified === false) add("errVerify", "", "이메일 인증 — 인증을 마친 뒤 주문코드를 만들 수 있어요");
+  if (!checkoutShip) add("errShipMethod", "", "배송 방식 — 일반 편의점 택배 / 반값택배 중 하나를 선택해 주세요");
+  else if (checkoutShip === "half") {
+    if (!checkoutCarrier) add("errHalfCarrier", "", "반값택배 택배사 — CU / GS25 중 하나를 선택해 주세요");
+    if (!v.half.store) add("errHalfStore", "halfStore", "편의점 점포명/지점을 입력해 주세요");
+    if (!v.half.name) add("errHalfName", "halfName", "수령인 이름을 입력해 주세요");
+    if (!v.half.phone) add("errHalfPhone", "halfPhone", "전화번호를 입력해 주세요");
+    else if (!phoneOk(v.half.phone)) add("errHalfPhone", "halfPhone", "전화번호가 올바르지 않아요 — 숫자 9~11자리로 입력해 주세요");
+  } else if (checkoutShip === "general") {
+    if (!v.general.name) add("errShipName", "shipName", "수령인 이름을 입력해 주세요");
+    if (!v.general.phone) add("errShipPhone", "shipPhone", "전화번호를 입력해 주세요");
+    else if (!phoneOk(v.general.phone)) add("errShipPhone", "shipPhone", "전화번호가 올바르지 않아요 — 숫자 9~11자리로 입력해 주세요");
+    if (!v.general.addr) add("errShipAddr", "shipAddr", "받는 주소(기본 주소)를 입력해 주세요");
+  }
+  if (!v.bankSel) add("errSenderBank", "senderBank", "은행을 선택해 주세요");
+  else if (v.bankSel === "__custom" && !v.bankCustom) add("errSenderBankInput", "senderBankInput", "은행 이름을 직접 입력해 주세요");
+  if (!v.account.trim()) add("errSenderAccount", "senderAccount", "보내는 분 계좌번호를 입력해 주세요");
+  else if (!accountNoOk(v.account)) add("errSenderAccount", "senderAccount", "계좌번호가 올바르지 않아요 — 숫자 8~20자리로 입력해 주세요");
+  return errs;
+}
+
+function showCheckoutErrors(errs) {
+  Array.prototype.forEach.call(document.querySelectorAll("#payPanel .pay-err"), function (el) {
+    if (el.id === "errUsePoints" || el.id === "orderCodeError") return;
+    el.hidden = true; el.textContent = "";
+  });
+  errs.forEach(function (e) {
+    const el = $(e.errId);
+    if (el && el.classList.contains("pay-err")) { el.textContent = e.msg; el.hidden = false; }
+  });
+  const box = $("payMissing");
+  if (!box) return;
+  if (!errs.length) { box.hidden = true; box.innerHTML = ""; return; }
+  box.hidden = false;
+  box.innerHTML = '<strong>⚠ 필수 항목 ' + errs.length + '개가 비어 있어 주문코드를 만들 수 없어요</strong><ul>' +
+    errs.map(function (e) { return "<li>" + esc(e.msg) + "</li>"; }).join("") + "</ul>";
+}
+
+function runCheckoutValidation() {
+  const errs = collectCheckoutErrors();
+  showCheckoutErrors(errs);
+  renderCheckoutReceipt();
+  return errs;
+}
+
+function focusCheckoutError(errs) {
+  for (let i = 0; i < errs.length; i++) {
+    const e = errs[i];
+    if (e.inputId) {
+      const inp = $(e.inputId);
+      if (inp) { try { inp.focus({ preventScroll: true }); } catch (x) {} if (store.revealInSheet) store.revealInSheet(inp); return; }
+    }
+  }
+  const box = $("payMissing");
+  if (box && store.revealInSheet) store.revealInSheet(box);
+}
+
+function storeFinderQuery() {
+  if (checkoutCarrier === "CU") return "CU 편의점";
+  if (checkoutCarrier === "GS25") return "GS25 편의점";
+  return "CU GS25 편의점";
+}
+
+function updateStoreFinderLinks() {
+  const enc = encodeURIComponent(storeFinderQuery());
+  const nv = $("sfNaver"), kk = $("sfKakao"), gg = $("sfGoogle");
+  if (nv) nv.href = "https://map.naver.com/p/search/" + enc;
+  if (kk) kk.href = "https://map.kakao.com/?q=" + enc;
+  if (gg) gg.href = storeGeo
+    ? ("https://www.google.com/maps/search/" + enc + "/@" + storeGeo.lat + "," + storeGeo.lng + ",16z")
+    : ("https://www.google.com/maps/search/" + enc);
+  const brand = $("sfBrand");
+  if (brand) brand.textContent = checkoutCarrier ? checkoutCarrier : "CU · GS25";
+  const cu = $("sfCU"), gs = $("sfGS25");
+  if (cu) cu.classList.toggle("sf-dim", checkoutCarrier === "GS25");
+  if (gs) gs.classList.toggle("sf-dim", checkoutCarrier === "CU");
+}
+
+function setShipMethod(m) {
+  checkoutShip = (m === "general" || m === "half") ? m : "";
+  Array.prototype.forEach.call(document.querySelectorAll("#shipMethodCards .ship-card"), function (b) {
+    const on = b.getAttribute("data-ship") === checkoutShip;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-checked", on ? "true" : "false");
+  });
+  const gf = $("shipGeneralFields"), hf = $("shipHalfFields");
+  if (gf) gf.hidden = checkoutShip !== "general";
+  if (hf) hf.hidden = checkoutShip !== "half";
+  if (checkoutShip !== "half") {
+    checkoutCarrier = "";
+    Array.prototype.forEach.call(document.querySelectorAll("#halfCarrierCards .cv-card"), function (b) {
+      b.classList.remove("active"); b.setAttribute("aria-checked", "false");
+    });
+  }
+  updateStoreFinderLinks();
+  if (payValidationShown) runCheckoutValidation();
+}
+
+function setHalfCarrier(c) {
+  checkoutCarrier = (c === "CU" || c === "GS25") ? c : "";
+  Array.prototype.forEach.call(document.querySelectorAll("#halfCarrierCards .cv-card"), function (b) {
+    const on = b.getAttribute("data-carrier") === checkoutCarrier;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-checked", on ? "true" : "false");
+  });
+  updateStoreFinderLinks();
+  if (payValidationShown) runCheckoutValidation();
+}
+
+function locateNearbyStores() {
+  const note = $("sfGeoNote");
+  if (!note) return;
+  note.hidden = false;
+  if (!navigator.geolocation) {
+    note.textContent = "이 브라우저에서는 위치 기능을 사용할 수 없어요. 위 지도 버튼을 누르면 지금 계신 곳 주변으로 검색돼요.";
+    return;
+  }
+  note.textContent = "현재 위치를 확인하는 중…";
+  navigator.geolocation.getCurrentPosition(function (pos) {
+    storeGeo = { lat: Number(pos.coords.latitude).toFixed(5), lng: Number(pos.coords.longitude).toFixed(5) };
+    updateStoreFinderLinks();
+    note.textContent = "📍 현재 위치(위도 " + storeGeo.lat + ", 경도 " + storeGeo.lng + ") 주변으로 찾아볼게요. 구글지도는 내 위치 기준 주변 검색으로 열리고, 네이버지도·카카오맵도 지금 계신 곳 주변으로 열려요.";
+    if (store.revealInSheet) store.revealInSheet(note);
+  }, function () {
+    note.textContent = "위치 권한을 허용하지 않아 현재 위치를 확인하지 못했어요. 위 지도 버튼을 누르면 지금 계신 곳 주변으로 검색돼요.";
+  }, { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 });
+}
+
+function showOrderCodeResult(code, rec, shipMethod, vals) {
+  const box = $("orderCodeResult");
+  if (!box) return;
+  const half = shipMethod === SHIP_HALF;
+  const name = half ? vals.half.name : vals.general.name;
+  const phone = half ? vals.half.phone : vals.general.phone;
+  const shipLine = half
+    ? ("반값택배 · " + checkoutCarrier + " · " + vals.half.store)
+    : ("일반 편의점 택배 · " + vals.general.addr + (vals.general.addrDetail ? " " + vals.general.addrDetail : ""));
+  box.innerHTML =
+    '<div class="ocr-label">주문 코드</div>' +
+    '<div class="ocr-code" id="orderCodeValue">' + esc(code) + '</div>' +
+    '<button class="copy-chip ocr-copy" id="orderCodeCopyBtn" type="button" data-copy="' + esc(code) + '" data-copy-label="주문 코드">복사하기</button>' +
+    '<p class="ocr-guide">입금하실 때 입금자명(메시지)란에 이 코드를 꼭 붙여넣어 보내주셔야 원활하게 배송이 가능해요!</p>' +
+    '<p class="ocr-sub">받는 분: ' + esc(name) + ' · ' + esc(phone) + '<br>' + esc(shipLine) + '</p>' +
+    '<p class="ocr-sub">상품 ' + fmtWon(rec.base.subtotal) + ' + 배송비 ' + (rec.base.shipping ? fmtWon(rec.base.shipping) : '무료') + ' − 포인트 할인 ' + fmtWon(rec.used) + ' = 최종 입금 <strong>' + fmtWon(rec.final) + '</strong></p>' +
+    '<p class="ocr-sub">입금 계좌: <strong>' + esc(STORE_BANK_LABEL) + '</strong> <button class="copy-chip" type="button" data-copy="1908-1365-9358" data-copy-label="계좌번호">복사</button></p>' +
+    (rec.used > 0 ? '<p class="ocr-sub">사용 포인트 ' + rec.used + ' P는 <strong>입금 확인 후</strong> 회원 포인트에서 차감돼요. (1P = 1원)</p>' : '') +
+    '<p class="ocr-sub">주문 상태: 입금대기 · 이 주문 코드의 배송 정보는 관리자만 조회할 수 있어요.</p>';
+  box.hidden = false;
+  const errEl = $("orderCodeError");
+  if (errEl) { errEl.hidden = true; errEl.textContent = ""; }
+  if (store.revealInSheet) store.revealInSheet(box);
+}
+
+async function handleGenerateOrderCode() {
+  if (orderCodeBusy) return;
+  const items = (store.getCartItems ? store.getCartItems() : []) || [];
+  if (!items.length) { toast("먼저 상품을 담아 주세요!"); return; }
+  payValidationShown = true;
+  const errs = collectCheckoutErrors();
+  showCheckoutErrors(errs);
+  const rec = renderCheckoutReceipt();
+  if (errs.length) {
+    toast("필수 항목 " + errs.length + "개를 확인해 주세요 (빨간 글씨)");
+    if (!currentUser) { openAuthModal({ tab: "login", afterSuccess: handleGenerateOrderCode }); return; }
+    if (isCustomerUser(currentUser) && currentUser.emailVerified === false) { openAuthVerifyModal({ afterSuccess: handleGenerateOrderCode }); return; }
+    focusCheckoutError(errs);
+    return;
+  }
+  if (!auth || !db || !currentUser) { toast("지금은 주문코드를 만들 수 없어요. 잠시 후 다시 시도해 주세요"); return; }
+
+  // 포인트를 쓴다면 서버의 최신 잔액을 한 번 더 확인합니다. (관리자가 그사이 차감했을 수 있음)
+  if (rec.used > 0) {
+    try {
+      const snap = await getDoc(doc(db, "users", currentUser.uid));
+      if (snap && typeof snap.exists === "function" && snap.exists()) {
+        const cur = Math.max(0, Math.floor(Number((snap.data() || {}).points) || 0));
+        if (cur !== myPoints) { myPoints = cur; myPointsStatus = "ok"; renderMyPoints(); }
+        if (cur < rec.used) {
+          const errEl = $("errUsePoints");
+          if (errEl) {
+            errEl.textContent = "보유 포인트가 " + cur + " P로 바뀌어 " + rec.used + " P를 사용할 수 없어요. 사용 포인트를 다시 확인해 주세요.";
+            errEl.hidden = false;
+          }
+          toast("보유 포인트가 " + cur + " P로 바뀌었어요. 사용 포인트를 다시 확인해 주세요");
+          return;
+        }
+      }
+    } catch (ePts) { /* 규칙 게시 전 등 읽기 실패: 그대로 진행하면 규칙 검증이 막아 줍니다 */ }
+  }
+
+  const vals = readShipValues();
+  const bank = senderBankName(vals);
+  const account = vals.account.trim().replace(/[^0-9-]/g, "");
+  const shipMethod = checkoutShip === "half" ? SHIP_HALF : SHIP_GENERAL;
+  const base = {
+    uid: currentUser.uid,
+    email: currentUser.email || "",
+    memberName: String(currentUser.displayName || ""),
+    items: rec.base.items.map(function (it) { return { id: it.id, name: it.name, color: it.color, price: Number(it.price) || 0, qty: Number(it.qty) || 0 }; }),
+    subtotal: rec.base.subtotal,
+    shippingFee: rec.base.shipping,
+    usedPoints: rec.used,
+    pointDiscount: rec.used,           // 1P = 1원
+    amount: rec.final,                // 최종 입금할 금액
+    shippingMethod: shipMethod,
+    carrier: checkoutShip === "half" ? checkoutCarrier : "",
+    recipientName: checkoutShip === "half" ? vals.half.name : vals.general.name,
+    phone: checkoutShip === "half" ? vals.half.phone : vals.general.phone,
+    address: checkoutShip === "general" ? vals.general.addr : "",
+    addressDetail: checkoutShip === "general" ? vals.general.addrDetail : "",
+    storeName: checkoutShip === "half" ? vals.half.store : "",
+    bank: bank,
+    accountNo: account,
+    status: ORDER_CODE_STATUS.WAIT,
+    createdAt: serverTimestamp()
+  };
+
+  orderCodeBusy = true;
+  const btn = $("orderCodeBtn");
+  if (btn) { btn.disabled = true; btn.textContent = "주문코드 발급 중…"; }
+  let code = "", lastErr = null;
+  try {
+    for (let attempt = 0; attempt < 3 && !code; attempt++) {
+      const cand = genOrderCode();
+      try {
+        await setDoc(doc(db, "order_codes", cand), Object.assign({ code: cand }, base));
+        code = cand;
+      } catch (err) {
+        lastErr = err;
+        const c = (err && err.code) || "";
+        if (c !== "permission-denied" && c !== "already-exists") break;
+      }
+    }
+    if (!code) throw (lastErr || new Error("order-code-failed"));
+    lastOrderCode = code;
+    showOrderCodeResult(code, rec, shipMethod, vals);
+    toast("주문코드를 발급했어요 · " + code);
+  } catch (err) {
+    const c = (err && err.code) || "";
+    const msg = (c === "permission-denied")
+      ? "지금은 주문코드를 서버에 저장할 수 없어요. 보안 규칙(order_codes) 게시 후 이용할 수 있어요."
+      : "주문코드를 만들지 못했어요. 잠시 후 다시 시도해 주세요.";
+    const el = $("orderCodeError");
+    if (el) { el.textContent = "⚠ " + msg; el.hidden = false; }
+    toast(msg);
+    if (c !== "permission-denied") console.warn("[M323.] 주문코드 생성 보류", c || err);
+    if (store.revealInSheet && el) store.revealInSheet(el);
+  } finally {
+    orderCodeBusy = false;
+    if (btn) { btn.disabled = false; btn.textContent = "주문코드 생성하기"; }
+  }
+}
+
+/* ══════════ 3단계 B: 관리자 — 주문코드 조회 · 입금 확인(포인트 차감) · 배송완료(+7일) · 자동/영원히 삭제 ══════════ */
+
+function orderCodeKey(oc) { return String((oc && (oc.id || oc.code)) || ""); }
+function orderCodeDeleteAfterMs(oc) { return toMs(oc && oc.deleteAfter); }
+function orderCodeStatusOf(oc) {
+  const st = oc && oc.status;
+  return (st === ORDER_CODE_STATUS.SHIPPING || st === ORDER_CODE_STATUS.DONE) ? st : ORDER_CODE_STATUS.WAIT;
+}
+function ocNormText(s) { return String(s || "").toUpperCase().replace(/[^0-9A-Z가-힣]/g, ""); }
+
+function occRow(k, vHtml) {
+  return '<div class="occ-row"><span class="occ-k">' + esc(k) + '</span><span class="occ-v">' + vHtml + '</span></div>';
+}
+
+function adminOrderCodesHtml(list) {
+  if (!list.length) {
+    const t = adminOrderCodeQuery
+      ? ("‘" + esc(adminOrderCodeQuery) + "’ 검색 결과가 없어요. 주문 코드(M323-XXXXXX)를 다시 확인해 주세요.")
+      : "아직 발급된 주문코드가 없어요. 고객이 결제창에서 <strong>주문코드 생성하기</strong>를 누르면 여기에 표시돼요.";
+    return '<p class="empty-note">' + t + '</p>';
+  }
+  return '<div class="orders-list">' + list.map(function (oc) {
+    const st = orderCodeStatusOf(oc);
+    const cls = ORDER_CODE_STATUS_CLASS[st] || "st-wait";
+    const delMs = orderCodeDeleteAfterMs(oc);
+    const items = Array.isArray(oc.items) ? oc.items : [];
+    const usedPts = Math.max(0, Math.floor(Number(oc.usedPoints) || 0));
+    const shipTxt = oc.shippingMethod === SHIP_HALF
+      ? ("반값택배 · " + (oc.carrier || "-") + " · " + (oc.storeName || "-"))
+      : ("일반 편의점 택배 · " + (oc.address || "-") + (oc.addressDetail ? " " + oc.addressDetail : ""));
+    const itemsHtml = items.length
+      ? items.map(function (it) { return esc(String(it.name || "") + (it.color ? " · " + it.color : "") + " × " + (Number(it.qty) || 1) + "개 = " + fmtWon((Number(it.price) || 0) * (Number(it.qty) || 1))); }).join("<br>")
+      : "-";
+    const feeTxt = Number(oc.shippingFee) ? fmtWon(oc.shippingFee) : "무료";
+    const needDeduct = usedPts > 0 && !oc.pointsDeducted && st !== ORDER_CODE_STATUS.WAIT;
+    return '<article class="order-card order-code-card" data-oc-id="' + esc(orderCodeKey(oc)) + '" data-oc-status="' + esc(st) + '">' +
+      '<div class="oc-top"><div><span class="oc-no oc-code-big">' + esc(oc.code || oc.id) + '</span>' +
+        '<span class="oc-date">발급 ' + esc(fmtKst(oc.createdAt)) + '</span></div>' +
+        '<span class="status-badge ' + cls + '" data-role="oc-status">' + esc(st) + '</span></div>' +
+      '<div class="occ-grid">' +
+        occRow("이름", esc(oc.recipientName || "-")) +
+        occRow("전화번호", esc(oc.phone || "-")) +
+        occRow("배송 방식", esc(shipTxt)) +
+        occRow("환불 계좌", esc(((oc.bank || "-") + " " + (oc.accountNo || "")).trim())) +
+        occRow("사용 포인트", "<strong>" + usedPts + " P = " + fmtWon(usedPts) + "</strong>" + (oc.pointsDeducted ? ' <span class="occ-sub">(차감 완료)</span>' : "")) +
+        occRow("최종 입금액", "<strong>" + fmtWon(oc.amount) + "</strong> <span class=\"occ-sub\">(상품 " + fmtWon(oc.subtotal || 0) + " + 배송 " + feeTxt + " − 포인트 " + fmtWon(usedPts) + ")</span>") +
+        occRow("주문 품목", itemsHtml) +
+        occRow("자동 삭제", delMs ? (esc(fmtKst(oc.deleteAfter)) + ' <span class="occ-sub">(배송완료 +7일)</span>') : '<span class="occ-sub">배송완료 후 +7일</span>') +
+        occRow("회원", esc((oc.memberName || "-") + " · " + (oc.email || "-"))) +
+      '</div>' +
+      (needDeduct ? '<p class="occ-note">⚠ 사용 포인트 ' + usedPts + ' P가 아직 차감되지 않았어요. 가입 회원 탭에서 직접 차감하거나 입금 확인을 다시 확인해 주세요.</p>' : '') +
+      '<div class="occ-actions">' +
+        (st === ORDER_CODE_STATUS.WAIT ? '<button class="admin-save" type="button" data-role="oc-paid">입금 확인' + (usedPts ? ' (' + usedPts + ' P 차감)' : '') + '</button>' : "") +
+        (st !== ORDER_CODE_STATUS.DONE ? '<button class="confirm-btn" type="button" data-role="oc-delivered">배송완료</button>' : "") +
+        '<button class="ghost-btn danger-btn" type="button" data-role="oc-purge">영원히 삭제</button>' +
+      '</div>' +
+    '</article>';
+  }).join("") + '</div>';
+}
+
+function filteredAdminOrderCodes() {
+  const q = ocNormText(adminOrderCodeQuery);
+  if (!q) return adminOrderCodes;
+  return adminOrderCodes.filter(function (oc) {
+    const hay = [oc.code, oc.id, oc.recipientName, oc.phone, oc.storeName, oc.address, oc.email, oc.memberName].join(" ");
+    return ocNormText(hay).indexOf(q) >= 0;
+  });
+}
+
+function renderAdminOrderCodesPanel() {
+  const body = $("adminOrderCodesBody"), cnt = $("orderCodesCount"), purgeEl = $("orderCodesPurgeNote");
+  if (!body) return;
+  if (purgeEl) { purgeEl.hidden = !orderCodesPurgeNote; purgeEl.textContent = orderCodesPurgeNote || ""; }
+  if (adminOrderCodesStatus === "pending") {
+    if (cnt) cnt.textContent = "주문코드 · 규칙 게시 대기";
+    body.innerHTML = '<p class="empty-note"><strong>규칙 게시 대기</strong><br>Firestore 보안 규칙에 order_codes 규칙(본인만 만들기 · 관리자만 조회/수정/삭제)을 게시하면 그때부터 주문코드 조회와 배송완료 +7일 자동 삭제가 동작해요.</p>';
+    return;
+  }
+  if (!adminOrderCodesOk) {
+    if (cnt) cnt.textContent = "주문코드 · 불러오기 실패";
+    body.innerHTML = '<p class="empty-note">주문코드를 불러오지 못했어요.<br>잠시 후 새로고침을 눌러 주세요.</p>';
+    return;
+  }
+  const list = filteredAdminOrderCodes();
+  const wait = adminOrderCodes.filter(function (x) { return orderCodeStatusOf(x) === ORDER_CODE_STATUS.WAIT; }).length;
+  const shipping = adminOrderCodes.filter(function (x) { return orderCodeStatusOf(x) === ORDER_CODE_STATUS.SHIPPING; }).length;
+  const done = adminOrderCodes.filter(function (x) { return orderCodeStatusOf(x) === ORDER_CODE_STATUS.DONE; }).length;
+  if (cnt) cnt.textContent = "주문코드 " + adminOrderCodes.length + "건 · 입금대기 " + wait + " · 배송중 " + shipping + " · 배송완료 " + done + (adminOrderCodeQuery ? (" · 검색 결과 " + list.length + "건") : "");
+  body.innerHTML = adminOrderCodesHtml(list);
+}
+
+async function purgeExpiredOrderCodes() {
+  if (!db || !isAdmin(currentUser)) return 0;
+  const now = Date.now();
+  const expired = adminOrderCodes.filter(function (oc) { const d = orderCodeDeleteAfterMs(oc); return d > 0 && d <= now; });
+  let doneCount = 0;
+  for (let i = 0; i < expired.length; i++) {
+    const oc = expired[i];
+    try {
+      await deleteDoc(doc(db, "order_codes", oc.id || oc.code));
+      adminOrderCodes = adminOrderCodes.filter(function (x) { return orderCodeKey(x) !== orderCodeKey(oc); });
+      doneCount += 1;
+    } catch (err) {
+      console.warn("[M323.] 만료 주문코드 자동 삭제 보류", err && err.code);
+      break;
+    }
+  }
+  if (doneCount > 0) {
+    orderCodesPurgeNote = "배송완료 7일이 지난 주문코드 " + doneCount + "건을 서버에서 자동 삭제했어요. (" + fmtKst(now) + ")";
+    toast(orderCodesPurgeNote);
+  }
+  return doneCount;
+}
+
+function orderCodeFromQuery(raw) {
+  const up = String(raw || "").toUpperCase().replace(/\s+/g, "");
+  let cand = up;
+  if (cand.indexOf("M323-") !== 0 && cand.indexOf("M323") === 0) cand = "M323-" + cand.slice(4);
+  return ORDER_CODE_RE.test(cand) ? cand : "";
+}
+
+async function handleOrderCodeSearchInput() {
+  const el = $("orderCodeSearch");
+  if (!el) return;
+  adminOrderCodeQuery = el.value || "";
+  const note = $("orderCodeSearchNote");
+  const code = orderCodeFromQuery(adminOrderCodeQuery);
+  renderAdminOrderCodesPanel();
+  if (!code) {
+    if (note) {
+      note.className = "oc-search-note";
+      note.textContent = "고객이 입금 메시지로 보낸 주문 코드(M323-XXXXXX)를 붙여넣거나, 이름·전화번호로 검색해 보세요.";
+    }
+    return;
+  }
+  if (adminOrderCodes.some(function (x) { return String(x.code || x.id).toUpperCase() === code; })) {
+    if (note) { note.className = "oc-search-note ok"; note.textContent = "주문코드 " + code + " 를 찾았어요."; }
+    return;
+  }
+  if (!db || !isAdmin(currentUser)) return;
+  const token = ++orderCodeLookupToken;
+  try {
+    const snap = await getDoc(doc(db, "order_codes", code));
+    if (token !== orderCodeLookupToken) return;
+    if (snap && typeof snap.exists === "function" && snap.exists()) {
+      const docData = Object.assign({ id: code }, snap.data() || {});
+      adminOrderCodes = [docData].concat(adminOrderCodes.filter(function (x) { return orderCodeKey(x) !== code; }));
+      if (note) { note.className = "oc-search-note ok"; note.textContent = "주문코드 " + code + " 를 서버에서 찾았어요."; }
+      renderAdminOrderCodesPanel();
+      afterAdminChange();
+    } else if (note) {
+      note.className = "oc-search-note err";
+      note.textContent = "주문코드 " + code + " 를 찾지 못했어요. 코드를 다시 확인해 주세요.";
+    }
+  } catch (err) {
+    if (token !== orderCodeLookupToken) return;
+    if (note) {
+      note.className = "oc-search-note err";
+      note.textContent = (err && err.code === "permission-denied")
+        ? "지금은 주문코드를 조회할 수 없어요. 보안 규칙(order_codes) 게시 후 이용할 수 있어요."
+        : "주문코드를 조회하지 못했어요. 잠시 후 다시 시도해 주세요.";
+    }
+  }
+}
+
+async function handleOrderCodeDelivered(btn, oc) {
+  const code = oc.code || oc.id;
+  const ok = window.confirm("주문코드 " + code + " 를 배송완료 처리할까요?\n지금부터 7일 뒤 배송 정보·계좌 정보가 서버에서 자동 삭제돼요.");
+  if (!ok) return;
+  const old = btn.textContent;
+  btn.disabled = true; btn.textContent = "처리 중…";
+  try {
+    const nowMs = Date.now();
+    const deliveredAt = Timestamp.fromMillis(nowMs);
+    const deleteAfter = Timestamp.fromMillis(nowMs + 7 * 24 * 3600 * 1000);
+    await updateDoc(doc(db, "order_codes", oc.id || code), {
+      status: ORDER_CODE_STATUS.DONE,
+      deliveredAt: deliveredAt,
+      deleteAfter: deleteAfter,
+      updatedAt: serverTimestamp()
+    });
+    oc.status = ORDER_CODE_STATUS.DONE;
+    oc.deliveredAt = deliveredAt;
+    oc.deleteAfter = deleteAfter;
+    renderAdminOrderCodesPanel();
+    afterAdminChange();
+    toast("배송완료 처리했어요 · " + code + " (7일 뒤 자동 삭제)");
+  } catch (err) {
+    console.error("[M323.] 주문코드 배송완료 처리 실패", err);
+    btn.disabled = false; btn.textContent = old;
+    toast("배송완료 처리에 실패했어요. 잠시 후 다시 시도해 주세요");
+  }
+}
+
+async function handleOrderCodePaid(btn, oc) {
+  const code = oc.code || oc.id;
+  const used = Math.max(0, Math.floor(Number(oc.usedPoints) || 0));
+  const ok = window.confirm("주문코드 " + code + " 의 입금을 확인할까요?\n상태가 '배송중'으로 바뀌고" + (used > 0 ? (", 회원 포인트에서 " + used + " P가 차감돼요.") : " 배송 준비를 시작해요."));
+  if (!ok) return;
+  const old = btn.textContent;
+  btn.disabled = true; btn.textContent = "처리 중…";
+  try {
+    await updateDoc(doc(db, "order_codes", oc.id || code), {
+      status: ORDER_CODE_STATUS.SHIPPING,
+      paidAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+    oc.status = ORDER_CODE_STATUS.SHIPPING;
+    let deductMsg = "";
+    if (used > 0 && oc.uid) {
+      let cur = 0, found = false;
+      try {
+        const snap = await getDoc(doc(db, "users", oc.uid));
+        if (snap && typeof snap.exists === "function" && snap.exists()) {
+          cur = Math.max(0, Math.floor(Number((snap.data() || {}).points) || 0));
+          found = true;
+        }
+      } catch (eRead) { found = false; }
+      if (found) {
+        const next = Math.max(0, cur - used);
+        try {
+          await updateDoc(doc(db, "users", oc.uid), {
+            points: next,
+            lastPointChangeAt: serverTimestamp(),
+            lastPointReason: ("주문 " + code + " 입금 확인 차감")
+          });
+          try {
+            await updateDoc(doc(db, "order_codes", oc.id || code), {
+              pointsDeducted: true,
+              pointsDeductedAt: serverTimestamp(),
+              pointsDeductedAmount: cur - next
+            });
+            oc.pointsDeducted = true;
+            oc.pointsDeductedAmount = cur - next;
+          } catch (eFlag) {
+            console.warn("[M323.] 포인트 차감 표시 저장 보류", eFlag && eFlag.code);
+          }
+          const mi = adminMembers.find(function (m) { return m.id === oc.uid; });
+          if (mi) mi.points = next;
+          deductMsg = (cur < used)
+            ? (" · 포인트가 " + cur + " P뿐이라 " + (cur - next) + " P만 차감했어요 (잔액 " + next + " P)")
+            : (" · 포인트 " + used + " P 차감 → 잔액 " + next + " P");
+          renderAdminMembersPanel();
+        } catch (eDeduct) {
+          console.error("[M323.] 포인트 자동 차감 실패", eDeduct);
+          deductMsg = " · 포인트 차감에 실패했어요 (가입 회원 탭에서 직접 차감해 주세요)";
+        }
+      } else {
+        deductMsg = " · 회원 포인트 기록을 찾지 못해 차감하지 않았어요";
+      }
+    }
+    renderAdminOrderCodesPanel();
+    afterAdminChange();
+    toast("입금 확인 처리했어요 · " + code + deductMsg);
+  } catch (err) {
+    console.error("[M323.] 주문코드 입금 확인 처리 실패", err);
+    btn.disabled = false; btn.textContent = old;
+    toast("입금 확인 처리에 실패했어요. 잠시 후 다시 시도해 주세요");
+  }
+}
+
+async function handleOrderCodePurge(btn, oc) {
+  const code = oc.code || oc.id;
+  const ok = window.confirm("주문코드 " + code + " 의 배송 정보·계좌 정보를 서버에서 영원히 삭제할까요?\n삭제한 정보는 되돌릴 수 없어요.");
+  if (!ok) return;
+  const old = btn.textContent;
+  btn.disabled = true; btn.textContent = "삭제 중…";
+  try {
+    await deleteDoc(doc(db, "order_codes", oc.id || code));
+    const key = orderCodeKey(oc);
+    adminOrderCodes = adminOrderCodes.filter(function (x) { return orderCodeKey(x) !== key; });
+    renderAdminOrderCodesPanel();
+    afterAdminChange();
+    toast("주문코드 " + code + " 를 서버에서 영원히 삭제했어요");
+  } catch (err) {
+    console.error("[M323.] 주문코드 영구 삭제 실패", err);
+    btn.disabled = false; btn.textContent = old;
+    toast("주문코드 삭제에 실패했어요. 잠시 후 다시 시도해 주세요");
+  }
+}
+
+async function handleMemberPointClick(e) {
+  const btn = e.target.closest ? e.target.closest('[data-role="point-add"], [data-role="point-sub"]') : null;
+  if (!btn || btn.disabled) return;
+  if (!isAdmin(currentUser) || !db) return;
+  const card = btn.closest("[data-member-uid]");
+  if (!card) return;
+  const uid = card.getAttribute("data-member-uid");
+  const m = adminMembers.find(function (x) { return x.id === uid; });
+  if (!m) return;
+  const amtInput = card.querySelector('[data-role="point-amount"]');
+  const reasonInput = card.querySelector('[data-role="point-reason"]');
+  const raw = String(amtInput ? amtInput.value : "").trim();
+  const amt = Math.floor(Number(raw));
+  if (!raw || !isFinite(amt) || amt <= 0) { toast("지급/차감할 포인트를 1 이상 숫자로 입력해 주세요"); if (amtInput) amtInput.focus(); return; }
+  const isAdd = btn.getAttribute("data-role") === "point-add";
+  const cur = Math.max(0, Math.floor(Number(m.points) || 0));
+  let next = isAdd ? cur + amt : cur - amt;
+  let note = "";
+  if (next < 0) { note = " (가진 포인트 " + cur + " P까지만 차감했어요)"; next = 0; }
+  if (next > 10000000) { next = 10000000; note = " (최대 10,000,000 P까지만 보관할 수 있어요)"; }
+  const reason = String(reasonInput ? reasonInput.value : "").trim().slice(0, 60);
+  const old = btn.textContent;
+  btn.disabled = true; btn.textContent = "저장 중…";
+  try {
+    await updateDoc(doc(db, "users", uid), {
+      points: next,
+      lastPointChangeAt: serverTimestamp(),
+      lastPointReason: reason
+    });
+    m.points = next;
+    m.lastPointReason = reason;
+    const nm = String(m.displayName || m.email || "회원");
+    renderAdminMembersPanel();
+    afterAdminChange();
+    toast((isAdd ? "포인트 " + amt + " P를 지급했어요 · " : "포인트 " + amt + " P를 차감했어요 · ") + nm + " " + next + " P" + note);
+  } catch (err) {
+    const c = (err && err.code) || "";
+    btn.disabled = false; btn.textContent = old;
+    if (c === "not-found") toast("아직 이 회원의 기록 문서가 없어요. 회원이 다음 로그인을 하면 기록이 만들어져요");
+    else {
+      console.error("[M323.] 포인트 저장 실패", err);
+      toast("포인트 저장에 실패했어요. 잠시 후 다시 시도해 주세요");
+    }
+  }
+}
+
+(function initCheckoutV2() {
+  const cards = $("shipMethodCards");
+  if (cards) cards.addEventListener("click", function (e) {
+    const b = e.target.closest ? e.target.closest(".ship-card") : null;
+    if (b) setShipMethod(b.getAttribute("data-ship"));
+  });
+  const cv = $("halfCarrierCards");
+  if (cv) cv.addEventListener("click", function (e) {
+    const b = e.target.closest ? e.target.closest(".cv-card") : null;
+    if (b) setHalfCarrier(b.getAttribute("data-carrier"));
+  });
+  const geoBtn = $("sfGeoBtn");
+  if (geoBtn) geoBtn.addEventListener("click", locateNearbyStores);
+  const bankSel = $("senderBank");
+  if (bankSel) bankSel.addEventListener("change", function () {
+    const custom = bankSel.value === "__custom";
+    const inp = $("senderBankInput");
+    if (inp) inp.hidden = !custom;
+    if (custom && inp) { try { inp.focus(); } catch (x) {} }
+    if (payValidationShown) runCheckoutValidation();
+  });
+  const payPanelEl = $("payPanel");
+  if (payPanelEl) {
+    payPanelEl.addEventListener("input", function (e) {
+      if (e.target && e.target.id === "usePointsInput") { renderCheckoutReceipt(); return; }
+      if (payValidationShown) runCheckoutValidation();
+    });
+    payPanelEl.addEventListener("change", function () {
+      if (payValidationShown) runCheckoutValidation();
+    });
+  }
+  const allBtn = $("useAllPointsBtn");
+  if (allBtn) allBtn.addEventListener("click", function () {
+    const base = checkoutBase();
+    const max = pointUsableFor(base.payable);
+    const inp = $("usePointsInput");
+    if (inp && !inp.disabled) inp.value = String(max);
+    renderCheckoutReceipt();
+  });
+  const codeBtn = $("orderCodeBtn");
+  if (codeBtn) codeBtn.addEventListener("click", handleGenerateOrderCode);
+  const payBtnEl = $("payBtn");
+  if (payBtnEl) payBtnEl.addEventListener("click", function () {
+    if (isCustomerUser(currentUser)) loadMyPoints();
+    renderCheckoutReceipt();
+  });
+  window.addEventListener("mac:cart-rendered", function () { renderCheckoutReceipt(); });
+  updateStoreFinderLinks();
+  renderMyPoints();
+})();
+
+(function initAdminOrderCodesV2() {
+  const searchEl = $("orderCodeSearch");
+  if (searchEl) searchEl.addEventListener("input", handleOrderCodeSearchInput);
+  const searchBtn = $("orderCodeSearchBtn");
+  if (searchBtn) searchBtn.addEventListener("click", handleOrderCodeSearchInput);
+  const body = $("adminOrderCodesBody");
+  if (body) body.addEventListener("click", async function (e) {
+    const btn = e.target.closest ? e.target.closest("[data-role]") : null;
+    if (!btn || btn.disabled) return;
+    const role = btn.getAttribute("data-role");
+    if (role !== "oc-paid" && role !== "oc-delivered" && role !== "oc-purge") return;
+    if (!isAdmin(currentUser) || !db) return;
+    const card = btn.closest("[data-oc-id]");
+    if (!card) return;
+    const id = card.getAttribute("data-oc-id");
+    const oc = adminOrderCodes.find(function (x) { return orderCodeKey(x) === id; });
+    if (!oc) return;
+    if (role === "oc-delivered") await handleOrderCodeDelivered(btn, oc);
+    else if (role === "oc-paid") await handleOrderCodePaid(btn, oc);
+    else await handleOrderCodePurge(btn, oc);
+  });
+  const mSearch = $("memberSearchInput");
+  if (mSearch) mSearch.addEventListener("input", function () {
+    adminMemberQuery = mSearch.value || "";
+    renderAdminMembersPanel();
+  });
+  const mClear = $("memberSearchClear");
+  if (mClear) mClear.addEventListener("click", function () {
+    adminMemberQuery = "";
+    if (mSearch) mSearch.value = "";
+    renderAdminMembersPanel();
+  });
+  const mBody = $("adminMembersBody");
+  if (mBody) mBody.addEventListener("click", handleMemberPointClick);
+})();
+
+/* ── 번호/코드 복사 (운송장 · 주문 코드 · 계좌번호) ── */
 document.addEventListener("click", async (e) => {
   const btn = e.target.closest ? e.target.closest("[data-copy]") : null;
   if (!btn) return;
   const text = btn.getAttribute("data-copy") || "";
   if (!text) return;
+  const label = btn.getAttribute("data-copy-label") || "운송장 번호";
   try {
     if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("no clipboard");
     await navigator.clipboard.writeText(text);
-    toast("운송장 번호를 복사했어요");
+    toast(label + "를 복사했어요");
   } catch (err) {
-    toast("운송장 번호: " + text);
+    toast(label + ": " + text);
   }
 });
 </script>
