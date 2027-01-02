@@ -660,6 +660,18 @@
   .footer-ig:hover { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
   .footer-ig:active { transform: scale(0.96); }
   .footer-ig:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .link-footer-link { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+
+  /* M323. Link 연동 고유번호 */
+  .link-token-btn { border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); color: var(--accent); }
+  .lt-desc { margin: 0 0 14px; color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+  .lt-card { background: var(--bg-sub); border: 1px solid var(--line); border-radius: 20px; padding: 20px 16px; text-align: center; }
+  .lt-label { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .2px; }
+  .lt-token { margin: 6px 0 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: clamp(24px, 7vw, 32px); font-weight: 800; letter-spacing: 2px; color: var(--accent); word-break: break-all; user-select: all; }
+  .lt-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .lt-actions .order-save-btn, .lt-actions .ghost-btn { min-height: 40px; padding: 0 14px; border-radius: 12px; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+  .lt-note { margin: 12px 0 0; font-size: 12px; color: var(--muted); line-height: 1.55; }
+  .lt-note.warn { color: #b45309; }
 
   /* Sheet / Modal */
   .backdrop {
@@ -2723,6 +2735,7 @@
     </span>
     <span class="point-chip" id="myPointChip" hidden aria-label="내 보유 포인트">보유 포인트: <strong id="myPointChipVal">0 P</strong> <span class="pc-unit">(1P = 1원)</span></span>
     <button class="pill-btn" id="ordersBtn" type="button" hidden>주문내역</button>
+    <button class="pill-btn link-token-btn" id="linkTokenBtn" type="button" hidden>M323. Link 연동 고유번호 발급</button>
     <button class="pill-btn msg-btn" id="msgBtn" type="button" hidden aria-label="메시지">메시지<span class="msg-badge" id="msgBadge" hidden>0</span></button>
     <button class="pill-btn" id="inquiryBtn" type="button">문의하기</button>
     <button class="pill-btn" id="viewToggleBtn" type="button" hidden>관리자 페이지</button>
@@ -2852,6 +2865,7 @@
     모든 제품은 주문 제작(FDM 3D 프린팅) 방식으로 소량의 적층 결이 있을 수 있어요.<br>
     데모 프로토타입 스토어 · 정식 사업화 시 상표권 검토 및 통신판매 절차 안내 필요
     <div class="footer-actions">
+      <a class="footer-ig link-footer-link" id="footerLinkBtn" href="/link/" aria-label="M323. Link 무료">M323. Link 무료</a>
       <a class="footer-ig" id="footerIgBtn" href="https://www.instagram.com/brand._mac/" target="_blank" rel="noopener noreferrer" aria-label="M323. 인스타그램 @brand._mac">
         <svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.3" cy="6.7" r="1.25" fill="currentColor"/></svg>
         인스타그램 @brand._mac
@@ -3457,6 +3471,17 @@
       <button class="close-btn" id="oClose" type="button" aria-label="닫기">×</button>
     </div>
     <div id="ordersBody"><p class="empty-note">주문내역을 불러오는 중…</p></div>
+  </div>
+</div>
+
+<!-- M323. Link 연동 고유번호 Sheet -->
+<div class="backdrop" id="linkTokenBackdrop">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="M323. Link 연동 고유번호">
+    <div class="sheet-head">
+      <h2>M323. Link 연동</h2>
+      <button class="close-btn" id="ltClose" type="button" aria-label="닫기">×</button>
+    </div>
+    <div id="ltBody"><p class="empty-note">연동 고유번호를 불러오는 중…</p></div>
   </div>
 </div>
 
@@ -5088,6 +5113,9 @@ const avatarImg = $("accountAvatarImg");
 const avatarFallback = $("accountAvatarFallback");
 const accountName = $("accountName");
 const ordersBtn = $("ordersBtn");
+const linkTokenBtn = $("linkTokenBtn");
+const linkTokenBackdrop = $("linkTokenBackdrop");
+const ltBody = $("ltBody");
 const inquiryBtn = $("inquiryBtn");
 const footerInquiryBtn = $("footerInquiryBtn");
 const viewToggleBtn = $("viewToggleBtn");
@@ -5144,6 +5172,7 @@ function updateNavForView() {
   const loggedIn = !!currentUser;
   const admin = isAdmin(currentUser);
   ordersBtn.hidden = !loggedIn || adminViewActive;
+  if (linkTokenBtn) linkTokenBtn.hidden = !loggedIn || adminViewActive;
   inquiryBtn.hidden = adminViewActive;
   viewToggleBtn.hidden = !admin;
   viewToggleBtn.textContent = adminViewActive ? "스토어 보기" : "관리자 페이지";
@@ -5178,6 +5207,7 @@ function renderAuthUI(user) {
   loginBtn.hidden = loggedIn;
   accountChip.hidden = !loggedIn;
   logoutBtn.hidden = !loggedIn;
+  if (linkTokenBtn) linkTokenBtn.hidden = !loggedIn;
   if (loggedIn) {
     const nm = accountDisplayName(currentUser) || "고객";
     accountName.textContent = nm;
@@ -5196,6 +5226,7 @@ function renderAuthUI(user) {
   }
   if (!loggedIn) {
     ordersBackdrop.classList.remove("open");
+    if (linkTokenBackdrop) linkTokenBackdrop.classList.remove("open");
     adminInitialAutoDone = false;
     adminFirstLoadDone = false;
     memberRegisterUid = "";
@@ -5790,6 +5821,165 @@ ordersBody.addEventListener("click", function (e) {
 });
 $("oClose").addEventListener("click", () => ordersBackdrop.classList.remove("open"));
 ordersBackdrop.addEventListener("click", (e) => { if (e.target === ordersBackdrop) ordersBackdrop.classList.remove("open"); });
+
+/* ── M323. Link 연동 고유번호 (link_tokens/{token}) ──
+   - 문서 ID = 고유번호(MLK-XXXXXX, 혼동 문자 0·O·1·I 제외)
+   - 로그인한 회원만 발급/조회/재발급, 이미 발급된 번호가 있으면 조회·복사·재발급
+   - 규칙 게시 전(permission-denied)에는 로컬 캐시에 저장하고 안내 문구를 표시합니다. */
+const LINK_TOKEN_RE = /^MLK-[A-HJ-NP-Z2-9]{6}$/;
+const LINK_TOKEN_LOOKUP_KEY = "mac323_link_token_lookup";
+let linkTokenBusy = false;
+function genLinkToken() {
+  const buf = new Uint32Array(6);
+  (window.crypto || window.msCrypto).getRandomValues(buf);
+  let tail = "";
+  for (let i = 0; i < 6; i++) tail += ORDER_CODE_CHARS[buf[i] % ORDER_CODE_CHARS.length];
+  return "MLK-" + tail;
+}
+function linkTokenMs(v) {
+  if (v == null) return 0;
+  if (typeof v === "number") return v;
+  if (typeof v.toMillis === "function") { try { return v.toMillis(); } catch (e) {} }
+  if (typeof v.seconds === "number") return v.seconds * 1000;
+  return 0;
+}
+function linkTokenCacheKey(uid) { return "mac323_link_token_" + uid; }
+function readLinkTokenCache(uid) {
+  try {
+    const raw = localStorage.getItem(linkTokenCacheKey(uid));
+    if (!raw) return null;
+    const o = JSON.parse(raw);
+    return (o && LINK_TOKEN_RE.test(o.token || "")) ? o : null;
+  } catch (e) { return null; }
+}
+function writeLinkTokenCache(uid, token, displayName) {
+  try {
+    const row = { token: token, uid: uid, displayName: displayName || "회원", at: Date.now() };
+    localStorage.setItem(linkTokenCacheKey(uid), JSON.stringify(row));
+    let map = {};
+    try { map = JSON.parse(localStorage.getItem(LINK_TOKEN_LOOKUP_KEY) || "{}") || {}; } catch (e) { map = {}; }
+    map[token] = { uid: uid, displayName: row.displayName };
+    localStorage.setItem(LINK_TOKEN_LOOKUP_KEY, JSON.stringify(map));
+  } catch (e) {}
+}
+function closeLinkTokenSheet() {
+  if (linkTokenBackdrop) linkTokenBackdrop.classList.remove("open");
+}
+function copyLinkTokenText(text) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).catch(function () {}); return; }
+  } catch (e) {}
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+  } catch (e) {}
+}
+function renderLinkTokenSheet(token, storage) {
+  if (!ltBody) return;
+  const local = storage === "local";
+  ltBody.innerHTML =
+    '<p class="lt-desc">M323. Link(<a href="/link/" style="color:var(--accent);font-weight:700">mac323.com/link</a>)에서 이 고유번호를 입력하면 지금 로그인한 계정과 연결돼요. 별명·통신코드·대화가 그대로 이어져요.</p>' +
+    '<div class="lt-card"><div class="lt-label">M323. Link 연동 고유번호</div>' +
+    '<div class="lt-token" id="ltTokenValue">' + esc(token) + '</div>' +
+    '<div class="lt-actions">' +
+      '<button class="order-save-btn" id="ltCopyBtn" type="button">복사</button>' +
+      '<a class="ghost-btn" id="ltOpenLink" href="/link/">M323. Link 열기</a>' +
+      '<button class="ghost-btn" id="ltReissueBtn" type="button">재발급</button>' +
+    '</div></div>' +
+    (local
+      ? '<p class="lt-note warn">보안 규칙 게시 전이라 이 브라우저에만 저장된 임시 고유번호예요. Firebase 콘솔에서 link_* 규칙을 게시한 뒤 <strong>재발급</strong>을 누르면 어느 기기에서나 연동돼요.</p>'
+      : '<p class="lt-note">고유번호는 계정당 하나예요. 다른 사람과 공유하면 그 사람이 내 M323. Link 계정으로 연결될 수 있으니 나만 쓰세요.</p>');
+  const copyBtn = document.getElementById("ltCopyBtn");
+  if (copyBtn) copyBtn.addEventListener("click", function () {
+    copyLinkTokenText(token);
+    toast("연동 고유번호를 복사했어요");
+  });
+  const reBtn = document.getElementById("ltReissueBtn");
+  if (reBtn) reBtn.addEventListener("click", function () { reissueLinkToken(token); });
+}
+async function genUniqueLinkToken() {
+  for (let i = 0; i < 5; i++) {
+    const t = genLinkToken();
+    if (db) { try { const snap = await getDoc(doc(db, "link_tokens", t)); if (snap.exists()) continue; } catch (e) {} }
+    return t;
+  }
+  return genLinkToken();
+}
+async function issueLinkToken(oldToken) {
+  if (!currentUser) return "";
+  const token = await genUniqueLinkToken();
+  const nm = (accountDisplayName(currentUser) || "회원").slice(0, 40);
+  let storage = "local";
+  if (db) {
+    try {
+      await setDoc(doc(db, "link_tokens", token), { token: token, uid: currentUser.uid, displayName: nm, createdAt: serverTimestamp() });
+      storage = "cloud";
+    } catch (e) {
+      console.warn("[M323.] link_tokens 저장 보류(규칙 게시 전) — 로컬 캐시 사용", e && (e.code || e.message));
+      storage = "local";
+    }
+  }
+  writeLinkTokenCache(currentUser.uid, token, nm);
+  if (oldToken && oldToken !== token && db) { try { await deleteDoc(doc(db, "link_tokens", oldToken)); } catch (e) {} }
+  renderLinkTokenSheet(token, storage);
+  return token;
+}
+async function reissueLinkToken(oldToken) {
+  if (linkTokenBusy || !currentUser) return;
+  linkTokenBusy = true;
+  const btn = document.getElementById("ltReissueBtn");
+  if (btn) { btn.disabled = true; btn.textContent = "재발급 중…"; }
+  try {
+    await issueLinkToken(oldToken);
+    toast("새 연동 고유번호를 발급했어요");
+  } finally { linkTokenBusy = false; }
+}
+async function openLinkTokenSheet() {
+  if (!currentUser) { openAuthModal({ tab: "login" }); return; }
+  if (!linkTokenBackdrop || !ltBody) return;
+  linkTokenBackdrop.classList.add("open");
+  ltBody.innerHTML = '<p class="empty-note">연동 고유번호를 확인하는 중…</p>';
+  const uid = currentUser.uid;
+  let found = "";
+  let cloudOk = false;
+  if (db) {
+    try {
+      const snap = await getDocs(query(collection(db, "link_tokens"), where("uid", "==", uid)));
+      cloudOk = true;
+      const rows = [];
+      snap.docs.forEach(function (d) { const data = d.data() || {}; if (LINK_TOKEN_RE.test(data.token || "")) rows.push(data); });
+      rows.sort(function (a, b) { return linkTokenMs(b.createdAt) - linkTokenMs(a.createdAt); });
+      if (rows.length) found = rows[0].token;
+    } catch (e) { cloudOk = false; }
+  }
+  const nm = (accountDisplayName(currentUser) || "회원").slice(0, 40);
+  if (found) {
+    writeLinkTokenCache(uid, found, nm);
+    renderLinkTokenSheet(found, "cloud");
+    return;
+  }
+  const cached = readLinkTokenCache(uid);
+  if (cached) {
+    if (cloudOk && db) {
+      try {
+        await setDoc(doc(db, "link_tokens", cached.token), { token: cached.token, uid: uid, displayName: nm, createdAt: serverTimestamp() });
+        writeLinkTokenCache(uid, cached.token, nm);
+        renderLinkTokenSheet(cached.token, "cloud");
+        return;
+      } catch (e) {}
+    }
+    renderLinkTokenSheet(cached.token, "local");
+    return;
+  }
+  await issueLinkToken("");
+}
+if (linkTokenBtn) linkTokenBtn.addEventListener("click", openLinkTokenSheet);
+if ($("ltClose")) $("ltClose").addEventListener("click", closeLinkTokenSheet);
+if (linkTokenBackdrop) linkTokenBackdrop.addEventListener("click", function (e) { if (e.target === linkTokenBackdrop) closeLinkTokenSheet(); });
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && linkTokenBackdrop && linkTokenBackdrop.classList.contains("open")) closeLinkTokenSheet();
+});
 
 /* ── 관리자 페이지: 주문·문의 관리 ── */
 let adminOrders = [];

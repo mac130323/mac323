@@ -1,0 +1,1864 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#3182F6">
+<title>M323. Link — 4자리 통신코드 메신저</title>
+<meta name="description" content="M323. Link — 라즈베리파이·폰·PC 어디서나 4자리 통신코드로 문자와 16×16 도트 그림을 주고받는 무료 메신저 (PWA)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="M323.">
+<meta property="og:title" content="M323. Link — 4자리 통신코드 메신저">
+<meta property="og:description" content="4자리 통신코드로 문자와 16×16 도트 그림을 주고받는 무료 크로스플랫폼 메신저">
+<meta property="og:url" content="https://mac323.com/link/">
+<meta property="og:image" content="https://mac323.com/link/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="M323. Link">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<style>
+  :root{
+    --bg:#F2F4F6;
+    --card:#FFFFFF;
+    --ink:#191F28;
+    --ink2:#4E5968;
+    --ink3:#8B95A1;
+    --line:#E5E8EB;
+    --line2:#F2F4F6;
+    --blue:#3182F6;
+    --blue-dark:#1B64DA;
+    --blue-soft:#E8F3FF;
+    --red:#F04452;
+    --red-soft:#FDECEC;
+    --green:#00B871;
+    --green-soft:#E5F8F1;
+    --yellow:#FFC342;
+    --radius:24px;
+    --radius-sm:16px;
+    --shadow:0 1px 2px rgba(25,31,40,.03), 0 6px 20px rgba(25,31,40,.05);
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ margin:0; padding:0; }
+  html{ overflow-x:hidden; }
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;
+    font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased;
+    overflow-x:hidden; min-height:100vh;
+  }
+  button, input, select{ font-family:inherit; font-size:inherit; }
+  button{ cursor:pointer; }
+  [hidden]{ display:none !important; }
+  code{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; background:var(--line2); padding:1px 5px; border-radius:6px; }
+
+  /* ── 공통 컴포넌트 ── */
+  .card{ background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px; min-width:0; }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    height:44px; padding:0 16px; border:none; border-radius:14px;
+    font-weight:700; font-size:15px; letter-spacing:-.2px; white-space:nowrap;
+    background:var(--line2); color:var(--ink); transition:transform .08s, background .15s, opacity .15s;
+  }
+  .btn:active{ transform:scale(.97); }
+  .btn.primary{ background:var(--blue); color:#fff; }
+  .btn.primary:hover{ background:var(--blue-dark); }
+  .btn.primary:disabled{ background:#C9D3DF; color:#fff; cursor:not-allowed; transform:none; }
+  .btn.ghost{ background:var(--line2); color:var(--ink2); }
+  .btn.ghost:hover{ background:#E9EDF1; }
+  .btn.small{ height:34px; padding:0 11px; border-radius:11px; font-size:13px; }
+  .btn.wide{ width:100%; }
+  .btn.google{ background:#fff; border:1px solid var(--line); color:var(--ink); width:100%; margin-bottom:12px; }
+  .btn.google:hover{ background:#FAFBFC; }
+  .input{
+    width:100%; min-width:0; height:46px; padding:0 14px; border:1px solid var(--line);
+    border-radius:14px; background:#fff; color:var(--ink); outline:none; font-size:15px;
+  }
+  .input:focus{ border-color:var(--blue); box-shadow:0 0 0 3px rgba(49,130,246,.14); }
+  .select{
+    height:42px; padding:0 12px; border:1px solid var(--line); border-radius:13px; background:#fff; color:var(--ink);
+    max-width:100%; min-width:0; flex:1;
+  }
+  .label{ display:block; font-size:12.5px; font-weight:700; color:var(--ink2); margin:10px 0 6px; }
+  .label .input{ margin-top:5px; font-weight:500; }
+  .row-input{ display:flex; gap:8px; align-items:center; min-width:0; }
+  .row-input .input{ flex:1; }
+  .row-input .btn{ flex-shrink:0; }
+  .msg{ margin:10px 0 0; font-size:13px; font-weight:600; color:var(--red); }
+  .msg.ok{ color:var(--green); }
+  .msg[hidden]{ display:none; }
+
+  /* ── 토스트 ── */
+  .toast{
+    position:fixed; left:50%; bottom:24px; transform:translateX(-50%);
+    max-width:calc(100vw - 32px); padding:11px 18px; border-radius:999px;
+    background:rgba(25,31,40,.92); color:#fff; font-size:13.5px; font-weight:600;
+    box-shadow:0 10px 28px rgba(0,0,0,.18); z-index:100; text-align:center;
+  }
+
+  /* ── 인증/가입 화면 ── */
+  .auth-screen{ padding:28px 16px 48px; }
+  .auth-wrap{ max-width:460px; margin:0 auto; }
+  .brand-row{ display:flex; align-items:center; gap:14px; margin:8px 4px 18px; }
+  .brand-badge{
+    width:56px; height:56px; border-radius:18px; background:var(--blue); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px; letter-spacing:-1px; flex-shrink:0;
+  }
+  .brand-title{ margin:0; font-size:26px; letter-spacing:-.8px; line-height:1.15; }
+  .brand-title span{ color:var(--blue); }
+  .brand-sub{ margin:4px 0 0; color:var(--ink2); font-size:13.5px; }
+  .auth-card{ margin-bottom:12px; }
+  .card-title{ margin:0 0 4px; font-size:18px; letter-spacing:-.4px; }
+  .card-sub{ margin:0 0 12px; color:var(--ink2); font-size:13.5px; }
+  .or-row{ display:flex; align-items:center; gap:10px; margin:12px 0; color:var(--ink3); font-size:12.5px; font-weight:700; }
+  .or-row::before,.or-row::after{ content:""; height:1px; background:var(--line); flex:1; }
+  .mini-tabs{ display:flex; gap:6px; background:var(--line2); padding:4px; border-radius:13px; margin-bottom:6px; }
+  .mini-tab{ flex:1; height:36px; border:none; border-radius:10px; background:transparent; color:var(--ink2); font-weight:700; font-size:13px; }
+  .mini-tab.active{ background:#fff; color:var(--blue); box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  .auth-foot{ color:var(--ink3); font-size:12px; margin:14px 6px 0; line-height:1.55; }
+
+  /* ── 메인 상단 바 ── */
+  .wrap{ max-width:1120px; margin:0 auto; padding:16px 18px 40px; }
+  .topbar{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:2px 2px 14px; flex-wrap:wrap; }
+  .top-left{ display:flex; align-items:center; gap:8px; min-width:0; }
+  .logo-dot{ font-size:21px; font-weight:800; letter-spacing:-.7px; white-space:nowrap; }
+  .logo-dot span{ color:var(--blue); }
+  .free-pill{ display:inline-flex; align-items:center; height:24px; padding:0 9px; border-radius:999px; background:var(--blue-soft); color:var(--blue); font-size:12px; font-weight:800; }
+  .top-right{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; min-width:0; }
+  .account-btn{ max-width:170px; overflow:hidden; }
+  .account-btn .acc-avatar{
+    width:24px; height:24px; border-radius:50%; background:var(--blue); color:#fff; font-size:12px; font-weight:800;
+    display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .account-btn span.nm{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .wifi-btn{ background:var(--blue-soft); color:var(--blue-dark); font-weight:800; }
+
+  /* ── 메인 레이아웃 ── */
+  .layout{ display:grid; grid-template-columns:minmax(0,390px) minmax(0,1fr); gap:16px; align-items:start; }
+  .col-left,.col-right{ display:flex; flex-direction:column; gap:14px; min-width:0; }
+  .card-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+  .card-eyebrow{ font-size:13px; font-weight:800; color:var(--ink2); letter-spacing:-.1px; }
+  .sync-badge{ display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:800; color:var(--ink3); background:var(--line2); padding:4px 9px; border-radius:999px; }
+  .sync-badge.cloud{ color:var(--green); background:var(--green-soft); }
+  .sync-badge.local{ color:#8A6B00; background:#FFF6D9; }
+
+  .sync-notice{
+    margin:0 0 12px; padding:11px 13px; border-radius:14px; background:#FFF8E6; color:#7A5B00;
+    font-size:12.5px; font-weight:600; line-height:1.5; overflow-wrap:anywhere;
+  }
+
+  /* 새 와이파이 배너 */
+  .banner-new{
+    display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    background:var(--blue-soft); border:1px solid #CFE2FF; border-radius:16px; padding:12px 13px; margin-bottom:12px;
+  }
+  .banner-text{ font-size:13.5px; font-weight:800; color:#0F4CA8; flex:1; min-width:170px; }
+  .banner-new .btn{ flex-shrink:0; }
+
+  /* 내 코드 카드 */
+  .code-box{ text-align:center; padding:8px 0 4px; }
+  .my-code{
+    font-size:52px; font-weight:800; letter-spacing:6px; line-height:1.1; color:var(--ink);
+    font-variant-numeric:tabular-nums; min-height:58px;
+  }
+  .my-code.has-code{ color:var(--blue); }
+  .my-code.pulse{ animation:pop .35s ease; }
+  @keyframes pop{ 0%{ transform:scale(.94); } 100%{ transform:scale(1); } }
+  .code-caption{ font-size:12.5px; color:var(--ink3); font-weight:600; margin-top:4px; overflow-wrap:anywhere; }
+  .code-actions{ display:flex; gap:8px; margin-top:10px; }
+  .code-actions .btn{ flex:1; }
+  .net-row{ margin-top:14px; padding-top:14px; border-top:1px solid var(--line2); }
+  .net-label{ display:block; font-size:12px; font-weight:800; color:var(--ink3); margin-bottom:6px; }
+  .net-controls{ display:flex; gap:8px; }
+  .net-row .row-input{ margin-top:8px; }
+  .honest-note{ margin:12px 0 0; font-size:11.5px; color:var(--ink3); line-height:1.55; overflow-wrap:anywhere; }
+
+  /* 통신기기 목록 */
+  .peer-list{ display:flex; flex-direction:column; gap:8px; }
+  .peer-empty{ color:var(--ink3); font-size:13px; margin:6px 0; }
+  .peer-item{
+    display:flex; align-items:center; gap:10px; padding:10px 10px; border-radius:16px; background:var(--line2);
+    cursor:pointer; border:2px solid transparent; min-width:0;
+  }
+  .peer-item.active{ border-color:var(--blue); background:var(--blue-soft); }
+  .peer-avatar{
+    width:38px; height:38px; border-radius:50%; background:#fff; color:var(--blue); font-weight:800; font-size:15px;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; border:1px solid var(--line);
+  }
+  .peer-info{ flex:1; min-width:0; }
+  .peer-alias{ font-weight:800; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .peer-code{ font-size:12px; color:var(--ink2); font-weight:600; }
+  .peer-btns{ display:flex; gap:4px; flex-shrink:0; }
+  .peer-btns .btn{ height:30px; padding:0 8px; font-size:12px; border-radius:9px; }
+
+  /* 채팅 */
+  .chat-card{ display:flex; flex-direction:column; min-height:560px; padding:0; overflow:hidden; }
+  .chat-empty{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--ink3); text-align:center; padding:40px 22px; gap:8px; }
+  .empty-emoji{ width:64px; height:64px; border-radius:20px; background:var(--line2); color:var(--ink3); font-weight:800; display:flex; align-items:center; justify-content:center; font-size:17px; }
+  .chat-empty p{ margin:0; font-size:13.5px; line-height:1.6; }
+  .chat-view{ display:flex; flex-direction:column; flex:1; min-height:560px; min-width:0; }
+  .chat-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:16px 18px; border-bottom:1px solid var(--line2); flex-wrap:wrap; }
+  .chat-alias{ font-weight:800; font-size:16px; overflow-wrap:anywhere; }
+  .chat-code{ font-size:12px; color:var(--ink3); font-weight:700; }
+  .chat-messages{ flex:1; overflow-y:auto; padding:16px 18px; display:flex; flex-direction:column; gap:10px; min-height:240px; max-height:360px; }
+  .chat-placeholder{ color:var(--ink3); font-size:13px; text-align:center; margin:auto; }
+  .msg-row{ display:flex; min-width:0; }
+  .msg-row.mine{ justify-content:flex-end; }
+  .msg-row.theirs{ justify-content:flex-start; }
+  .bubble{ max-width:78%; min-width:0; border-radius:18px; padding:10px 12px 7px; overflow-wrap:anywhere; }
+  .msg-row.mine .bubble{ background:var(--blue); color:#fff; border-bottom-right-radius:6px; }
+  .msg-row.theirs .bubble{ background:var(--line2); color:var(--ink); border-bottom-left-radius:6px; }
+  .bubble-text{ font-size:14px; line-height:1.45; white-space:pre-wrap; }
+  .msg-doodle{ display:block; width:128px; height:128px; max-width:100%; border-radius:10px; image-rendering:pixelated; margin-bottom:6px; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .bubble-time{ font-size:10.5px; opacity:.62; text-align:right; margin-top:2px; font-weight:600; }
+
+  .composer{ border-top:1px solid var(--line2); padding:12px 16px 14px; background:#fff; }
+  .composer-row{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .composer-row .input{ flex:1 1 150px; height:44px; }
+  .composer-meta{ display:flex; justify-content:space-between; gap:8px; margin-top:6px; font-size:11.5px; color:var(--ink3); font-weight:600; flex-wrap:wrap; }
+  .doodle-panel{ margin-top:10px; padding-top:10px; border-top:1px dashed var(--line); }
+  .doodle-top{ display:flex; gap:12px; flex-wrap:wrap; align-items:flex-start; }
+  #doodleCanvas{
+    width:208px; height:208px; max-width:100%; flex-shrink:0; border:1px solid var(--line); border-radius:12px;
+    touch-action:none; cursor:crosshair; background:#fff;
+  }
+  .doodle-side{ flex:1; min-width:104px; display:flex; flex-direction:column; gap:8px; }
+  .palette{ display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  .swatch{ width:28px; height:28px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px var(--line); padding:0; }
+  .swatch.active{ box-shadow:0 0 0 2px var(--blue); }
+  .swatch.eraser{ width:auto; height:28px; padding:0 9px; border-radius:999px; background:#fff; font-size:11px; font-weight:700; color:var(--ink2); box-shadow:0 0 0 1px var(--line); }
+  .presets{ display:flex; gap:5px; flex-wrap:wrap; align-items:center; }
+  .presets-label{ font-size:11px; font-weight:800; color:var(--ink3); }
+
+  /* ── 모달 ── */
+  .modal-backdrop{
+    position:fixed; inset:0; background:rgba(25,31,40,.42); z-index:60;
+    display:flex; align-items:center; justify-content:center; padding:16px;
+  }
+  .modal{
+    background:#fff; border-radius:24px; box-shadow:0 18px 50px rgba(0,0,0,.18);
+    width:min(460px, calc(100vw - 24px)); max-height:calc(100vh - 32px); overflow-y:auto; padding:20px;
+  }
+  .modal.wifi-modal{ width:min(500px, calc(100vw - 24px)); }
+  .modal.account-modal{ width:min(560px, calc(100vw - 24px)); }
+  .modal-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; }
+  .modal-head h2{ margin:0; font-size:19px; letter-spacing:-.4px; }
+  .close-x{ width:34px; height:34px; border:none; border-radius:50%; background:var(--line2); color:var(--ink2); font-size:20px; line-height:1; flex-shrink:0; }
+
+  /* 와이파이 모달 */
+  .wifi-current{ background:var(--blue-soft); color:#0F4CA8; font-weight:800; font-size:14px; padding:12px 14px; border-radius:16px; overflow-wrap:anywhere; }
+  .wifi-current .dot-on{ color:var(--green); }
+  .wifi-section-title{ font-size:12px; font-weight:800; color:var(--ink3); margin:14px 2px 6px; }
+  .wifi-list{ display:flex; flex-direction:column; gap:7px; }
+  .wifi-item{
+    display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%;
+    padding:12px 13px; border-radius:15px; border:1px solid var(--line); background:#fff; color:var(--ink); text-align:left;
+  }
+  .wifi-item:hover{ background:#FAFBFC; }
+  .wifi-item.active{ border-color:var(--blue); background:var(--blue-soft); }
+  .wifi-item-name{ font-weight:800; font-size:14px; min-width:0; overflow-wrap:anywhere; }
+  .wifi-item-name em{ font-style:normal; font-size:11px; color:var(--blue); font-weight:800; margin-left:4px; }
+  .wifi-code-badge{ background:var(--blue); color:#fff; font-weight:800; font-size:13px; padding:4px 10px; border-radius:999px; letter-spacing:1px; flex-shrink:0; font-variant-numeric:tabular-nums; }
+  .wifi-code-none{ color:var(--ink3); font-size:12px; font-weight:700; flex-shrink:0; }
+  .pi-note{ margin:12px 0 0; font-size:12px; color:var(--ink2); background:var(--line2); padding:10px 12px; border-radius:12px; line-height:1.55; overflow-wrap:anywhere; }
+
+  /* 계정 모달 */
+  .acc-profile{ display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+  .acc-avatar-lg{ width:48px; height:48px; border-radius:50%; background:var(--blue); color:#fff; font-size:19px; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .acc-name{ font-size:17px; font-weight:800; overflow-wrap:anywhere; }
+  .acc-mode{ font-size:12.5px; color:var(--ink2); font-weight:600; overflow-wrap:anywhere; }
+  .acc-block{ border-top:1px solid var(--line2); padding-top:14px; margin-top:14px; }
+  .acc-block-title{ font-size:13px; font-weight:800; color:var(--ink2); margin-bottom:8px; }
+  .acc-count{ color:var(--ink3); font-weight:700; margin-left:4px; }
+  .acc-row{ display:flex; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap; }
+  .acc-k{ font-size:12.5px; color:var(--ink3); font-weight:700; width:82px; flex-shrink:0; }
+  .acc-v{ font-weight:800; font-size:14px; overflow-wrap:anywhere; flex:1; min-width:0; }
+  .acc-codes{ display:flex; flex-direction:column; gap:8px; }
+  .acc-empty{ color:var(--ink3); font-size:13px; margin:4px 0; }
+  .acc-code-item{
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:11px 12px; border-radius:16px; background:var(--line2); min-width:0;
+  }
+  .acc-code-info{ flex:1; min-width:120px; }
+  .acc-code-wifi{ font-weight:800; font-size:14px; overflow-wrap:anywhere; }
+  .acc-code-dev{ font-weight:600; color:var(--ink2); font-size:12px; }
+  .acc-code-sub{ font-size:11.5px; color:var(--ink3); font-weight:600; }
+  .acc-code-badge{ background:var(--blue); color:#fff; font-weight:800; font-size:15px; padding:5px 12px; border-radius:12px; letter-spacing:1.5px; font-variant-numeric:tabular-nums; }
+  .acc-code-btns{ display:flex; gap:4px; flex-wrap:wrap; }
+  .acc-code-btns .btn{ height:30px; padding:0 8px; font-size:12px; border-radius:9px; }
+  .acc-foot{ display:flex; gap:8px; margin-top:16px; flex-wrap:wrap; }
+  .acc-foot .btn{ flex:1; }
+
+  @media (max-width: 860px){
+    .layout{ grid-template-columns:minmax(0,1fr); }
+    .chat-card,.chat-view{ min-height:440px; }
+    .chat-messages{ max-height:300px; }
+    .wrap{ padding:12px 12px 34px; }
+    .card{ padding:16px; }
+    .my-code{ font-size:46px; }
+  }
+  @media (max-width: 420px){
+    .topbar{ padding-bottom:10px; }
+    .account-btn{ max-width:130px; }
+    .composer{ padding:10px 12px 12px; }
+    .chat-head{ padding:13px 14px; }
+    .chat-messages{ padding:12px 14px; }
+    .modal{ padding:16px; }
+    .banner-new .banner-text{ min-width:0; flex-basis:100%; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ══════════ 1. 최초 진입 / 가입 화면 ══════════ -->
+  <section id="screenAuth" class="auth-screen">
+    <div class="auth-wrap">
+      <div class="brand-row">
+        <div class="brand-badge" aria-hidden="true">•_•</div>
+        <div>
+          <h1 class="brand-title">M323<span>.</span> Link</h1>
+          <p class="brand-sub">4자리 통신코드로 문자와 16×16 도트 그림을 주고받는 무료 메신저</p>
+        </div>
+      </div>
+
+      <div class="card auth-card">
+        <h2 class="card-title">mac323.com 고유번호로 연결</h2>
+        <p class="card-sub">mac323.com에 로그인한 뒤 <b>M323. Link 연동 고유번호 발급</b>을 누르면 <code>MLK-XXXXXX</code> 번호가 나와요. 그 번호를 그대로 입력하세요.</p>
+        <div class="row-input">
+          <input id="tokenInput" class="input" type="text" inputmode="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MLK-XXXXXX" aria-label="mac323.com 연동 고유번호">
+          <button id="tokenConnectBtn" class="btn primary" type="button">고유번호로 연결</button>
+        </div>
+        <p id="tokenMsg" class="msg" role="alert" hidden></p>
+      </div>
+
+      <div class="or-row"><span>또는</span></div>
+
+      <div class="card auth-card">
+        <h2 class="card-title">아예 새로 가입</h2>
+        <p class="card-sub">Google 계정으로 바로 시작하거나, 이메일·닉네임·비밀번호로 새 계정을 만들어요.</p>
+        <button id="googleBtn" class="btn google" type="button">
+          <svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.5l6.2 5.2C37 38.4 44 33 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>
+          Google로 계속하기
+        </button>
+
+        <div class="mini-tabs" role="tablist" aria-label="이메일 가입 또는 로그인">
+          <button id="tabSignup" class="mini-tab active" type="button" role="tab" aria-selected="true">이메일로 가입</button>
+          <button id="tabLogin" class="mini-tab" type="button" role="tab" aria-selected="false">이메일로 로그인</button>
+        </div>
+
+        <form id="signupForm" novalidate>
+          <label class="label" for="suNick">닉네임<input id="suNick" class="input" type="text" maxlength="20" autocomplete="nickname" placeholder="앱에서 표시할 이름 (최대 20자)"></label>
+          <label class="label" for="suEmail">이메일<input id="suEmail" class="input" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"></label>
+          <label class="label" for="suPw">비밀번호<input id="suPw" class="input" type="password" autocomplete="new-password" placeholder="6자 이상"></label>
+          <label class="label" for="suPw2">비밀번호 확인<input id="suPw2" class="input" type="password" autocomplete="new-password" placeholder="비밀번호를 한 번 더 입력"></label>
+          <button id="signupBtn" class="btn primary wide" type="submit">가입하고 시작하기</button>
+        </form>
+
+        <form id="loginForm" novalidate hidden>
+          <label class="label" for="liEmail">이메일<input id="liEmail" class="input" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"></label>
+          <label class="label" for="liPw">비밀번호<input id="liPw" class="input" type="password" autocomplete="current-password" placeholder="비밀번호"></label>
+          <button id="loginBtn" class="btn primary wide" type="submit">로그인</button>
+        </form>
+        <p id="authMsg" class="msg" role="alert" hidden></p>
+      </div>
+
+      <p class="auth-foot">M323. Link는 무료예요. 브라우저 보안 정책상 와이파이 이름(SSID)은 직접 읽을 수 없어 직접 선택·입력하며, 라즈베리파이·PC 파이썬 에이전트는 실제 SSID를 자동으로 넘겨줘요.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ 2. 메인 화면 ══════════ -->
+  <section id="screenMain" hidden>
+    <div class="wrap">
+      <header class="topbar">
+        <div class="top-left">
+          <div class="logo-dot">M323<span>.</span> Link</div>
+          <span class="free-pill">무료</span>
+        </div>
+        <div class="top-right">
+          <button id="wifiConnectBtn" class="btn small wifi-btn" type="button" hidden>Wi-Fi 연결</button>
+          <button id="accountBtn" class="btn small ghost account-btn" type="button" aria-label="계정 열기">
+            <span class="acc-avatar" id="accountAvatar">U</span><span class="nm" id="accountBtnName">계정</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="layout">
+        <div class="col-left">
+          <!-- 내 통신코드 카드 -->
+          <div class="card code-card">
+            <div class="card-head">
+              <span class="card-eyebrow">내 통신코드</span>
+              <span id="syncBadge" class="sync-badge">연결 중…</span>
+            </div>
+            <div id="syncNotice" class="sync-notice" hidden></div>
+
+            <div id="newWifiBanner" class="banner-new" hidden>
+              <span class="banner-text">새로운 코드를 발급해야 메시지를 보낼 수 있어요.</span>
+              <button id="bannerIssueBtn" class="btn primary small" type="button">통신코드 발급</button>
+            </div>
+
+            <div id="codeBox" class="code-box">
+              <div id="myCodeDisplay" class="my-code">----</div>
+              <div id="myCodeCaption" class="code-caption">현재 와이파이에 발급된 코드가 없어요</div>
+            </div>
+
+            <div class="code-actions">
+              <button id="codeMainBtn" class="btn primary" type="button">통신코드 발급하기</button>
+              <button id="copyCodeBtn" class="btn ghost" type="button" hidden>복사</button>
+            </div>
+
+            <div class="net-row">
+              <label class="net-label" for="ssidSelect">현재 와이파이 (네트워크 이름)</label>
+              <div class="net-controls">
+                <select id="ssidSelect" class="select" aria-label="현재 와이파이 선택"></select>
+                <button id="ssidToggleBtn" class="btn small ghost" type="button">추가</button>
+              </div>
+              <div id="ssidAddRow" class="row-input" hidden>
+                <input id="ssidInput" class="input" type="text" maxlength="32" placeholder="새 와이파이 이름 (예: U+)" aria-label="새 와이파이 이름">
+                <button id="ssidAddBtn" class="btn small primary" type="button">추가</button>
+              </div>
+              <p class="honest-note">브라우저 보안 정책상 실제 와이파이 이름(SSID)은 읽을 수 없어요. 라즈베리파이·PC 파이썬 에이전트는 SSID 자동 감지 지원 (<code>?ssid=KT2026&amp;device=pi3bp</code>).</p>
+            </div>
+          </div>
+
+          <!-- 통신기기 -->
+          <div class="card peers-card">
+            <div class="card-head">
+              <span class="card-eyebrow">통신기기</span>
+              <button id="addPeerBtn" class="btn small primary" type="button">＋ 통신기기 추가</button>
+            </div>
+            <div id="peerList" class="peer-list"></div>
+          </div>
+        </div>
+
+        <div class="col-right">
+          <div class="card chat-card">
+            <div id="chatEmpty" class="chat-empty">
+              <div class="empty-emoji">•_•</div>
+              <p>왼쪽에서 대화할 통신기기를 선택하거나<br><b>＋ 통신기기 추가</b>로 상대의 4자리 통신코드를 등록해 보세요.</p>
+            </div>
+            <div id="chatView" class="chat-view" hidden>
+              <div class="chat-head">
+                <div>
+                  <div id="chatPeerAlias" class="chat-alias"></div>
+                  <div id="chatPeerCode" class="chat-code"></div>
+                </div>
+                <button id="editPeerBtn" class="btn small ghost" type="button">별명 수정</button>
+              </div>
+              <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+              <div class="composer">
+                <div class="composer-row">
+                  <input id="msgInput" class="input" type="text" maxlength="80" placeholder="메시지 (최대 80자)" aria-label="메시지 입력">
+                  <button id="doodleToggleBtn" class="btn small ghost" type="button">16×16 도트</button>
+                  <button id="sendBtn" class="btn primary" type="button" disabled>보내기</button>
+                </div>
+                <div class="composer-meta">
+                  <span id="charCount">0/80</span>
+                  <span id="sendHint"></span>
+                </div>
+                <div id="doodlePanel" class="doodle-panel" hidden>
+                  <div class="doodle-top">
+                    <canvas id="doodleCanvas" width="256" height="256" aria-label="16×16 도트 그림판"></canvas>
+                    <div class="doodle-side">
+                      <div class="palette" id="palette" role="group" aria-label="4색 팔레트">
+                        <button class="swatch active" data-color="1" style="background:#3182F6" type="button" aria-label="파랑" title="파랑"></button>
+                        <button class="swatch" data-color="2" style="background:#1D1D1F" type="button" aria-label="검정" title="검정"></button>
+                        <button class="swatch" data-color="3" style="background:#FF5A5F" type="button" aria-label="빨강" title="빨강"></button>
+                        <button class="swatch" data-color="4" style="background:#FFC342" type="button" aria-label="노랑" title="노랑"></button>
+                        <button class="swatch eraser" data-color="0" type="button" aria-label="지우기" title="지우기">지우기</button>
+                      </div>
+                      <div class="presets">
+                        <span class="presets-label">프리셋</span>
+                        <button class="btn small ghost preset" data-preset="heart" type="button">하트</button>
+                        <button class="btn small ghost preset" data-preset="smile" type="button">스마일</button>
+                        <button class="btn small ghost preset" data-preset="bolt" type="button">번개</button>
+                      </div>
+                      <button id="clearDoodleBtn" class="btn small ghost" type="button">전체지우기</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- 통신기기 추가 모달 -->
+<div class="modal-backdrop" id="peerModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="통신기기 추가">
+    <div class="modal-head"><h2>통신기기 추가</h2><button class="close-x" data-close="peerModal" type="button" aria-label="닫기">×</button></div>
+    <label class="label" for="peerCodeInput">상대 기기의 4자리 통신코드<input id="peerCodeInput" class="input" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="예: 3024"></label>
+    <label class="label" for="peerAliasInput">원하는 별명<input id="peerAliasInput" class="input" type="text" maxlength="20" autocomplete="off" placeholder="예: 내 방 Pi 3B+"></label>
+    <p id="peerMsg" class="msg" role="alert" hidden></p>
+    <button id="peerSaveBtn" class="btn primary wide" type="button" style="margin-top:12px">추가</button>
+  </div>
+</div>
+
+<!-- 통신기기 별명 수정 모달 -->
+<div class="modal-backdrop" id="editPeerModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="통신기기 별명 수정">
+    <div class="modal-head"><h2>별명 수정</h2><button class="close-x" data-close="editPeerModal" type="button" aria-label="닫기">×</button></div>
+    <p id="editPeerCodeLabel" class="card-sub"></p>
+    <label class="label" for="editPeerAliasInput">원하는 별명<input id="editPeerAliasInput" class="input" type="text" maxlength="20" autocomplete="off" placeholder="예: 내 방 Pi 3B+"></label>
+    <p id="editPeerMsg" class="msg" role="alert" hidden></p>
+    <button id="editPeerSaveBtn" class="btn primary wide" type="button" style="margin-top:12px">저장</button>
+  </div>
+</div>
+
+<!-- Wi-Fi 연결 모달 (Raspberry Pi에서만 표시) -->
+<div class="modal-backdrop" id="wifiModal" hidden>
+  <div class="modal wifi-modal" role="dialog" aria-modal="true" aria-label="Wi-Fi 연결">
+    <div class="modal-head"><h2>Wi-Fi 연결</h2><button class="close-x" data-close="wifiModal" type="button" aria-label="닫기">×</button></div>
+    <div id="wifiCurrent" class="wifi-current">● 연결 상태 확인 중…</div>
+    <div class="wifi-section-title">저장된 와이파이</div>
+    <div id="wifiSavedList" class="wifi-list"></div>
+    <div class="wifi-section-title">새 와이파이 연결</div>
+    <div class="row-input">
+      <input id="wifiNewInput" class="input" type="text" maxlength="32" placeholder="새 와이파이 이름 (예: U+)" aria-label="새 와이파이 이름">
+      <button id="wifiNewConnectBtn" class="btn primary" type="button">연결</button>
+    </div>
+    <p id="wifiMsg" class="msg" role="alert" hidden></p>
+    <p class="pi-note">라즈베리파이에서는 로컬 Pi 에이전트(nmcli)가 Wi-Fi를 <b>시스템 영구 프로필</b>로 저장해, 앱을 나가거나 재부팅해도 연결이 계속 유지돼요.</p>
+    <p class="honest-note">웹 브라우저는 보안상 기기 실제 와이파이 설정을 변경할 수 없어, 여기서 선택한 네트워크 기준으로 코드가 전환돼요. (라즈베리파이 파이썬 에이전트는 실제 SSID 자동 감지 연동)</p>
+  </div>
+</div>
+
+<!-- 계정 모달 -->
+<div class="modal-backdrop" id="accountModal" hidden>
+  <div class="modal account-modal" role="dialog" aria-modal="true" aria-label="계정">
+    <div class="modal-head"><h2>계정</h2><button class="close-x" data-close="accountModal" type="button" aria-label="닫기">×</button></div>
+    <div id="accountBody" class="account-body"></div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {
+  getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
+  signOut, onAuthStateChanged, setPersistence, browserLocalPersistence,
+  createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {
+  getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, deleteDoc, query, where, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+/* ── Firebase 설정 (공개 웹 앱 설정 — 비밀값 아님) ── */
+const firebaseConfig = {
+  apiKey: "AIzaSyCv-BcNrscHq6d7ZLftglLlGo2AgtMFcbA",
+  authDomain: "mac323-f97af.firebaseapp.com",
+  projectId: "mac323-f97af",
+  storageBucket: "mac323-f97af.firebasestorage.app",
+  messagingSenderId: "338772633848",
+  appId: "1:338772633848:web:180dc853f4000c4be5730d"
+};
+
+/* ── 상수 ── */
+const LS_KEY = 'm323link_v2_state';
+const TOKEN_LOOKUP_KEY = 'mac323_link_token_lookup';
+const TOKEN_RE = /^MLK-[A-HJ-NP-Z2-9]{6}$/;
+const CODE_RE = /^[1-9][0-9]{3}$/;
+const PALETTE = { 1: '#3182F6', 2: '#1D1D1F', 3: '#FF5A5F', 4: '#FFC342' };
+const PRESETS = {
+  heart: "0000000000000000033300000000333033333000000333333333330000333333333333333333333333333333333333330333333333333330003333333333330000033333333330000000333333330000000003333330000000000033330000000000000330000000000000000000000000000000000000000000000000000000",
+  smile: "0000000000000000000000000000000000000444444000000004444444444000000444444444400000444244442444000044424444244400004444444444440000444444444444000044244444424400004442222224440000044444444440000004444444444000000004444440000000000000000000000000000000000000",
+  bolt: "0000000000000000000000000444400000000000444400000000000444400000000000444400000000000444400000000000444444444000000000044440000000000044440000000000044440000000000044440000000000044440000000000044440000000000000044000000000000000000000000000000000000000000"
+};
+
+const $ = (id) => document.getElementById(id);
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+  });
+}
+function tsMs(v) {
+  if (v == null) return 0;
+  if (typeof v === 'number') return v;
+  if (typeof v === 'string') { const n = Number(v); if (!isNaN(n) && v.trim() !== '') return n; const p = Date.parse(v); return isNaN(p) ? 0 : p; }
+  if (typeof v.toMillis === 'function') { try { return v.toMillis(); } catch (e) {} }
+  if (typeof v.seconds === 'number') return v.seconds * 1000 + Math.floor((v.nanoseconds || 0) / 1e6);
+  if (typeof v.__ts === 'string') return Date.now();
+  return 0;
+}
+function fmtTime(ms) {
+  if (!ms) return '';
+  const d = new Date(ms + 9 * 3600 * 1000);
+  const p = (n) => String(n).padStart(2, '0');
+  return p(d.getUTCMonth() + 1) + '.' + p(d.getUTCDate()) + ' ' + p(d.getUTCHours()) + ':' + p(d.getUTCMinutes());
+}
+
+/* ── 상태 (localStorage 영구 저장) ── */
+function defaultState() {
+  return { v: 2, deviceId: '', deviceType: '일반 기기', ssid: '', knownSsids: [], codes: {}, peers: [], messages: [], selectedPeer: '', account: null };
+}
+let state = defaultState();
+let account = null;
+let fbUser = null;
+let currentEntry = null;
+let auth = null, db = null;
+let codeBusy = false, sending = false;
+let syncOnline = false;
+let syncStatus = 'idle';        // idle | pending | cloud | local
+let piUrlMode = false;
+let piAgentAvailable = false;
+let renamingKey = null;
+let editingPeerCode = '';
+let pollTimer = null;
+let rulesWarned = false;
+let mainReady = false;
+
+function genDeviceId() {
+  const alphabet = 'abcdefghijkmnpqrstuvwxyz23456789';
+  let s = 'dev-';
+  for (let i = 0; i < 6; i++) s += alphabet[Math.floor(Math.random() * alphabet.length)];
+  return s;
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) { const p = JSON.parse(raw); if (p && typeof p === 'object') state = Object.assign(defaultState(), p); }
+  } catch (e) { state = defaultState(); }
+  if (!state.codes || typeof state.codes !== 'object') state.codes = {};
+  if (!Array.isArray(state.peers)) state.peers = [];
+  if (!Array.isArray(state.messages)) state.messages = [];
+  if (!Array.isArray(state.knownSsids)) state.knownSsids = [];
+  if (!state.deviceId) state.deviceId = genDeviceId();
+  if (!state.deviceType) state.deviceType = '일반 기기';
+  saveState();
+}
+function saveState() { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {} }
+function addKnownSsid(ssid) {
+  const s = String(ssid || '').trim().slice(0, 32);
+  if (!s) return;
+  if (!state.knownSsids.includes(s)) state.knownSsids.push(s);
+}
+function b64u(str) {
+  const bytes = new TextEncoder().encode(String(str));
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+}
+function mkDeviceKey(uid, deviceId, ssid) { return 'd_' + b64u(uid || 'local') + '_' + b64u(deviceId) + '_' + b64u(ssid); }
+function accountUid() { return (account && account.uid) ? account.uid : 'local'; }
+function isFirebaseAccount() { return !!(account && account.mode === 'firebase' && fbUser && db); }
+function isCloud() { return isFirebaseAccount() && syncOnline; }
+
+function findLocalEntry(deviceId, ssid) {
+  const uid = accountUid();
+  const key = mkDeviceKey(uid, deviceId || state.deviceId, ssid || state.ssid);
+  const e = state.codes[key];
+  return (e && e.code) ? e : null;
+}
+function entriesForAccount() {
+  const uid = accountUid();
+  return Object.values(state.codes).filter(function (c) { return c && c.code && (c.ownerUid === uid); });
+}
+
+/* ── 토스트/메시지/모달 ── */
+let toastTimer = null;
+function toast(msg) {
+  const el = $('toast');
+  el.textContent = String(msg || '');
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.hidden = true; }, 2400);
+}
+function showMsg(el, text, kind) {
+  if (!el) return;
+  if (!text) { el.hidden = true; el.textContent = ''; el.className = 'msg'; return; }
+  el.textContent = text;
+  el.className = 'msg' + (kind === 'ok' ? ' ok' : '');
+  el.hidden = false;
+}
+function openModal(id) { const el = $(id); if (el) el.hidden = false; }
+function closeModal(id) { const el = $(id); if (el) el.hidden = true; }
+function anyModalOpen() {
+  return ['peerModal', 'editPeerModal', 'wifiModal', 'accountModal'].some(function (id) { const el = $(id); return el && !el.hidden; });
+}
+
+/* ── Pi(라즈베리파이) 감지 ── */
+function piMode() { return piUrlMode || state.deviceType === 'Raspberry Pi' || piAgentAvailable; }
+function renderPiUi() {
+  const btn = $('wifiConnectBtn');
+  if (btn) btn.hidden = !(account && piMode());
+}
+
+/* ══════════════════════════════════════════════════════════════
+   계정 연결 / 인증
+   ══════════════════════════════════════════════════════════════ */
+function tokenFromLocalLookup(tok) {
+  try {
+    const map = JSON.parse(localStorage.getItem(TOKEN_LOOKUP_KEY) || '{}');
+    if (map && map[tok] && map[tok].uid) return map[tok];
+  } catch (e) {}
+  return null;
+}
+function showAuthMsg(text, kind) { showMsg($('authMsg'), text, kind); }
+
+async function connectByToken() {
+  const raw = ($('tokenInput').value || '').toUpperCase().replace(/\s+/g, '');
+  if (!TOKEN_RE.test(raw)) { showMsg($('tokenMsg'), '고유번호 형식이 올바르지 않아요. 예: MLK-AB12CD', 'err'); return; }
+  showMsg($('tokenMsg'), '고유번호를 확인하는 중…', 'ok');
+  let acc = null;
+  let cloudErr = false;
+  if (db) {
+    try {
+      const snap = await getDoc(doc(db, 'link_tokens', raw));
+      if (snap.exists()) {
+        const d = snap.data() || {};
+        if (d.uid) acc = { mode: 'token', uid: String(d.uid), name: String(d.displayName || '회원').slice(0, 40), token: raw };
+      }
+    } catch (e) { cloudErr = true; console.warn('[M323. Link] 고유번호 확인 실패', e && (e.code || e.message)); }
+  }
+  if (!acc) {
+    const local = tokenFromLocalLookup(raw);
+    if (local) acc = { mode: 'token', uid: String(local.uid), name: String(local.displayName || '회원').slice(0, 40), token: raw };
+  }
+  if (!acc) {
+    showMsg($('tokenMsg'), cloudErr
+      ? '지금은 연동 서버 확인이 어려워요. 잠시 후 다시 시도하거나 Google·이메일로 가입해 주세요.'
+      : '고유번호를 찾을 수 없어요. mac323.com에서 발급받은 번호를 확인해 주세요.', 'err');
+    return;
+  }
+  showMsg($('tokenMsg'), '', '');
+  await enterMain(acc);
+  toast('mac323.com 계정과 연결됐어요 · ' + acc.name);
+}
+
+function firebaseAccountFromUser(u, fallbackName) {
+  const nm = String((fallbackName || (u && u.displayName) || (u && u.email ? u.email.split('@')[0] : '') || '회원')).slice(0, 40);
+  return { mode: 'firebase', uid: String(u.uid), name: nm, email: (u && u.email) || '' };
+}
+
+async function linkGoogle() {
+  showAuthMsg('', '');
+  if (!auth) { showAuthMsg('로그인 서비스를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.', 'err'); return; }
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
+  try {
+    const cred = await signInWithPopup(auth, provider);
+    if (cred && cred.user) { fbUser = cred.user; await enterMain(firebaseAccountFromUser(cred.user)); }
+  } catch (err) {
+    const code = (err && err.code) || '';
+    if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return;
+    if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+      try { await signInWithRedirect(auth, provider); } catch (e) {}
+      return;
+    }
+    showAuthMsg('Google 로그인에 실패했어요. 잠시 후 다시 시도해 주세요.', 'err');
+  }
+}
+
+async function handleSignup(e) {
+  e.preventDefault();
+  showAuthMsg('', '');
+  const nick = ($('suNick').value || '').trim();
+  const email = ($('suEmail').value || '').trim();
+  const pw = $('suPw').value || '';
+  const pw2 = $('suPw2').value || '';
+  if (nick.length < 1) { showAuthMsg('닉네임을 입력해 주세요.', 'err'); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showAuthMsg('이메일 형식을 확인해 주세요.', 'err'); return; }
+  if (pw.length < 6) { showAuthMsg('비밀번호는 6자 이상이어야 해요.', 'err'); return; }
+  if (pw !== pw2) { showAuthMsg('비밀번호가 서로 달라요.', 'err'); return; }
+  if (!auth) { showAuthMsg('가입 서비스를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.', 'err'); return; }
+  const btn = $('signupBtn');
+  btn.disabled = true; btn.textContent = '가입 중…';
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, email, pw);
+    const u = cred && cred.user;
+    if (!u) throw new Error('no-user');
+    try { await updateProfile(u, { displayName: nick }); } catch (e) {}
+    try { await sendEmailVerification(u); } catch (e) {}
+    fbUser = u;
+    await enterMain(firebaseAccountFromUser(u, nick));
+    toast('가입 완료! M323. Link에 오신 걸 환영해요');
+  } catch (err) {
+    const c = (err && err.code) || '';
+    if (c === 'auth/email-already-in-use') showAuthMsg('이미 가입된 이메일이에요. ‘이메일로 로그인’을 이용해 주세요.', 'err');
+    else if (c === 'auth/weak-password') showAuthMsg('비밀번호가 너무 쉬워요. 6자 이상으로 해 주세요.', 'err');
+    else if (c === 'auth/invalid-email') showAuthMsg('이메일 형식을 확인해 주세요.', 'err');
+    else showAuthMsg('가입에 실패했어요. 잠시 후 다시 시도해 주세요.', 'err');
+  } finally {
+    btn.disabled = false; btn.textContent = '가입하고 시작하기';
+  }
+}
+
+async function handleLogin(e) {
+  e.preventDefault();
+  showAuthMsg('', '');
+  const email = ($('liEmail').value || '').trim();
+  const pw = $('liPw').value || '';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showAuthMsg('이메일 형식을 확인해 주세요.', 'err'); return; }
+  if (!pw) { showAuthMsg('비밀번호를 입력해 주세요.', 'err'); return; }
+  if (!auth) { showAuthMsg('로그인 서비스를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.', 'err'); return; }
+  const btn = $('loginBtn');
+  btn.disabled = true; btn.textContent = '로그인 중…';
+  try {
+    const cred = await signInWithEmailAndPassword(auth, email, pw);
+    const u = cred && cred.user;
+    if (!u) throw new Error('no-user');
+    fbUser = u;
+    await enterMain(firebaseAccountFromUser(u));
+    toast('로그인했어요');
+  } catch (err) {
+    const c = (err && err.code) || '';
+    if (c === 'auth/invalid-credential' || c === 'auth/wrong-password' || c === 'auth/user-not-found') showAuthMsg('이메일 또는 비밀번호가 올바르지 않아요.', 'err');
+    else showAuthMsg('로그인에 실패했어요. 잠시 후 다시 시도해 주세요.', 'err');
+  } finally {
+    btn.disabled = false; btn.textContent = '로그인';
+  }
+}
+
+async function signOutAccount() {
+  try { if (fbUser && auth) await signOut(auth); } catch (e) {}
+  fbUser = null; account = null; state.account = null; currentEntry = null; saveState();
+  closeModal('accountModal');
+  showAuthScreen();
+  toast('로그아웃했어요');
+}
+function showAuthScreen() {
+  mainReady = false;
+  $('screenAuth').hidden = false;
+  $('screenMain').hidden = true;
+  currentEntry = null;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   메인 진입 / 동기화 상태
+   ══════════════════════════════════════════════════════════════ */
+function updateHeader() {
+  if (!account) return;
+  const nm = account.name || '회원';
+  $('accountBtnName').textContent = nm;
+  $('accountAvatar').textContent = nm.trim().charAt(0).toUpperCase() || 'U';
+  renderPiUi();
+}
+function renderSyncUi() {
+  if (!account) return;
+  const badge = $('syncBadge');
+  const notice = $('syncNotice');
+  if (account.mode !== 'firebase') {
+    badge.textContent = '로컬 모드 · 기기에 저장';
+    badge.className = 'sync-badge local';
+    notice.textContent = 'mac323.com 고유번호로 연결됨 — 통신코드와 대화는 이 브라우저에 저장돼요. Google·이메일로 로그인하면 여러 기기에서도 동기화돼요.';
+    notice.hidden = false;
+    return;
+  }
+  if (syncStatus === 'cloud') {
+    badge.textContent = '● 실시간 동기화';
+    badge.className = 'sync-badge cloud';
+    notice.hidden = true; notice.textContent = '';
+  } else if (syncStatus === 'local') {
+    badge.textContent = '로컬 데모';
+    badge.className = 'sync-badge local';
+    notice.textContent = '실시간 동기화가 아직 준비되지 않아 이 브라우저(로컬 데모)에만 저장돼요. Firebase 보안 규칙(link_*)을 게시하면 자동으로 동기화돼요.';
+    notice.hidden = false;
+  } else {
+    badge.textContent = '연결 중…';
+    badge.className = 'sync-badge';
+    notice.hidden = true; notice.textContent = '';
+  }
+}
+function handleSyncError(err) {
+  const code = (err && (err.code || err.message)) || '';
+  if (!rulesWarned) { console.warn('[M323. Link] 동기화 불가 → 로컬 데모로 전환:', code); rulesWarned = true; }
+  syncOnline = false;
+  syncStatus = 'local';
+  renderSyncUi();
+}
+
+async function enterMain(acc) {
+  mainReady = true;
+  account = acc;
+  state.account = acc;
+  saveState();
+  $('screenAuth').hidden = true;
+  $('screenMain').hidden = false;
+  syncOnline = isFirebaseAccount();
+  syncStatus = syncOnline ? 'pending' : 'local';
+  rulesWarned = false;
+  updateHeader();
+  renderSyncUi();
+  await refreshCurrentEntry();
+  renderAll();
+  renderSyncUi();
+  renderPiUi();
+  if (isCloud()) syncMessages();
+  ensurePolling();
+}
+
+async function refreshCurrentEntry() {
+  let e = findLocalEntry();
+  if (e) { currentEntry = e; return e; }
+  currentEntry = null;
+  if (isCloud()) {
+    try {
+      const uid = accountUid();
+      const key = mkDeviceKey(uid, state.deviceId, state.ssid);
+      const snap = await getDoc(doc(db, 'link_devices', key));
+      if (snap && snap.exists && snap.exists()) {
+        const d = snap.data() || {};
+        if (d.code && CODE_RE.test(String(d.code))) {
+          const ent = {
+            key: key, ownerUid: uid, ownerName: String(d.ownerName || (account && account.name) || '회원').slice(0, 40),
+            deviceId: String(d.deviceId || state.deviceId), ssid: String(d.ssid || state.ssid),
+            code: String(d.code), createdAt: tsMs(d.createdAt) || Date.now()
+          };
+          state.codes[key] = ent; saveState(); currentEntry = ent;
+          if (syncStatus !== 'cloud') syncStatus = 'cloud';
+          return ent;
+        }
+      }
+      if (syncStatus !== 'cloud') syncStatus = 'cloud';
+    } catch (err) { handleSyncError(err); }
+  }
+  return null;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   (기기 × 와이파이)별 4자리 통신코드
+   ══════════════════════════════════════════════════════════════ */
+async function issueCode() {
+  if (!account || codeBusy) return;
+  const exists = findLocalEntry();
+  if (exists) { currentEntry = exists; renderAll(); toast('이미 발급된 통신코드가 있어요: ' + exists.code); return; }
+  codeBusy = true;
+  try {
+    await refreshCurrentEntry();
+    if (currentEntry) { renderAll(); return; }
+    const uid = accountUid();
+    const dkey = mkDeviceKey(uid, state.deviceId, state.ssid);
+    let code = '';
+    for (let i = 0; i < 30; i++) {
+      const cand = String(1000 + Math.floor(Math.random() * 9000));
+      if (Object.values(state.codes).some(function (c) { return c && c.code === cand; })) continue;
+      if (isCloud()) {
+        try {
+          const snap = await getDoc(doc(db, 'link_codes', cand));
+          if (snap && snap.exists && snap.exists()) continue;
+        } catch (err) { handleSyncError(err); }
+      }
+      code = cand; break;
+    }
+    if (!code) code = String(1000 + Math.floor(Math.random() * 9000));
+    const ent = {
+      key: dkey, ownerUid: uid, ownerName: String((account.name || '회원')).slice(0, 40),
+      deviceId: state.deviceId, ssid: state.ssid, code: code, createdAt: Date.now()
+    };
+    state.codes[dkey] = ent; currentEntry = ent; saveState();
+    if (isCloud()) {
+      try {
+        await setDoc(doc(db, 'link_codes', code), {
+          code: code, deviceKey: dkey, uid: uid, wifi: state.ssid, deviceId: state.deviceId,
+          ownerName: ent.ownerName, createdAt: serverTimestamp()
+        });
+        await setDoc(doc(db, 'link_devices', dkey), {
+          deviceKey: dkey, uid: uid, deviceId: state.deviceId, ssid: state.ssid, code: code,
+          ownerName: ent.ownerName, createdAt: serverTimestamp()
+        });
+        syncStatus = 'cloud';
+      } catch (err) { handleSyncError(err); }
+    }
+    renderAll();
+    renderSyncUi();
+    renderAccountModalIfOpen();
+    toast('통신코드 ' + code + '가 발급됐어요!');
+    if (isCloud()) syncMessages();
+  } finally { codeBusy = false; }
+}
+
+function lookupCode() {
+  if (currentEntry) {
+    toast('현재 와이파이(' + state.ssid + ') 통신코드: ' + currentEntry.code);
+    const el = $('myCodeDisplay');
+    el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse');
+  } else {
+    toast('현재 와이파이에 발급된 코드가 없어요');
+  }
+}
+
+async function switchSsid(ssid, opts) {
+  const o = opts || {};
+  const s = String(ssid || '').trim().slice(0, 32);
+  if (!s) return;
+  state.ssid = s;
+  addKnownSsid(s);
+  saveState();
+  await refreshCurrentEntry();
+  renderAll();
+  renderSyncUi();
+  renderWifiModalIfOpen();
+  if (o.closeWifi) closeModal('wifiModal');
+  if (o.toastMsg) toast(o.toastMsg);
+}
+
+function copyText(text) {
+  const t = String(text || '');
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).catch(function () { fallbackCopy(t); });
+      return true;
+    }
+  } catch (e) {}
+  fallbackCopy(t);
+  return true;
+}
+function fallbackCopy(t) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  } catch (e) {}
+}
+
+/* ── 로컬 Pi 에이전트 (/api/wifi/status, /api/wifi/connect) ── */
+async function probePiAgent() {
+  // mac323.com(GitHub Pages 정적 호스팅)에는 로컬 Pi 에이전트 API가 없으므로 불필요한 404 요청을 보내지 않습니다.
+  try {
+    const host = location.hostname || '';
+    if (host === 'mac323.com' || host === 'www.mac323.com' || host === 'mac130323.github.io') return;
+  } catch (e) {}
+  try {
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 1200) : null;
+    const res = await fetch('/api/wifi/status', { headers: { 'Accept': 'application/json' }, signal: ctrl ? ctrl.signal : undefined });
+    if (timer) clearTimeout(timer);
+    if (!res || !res.ok) return;
+    const j = await res.json();
+    if (j && (j.ok === true || j.pi === true || typeof j.ssid === 'string')) {
+      piAgentAvailable = true;
+      if (typeof j.ssid === 'string' && j.ssid.trim()) {
+        const s = j.ssid.trim().slice(0, 32);
+        addKnownSsid(s);
+        state.ssid = s;
+        saveState();
+        if (account) { await refreshCurrentEntry(); renderAll(); }
+      }
+      renderPiUi();
+    }
+  } catch (e) { /* Pi 에이전트 없음 — 일반 브라우저 */ }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   통신기기(피어) 관리
+   ══════════════════════════════════════════════════════════════ */
+function selectedPeer() { return state.peers.find(function (p) { return p.code === state.selectedPeer; }) || null; }
+async function resolvePeerUid(code) {
+  const p = state.peers.find(function (x) { return x.code === code; });
+  if (!p || !isCloud()) return;
+  const localRec = entriesForAccount().find(function (c) { return c.code === code; });
+  if (localRec && localRec.ownerUid) { p.toUid = localRec.ownerUid; saveState(); return; }
+  if (p.toUid) return;
+  try {
+    const snap = await getDoc(doc(db, 'link_codes', code));
+    if (snap && snap.exists && snap.exists()) {
+      const d = snap.data() || {};
+      if (d.uid) { p.toUid = String(d.uid); saveState(); }
+    }
+  } catch (err) { handleSyncError(err); }
+}
+function openPeerModal() {
+  $('peerCodeInput').value = '';
+  $('peerAliasInput').value = '';
+  showMsg($('peerMsg'), '', '');
+  openModal('peerModal');
+  setTimeout(function () { try { $('peerCodeInput').focus(); } catch (e) {} }, 30);
+}
+function savePeerFromModal() {
+  const code = ($('peerCodeInput').value || '').replace(/\D/g, '').slice(0, 4);
+  const alias = ($('peerAliasInput').value || '').trim().slice(0, 20);
+  if (!CODE_RE.test(code)) { showMsg($('peerMsg'), '4자리 통신코드를 입력해 주세요. (예: 3024)', 'err'); return; }
+  if (currentEntry && currentEntry.code === code) { showMsg($('peerMsg'), '내 통신코드는 통신기기로 추가할 수 없어요.', 'err'); return; }
+  const al = alias || ('기기 ' + code);
+  const existing = state.peers.find(function (p) { return p.code === code; });
+  if (existing) { existing.alias = al; }
+  else state.peers.push({ code: code, alias: al, toUid: '', createdAt: Date.now() });
+  state.selectedPeer = code;
+  saveState();
+  closeModal('peerModal');
+  renderAll();
+  toast(existing ? '별명을 수정했어요 · ' + al : '통신기기를 추가했어요 · ' + al);
+  resolvePeerUid(code);
+}
+function openEditPeer(code) {
+  const p = state.peers.find(function (x) { return x.code === code; });
+  if (!p) return;
+  editingPeerCode = code;
+  $('editPeerCodeLabel').textContent = '통신코드 ' + code;
+  $('editPeerAliasInput').value = p.alias || '';
+  showMsg($('editPeerMsg'), '', '');
+  openModal('editPeerModal');
+}
+function saveEditPeer() {
+  const p = state.peers.find(function (x) { return x.code === editingPeerCode; });
+  if (!p) { closeModal('editPeerModal'); return; }
+  const alias = ($('editPeerAliasInput').value || '').trim().slice(0, 20);
+  if (!alias) { showMsg($('editPeerMsg'), '별명을 입력해 주세요.', 'err'); return; }
+  p.alias = alias; saveState();
+  closeModal('editPeerModal');
+  renderAll();
+  toast('별명을 수정했어요 · ' + alias);
+}
+function deletePeer(code) {
+  state.peers = state.peers.filter(function (p) { return p.code !== code; });
+  if (state.selectedPeer === code) state.selectedPeer = '';
+  saveState();
+  renderAll();
+  toast('통신기기를 삭제했어요');
+}
+
+/* ══════════════════════════════════════════════════════════════
+   1:1 메시지 + 16×16 도트 그림
+   ══════════════════════════════════════════════════════════════ */
+let doodle = new Array(256).fill(0);
+let doodleColor = 1;
+let drawingDoodle = false;
+
+function drawDoodle() {
+  const cv = $('doodleCanvas');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, 256, 256);
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 256; i++) {
+    const c = doodle[i];
+    if (c) { ctx.fillStyle = PALETTE[c] || '#3182F6'; ctx.fillRect((i % 16) * 16, Math.floor(i / 16) * 16, 16, 16); }
+  }
+  ctx.strokeStyle = '#E5E8EB'; ctx.lineWidth = 1;
+  for (let k = 0; k <= 16; k++) {
+    ctx.beginPath(); ctx.moveTo(k * 16 + 0.5, 0); ctx.lineTo(k * 16 + 0.5, 256); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, k * 16 + 0.5); ctx.lineTo(256, k * 16 + 0.5); ctx.stroke();
+  }
+}
+function canvasCell(ev) {
+  const cv = $('doodleCanvas');
+  const rect = cv.getBoundingClientRect();
+  if (!rect.width || !rect.height) return -1;
+  const x = Math.floor((ev.clientX - rect.left) / rect.width * 16);
+  const y = Math.floor((ev.clientY - rect.top) / rect.height * 16);
+  if (x < 0 || x > 15 || y < 0 || y > 15) return -1;
+  return y * 16 + x;
+}
+function paintCell(ev) {
+  const i = canvasCell(ev);
+  if (i < 0) return;
+  doodle[i] = doodleColor;
+  drawDoodle();
+}
+function doodleIsEmpty() { return !doodle.some(function (c) { return c !== 0; }); }
+function resetDoodle() { doodle = new Array(256).fill(0); drawDoodle(); }
+
+function doodleHtml(pixels) {
+  const p = String(pixels || '');
+  if (!/^[0-4]{256}$/.test(p) || !/[1-4]/.test(p)) return '';
+  let rects = '';
+  for (let i = 0; i < 256; i++) {
+    const c = p.charAt(i);
+    if (c !== '0') {
+      const x = i % 16, y = Math.floor(i / 16);
+      rects += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + PALETTE[c] + '"/>';
+    }
+  }
+  return '<svg class="msg-doodle" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-label="16×16 도트 그림">' + rects + '</svg>';
+}
+
+async function sendMessage() {
+  if (sending) return;
+  const peer = selectedPeer();
+  if (!currentEntry) { toast('먼저 통신코드를 발급해 주세요'); renderComposeState(); return; }
+  if (!peer) { toast('대화할 통신기기를 선택해 주세요'); return; }
+  const text = ($('msgInput').value || '').trim().slice(0, 80);
+  const pixels = doodle.join('');
+  if (!text && doodleIsEmpty()) { toast('메시지나 도트 그림을 먼저 입력해 주세요'); return; }
+  sending = true;
+  try {
+    const uid = accountUid();
+    const msg = {
+      id: 'loc-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+      fromCode: currentEntry.code, toCode: peer.code, fromUid: uid, toUid: '',
+      fromName: String(account.name || '나').slice(0, 40), text: text, pixels: pixels, createdAt: Date.now()
+    };
+    state.messages.push(msg);
+    if (state.messages.length > 500) state.messages = state.messages.slice(-500);
+    saveState();
+    $('msgInput').value = '';
+    resetDoodle();
+    renderMessages();
+    renderComposeState();
+
+    if (isCloud()) {
+      try {
+        let toUid = '';
+        const localRec = entriesForAccount().find(function (c) { return c.code === peer.code; });
+        if (localRec && localRec.ownerUid) toUid = localRec.ownerUid;
+        if (!toUid && peer.toUid) toUid = peer.toUid;
+        if (!toUid) {
+          const snap = await getDoc(doc(db, 'link_codes', peer.code));
+          if (snap && snap.exists && snap.exists()) {
+            const d = snap.data() || {};
+            if (d.uid) toUid = String(d.uid);
+          }
+        }
+        if (!toUid) {
+          state.messages = state.messages.filter(function (m) { return m.id !== msg.id; });
+          saveState(); renderMessages();
+          toast('상대 통신코드를 찾을 수 없어요. 상대가 아직 코드를 발급하지 않았어요.');
+          return;
+        }
+        peer.toUid = toUid;
+        msg.toUid = toUid;
+        saveState();
+        const payload = {
+          fromCode: currentEntry.code, toCode: peer.code, fromUid: uid, toUid: toUid,
+          fromName: String(account.name || '회원').slice(0, 40), text: text.slice(0, 80), pixels: pixels,
+          createdAt: serverTimestamp()
+        };
+        const ref = await addDoc(collection(db, 'link_messages'), payload);
+        if (ref && ref.id) msg.id = ref.id;
+        msg.cloud = true;
+        saveState();
+        renderMessages();
+      } catch (err) { handleSyncError(err); }
+    }
+  } finally { sending = false; }
+}
+
+async function syncMessages() {
+  if (!account || !isCloud()) { renderSyncUi(); return; }
+  try {
+    const uid = accountUid();
+    const [inSnap, outSnap] = await Promise.all([
+      getDocs(query(collection(db, 'link_messages'), where('toUid', '==', uid))),
+      getDocs(query(collection(db, 'link_messages'), where('fromUid', '==', uid)))
+    ]);
+    const cloud = [];
+    const seen = {};
+    function take(d) {
+      if (!d || seen[d.id]) return;
+      seen[d.id] = true;
+      const data = (d.data && d.data()) || {};
+      const px = String(data.pixels || '');
+      cloud.push({
+        id: d.id, fromCode: String(data.fromCode || ''), toCode: String(data.toCode || ''),
+        fromUid: String(data.fromUid || ''), toUid: String(data.toUid || ''),
+        fromName: String(data.fromName || ''), text: String(data.text || ''),
+        pixels: /^[0-4]{256}$/.test(px) ? px : new Array(257).join('0'),
+        createdAt: tsMs(data.createdAt), cloud: true
+      });
+    }
+    (inSnap && inSnap.docs ? inSnap.docs : []).forEach(take);
+    (outSnap && outSnap.docs ? outSnap.docs : []).forEach(take);
+    const cloudIds = {};
+    cloud.forEach(function (m) { cloudIds[m.id] = true; });
+    const localOnly = state.messages.filter(function (m) { return m && !m.cloud && !cloudIds[m.id]; });
+    const merged = localOnly.concat(cloud).sort(function (a, b) { return (a.createdAt || 0) - (b.createdAt || 0); }).slice(-500);
+
+    const myCodes = entriesForAccount().map(function (c) { return c.code; });
+    cloud.forEach(function (m) {
+      if (m.fromUid === uid) return;
+      if (!m.fromCode || myCodes.indexOf(m.fromCode) >= 0) return;
+      if (!state.peers.some(function (p) { return p.code === m.fromCode; })) {
+        const alias = (m.fromName || '').trim().slice(0, 20) || ('기기 ' + m.fromCode);
+        state.peers.push({ code: m.fromCode, alias: alias, toUid: m.fromUid || '', createdAt: Date.now() });
+      }
+    });
+    state.messages = merged;
+    saveState();
+    if (syncStatus !== 'cloud') syncStatus = 'cloud';
+    renderSyncUi();
+    renderPeers();
+    renderChat();
+  } catch (err) { handleSyncError(err); }
+}
+
+function ensurePolling() {
+  if (pollTimer) return;
+  pollTimer = setInterval(function () {
+    if (account && !$('screenMain').hidden && isCloud()) syncMessages();
+  }, 3000);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   렌더링
+   ══════════════════════════════════════════════════════════════ */
+function renderAll() {
+  if (!account) return;
+  renderCodeCard();
+  renderPeers();
+  renderChat();
+  renderSyncUi();
+  renderPiUi();
+  updateHeader();
+}
+
+function renderCodeCard() {
+  const has = !!currentEntry;
+  const banner = $('newWifiBanner');
+  const display = $('myCodeDisplay');
+  const caption = $('myCodeCaption');
+  const mainBtn = $('codeMainBtn');
+  const copyBtn = $('copyCodeBtn');
+  banner.hidden = has;
+  if (has) {
+    display.textContent = currentEntry.code;
+    display.classList.add('has-code');
+    caption.textContent = '기기 ' + state.deviceId + ' · 와이파이 ' + state.ssid;
+    mainBtn.textContent = '통신코드 조회';
+    copyBtn.hidden = false;
+  } else {
+    display.textContent = '----';
+    display.classList.remove('has-code');
+    caption.textContent = '현재 와이파이에 발급된 코드가 없어요';
+    mainBtn.textContent = '통신코드 발급하기';
+    copyBtn.hidden = true;
+  }
+  renderSsidSelect();
+  renderComposeState();
+}
+
+function renderSsidSelect() {
+  const sel = $('ssidSelect');
+  if (!sel) return;
+  const names = [];
+  if (account) {
+    entriesForAccount().forEach(function (c) { if (c.deviceId === state.deviceId && !names.includes(c.ssid)) names.push(c.ssid); });
+  }
+  state.knownSsids.forEach(function (s) { if (!names.includes(s)) names.push(s); });
+  if (!names.includes(state.ssid)) names.push(state.ssid);
+  sel.innerHTML = names.map(function (s) {
+    const e = entriesForAccount().find(function (c) { return c.deviceId === state.deviceId && c.ssid === s; });
+    return '<option value="' + esc(s) + '"' + (s === state.ssid ? ' selected' : '') + '>' + esc(s) + (e ? ' · ' + esc(e.code) : ' · 코드 없음') + '</option>';
+  }).join('');
+  sel.value = state.ssid;
+}
+
+function renderPeers() {
+  const list = $('peerList');
+  if (!list) return;
+  if (!state.peers.length) {
+    list.innerHTML = '<p class="peer-empty">아직 등록한 통신기기가 없어요. <b>＋ 통신기기 추가</b>로 상대의 4자리 코드를 등록해 보세요.</p>';
+    return;
+  }
+  list.innerHTML = state.peers.map(function (p) {
+    const alias = p.alias || ('기기 ' + p.code);
+    const initial = alias.trim().charAt(0).toUpperCase() || '?';
+    const active = p.code === state.selectedPeer;
+    return '<div class="peer-item' + (active ? ' active' : '') + '" data-code="' + esc(p.code) + '" role="button" tabindex="0">' +
+      '<div class="peer-avatar" aria-hidden="true">' + esc(initial) + '</div>' +
+      '<div class="peer-info"><div class="peer-alias">' + esc(alias) + '</div><div class="peer-code">통신코드 ' + esc(p.code) + '</div></div>' +
+      '<div class="peer-btns">' +
+        '<button class="btn small ghost peer-edit" data-code="' + esc(p.code) + '" type="button">수정</button>' +
+        '<button class="btn small ghost peer-del" data-code="' + esc(p.code) + '" type="button">삭제</button>' +
+      '</div></div>';
+  }).join('');
+}
+
+function renderChat() {
+  const p = selectedPeer();
+  const empty = $('chatEmpty'), view = $('chatView');
+  if (!p) { empty.hidden = false; view.hidden = true; renderComposeState(); return; }
+  empty.hidden = true; view.hidden = false;
+  $('chatPeerAlias').textContent = p.alias || ('기기 ' + p.code);
+  $('chatPeerCode').textContent = '통신코드 ' + p.code;
+  renderMessages();
+  renderComposeState();
+}
+
+function renderMessages() {
+  const p = selectedPeer();
+  const box = $('chatMessages');
+  if (!p || !box) return;
+  const uid = accountUid();
+  const myCodes = entriesForAccount().map(function (c) { return c.code; });
+  const list = state.messages.filter(function (m) {
+    if (!m) return false;
+    const fromPeer = m.fromCode === p.code;
+    const mineToPeer = m.fromCode !== p.code && m.toCode === p.code && (m.fromUid === uid || myCodes.indexOf(m.fromCode) >= 0);
+    return fromPeer || mineToPeer;
+  }).sort(function (a, b) { return (a.createdAt || 0) - (b.createdAt || 0); });
+  if (!list.length) {
+    box.innerHTML = '<div class="chat-placeholder">아직 대화가 없어요. 첫 메시지나 도트 그림을 보내 보세요!</div>';
+    return;
+  }
+  box.innerHTML = list.map(function (m) {
+    const mine = m.fromCode !== p.code;
+    const doodleSvg = doodleHtml(m.pixels);
+    const textHtml = m.text ? '<div class="bubble-text">' + esc(m.text) + '</div>' : '';
+    return '<div class="msg-row ' + (mine ? 'mine' : 'theirs') + '" data-msg-id="' + esc(m.id || '') + '" data-from-code="' + esc(m.fromCode || '') + '" data-to-code="' + esc(m.toCode || '') + '">' +
+      '<div class="bubble">' + doodleSvg + textHtml +
+      '<div class="bubble-time">' + esc(fmtTime(m.createdAt)) + '</div></div></div>';
+  }).join('');
+  box.scrollTop = box.scrollHeight;
+}
+
+function renderComposeState() {
+  const p = selectedPeer();
+  const hasCode = !!currentEntry;
+  const sendBtn = $('sendBtn');
+  if (sendBtn) sendBtn.disabled = !hasCode || !p;
+  const hint = $('sendHint');
+  if (hint) hint.textContent = !hasCode ? '통신코드를 발급하면 메시지를 보낼 수 있어요' : (!p ? '통신기기를 선택하세요' : ('내 코드 ' + currentEntry.code + ' → ' + p.code));
+  const input = $('msgInput');
+  if (input) input.placeholder = hasCode ? '메시지 (최대 80자)' : '통신코드를 먼저 발급해 주세요';
+  const cc = $('charCount');
+  if (cc && input) cc.textContent = (input.value || '').length + '/80';
+}
+
+/* ── 와이파이 모달 (Raspberry Pi 전용) ── */
+function renderWifiModalIfOpen() { const m = $('wifiModal'); if (m && !m.hidden) renderWifiModal(); }
+function renderWifiModal() {
+  const cur = currentEntry;
+  $('wifiCurrent').innerHTML = '<span class="dot-on">●</span> ' + esc(state.ssid) + ' 연결됨 · ' + (cur ? '코드 ' + esc(cur.code) : '코드 없음');
+  const entries = entriesForAccount().filter(function (c) { return c.deviceId === state.deviceId; });
+  const names = [];
+  entries.forEach(function (e) { if (!names.includes(e.ssid)) names.push(e.ssid); });
+  state.knownSsids.forEach(function (s) { if (!names.includes(s)) names.push(s); });
+  if (!names.includes(state.ssid)) names.push(state.ssid);
+  $('wifiSavedList').innerHTML = names.map(function (s) {
+    const e = entries.find(function (x) { return x.ssid === s; });
+    const active = s === state.ssid;
+    return '<button class="wifi-item' + (active ? ' active' : '') + '" data-ssid="' + esc(s) + '" type="button">' +
+      '<span class="wifi-item-name">' + (active ? '● ' : '') + esc(s) + (active ? ' <em>현재 연결</em>' : '') + '</span>' +
+      (e ? '<span class="wifi-code-badge">' + esc(e.code) + '</span>' : '<span class="wifi-code-none">코드 없음</span>') +
+      '</button>';
+  }).join('');
+}
+function openWifiModal() {
+  if (!piMode()) return;
+  renderWifiModal();
+  $('wifiNewInput').value = '';
+  showMsg($('wifiMsg'), '', '');
+  openModal('wifiModal');
+}
+async function wifiModalSwitch(ssid) {
+  const e = entriesForAccount().find(function (c) { return c.deviceId === state.deviceId && c.ssid === ssid; });
+  await switchSsid(ssid, { closeWifi: true });
+  toast(e ? ("'" + ssid + "'(으)로 전환했어요 · 통신코드 " + e.code + " 복원") : ("'" + ssid + "'(으)로 전환했어요"));
+}
+async function wifiModalConnectNew() {
+  const s = ($('wifiNewInput').value || '').trim().slice(0, 32);
+  if (!s) { showMsg($('wifiMsg'), '새 와이파이 이름을 입력해 주세요.', 'err'); return; }
+  addKnownSsid(s);
+  await switchSsid(s, { closeWifi: true });
+  if (piAgentAvailable) {
+    try {
+      await fetch('/api/wifi/connect', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ssid: s })
+      });
+    } catch (e) {}
+  }
+  const e = findLocalEntry();
+  toast(e ? ("'" + s + "' 연결됨 · 통신코드 " + e.code) : ("'" + s + "' 연결됨 · 새로운 코드를 발급해야 해요"));
+}
+
+/* ── 계정 모달 ── */
+function renderAccountModalIfOpen() { const m = $('accountModal'); if (m && !m.hidden) renderAccountModal(); }
+function renderAccountModal() {
+  if (!account) return;
+  const uid = accountUid();
+  const entries = entriesForAccount().slice().sort(function (a, b) { return (a.createdAt || 0) - (b.createdAt || 0); });
+  const modeText = account.mode === 'token'
+    ? ('mac323.com 고유번호 연결 · ' + (account.token || ''))
+    : ('Firebase 계정 로그인 · 실시간 동기화' + (account.email ? ' · ' + account.email : ''));
+  const isPi = piMode();
+  const typeValue = (state.deviceType === 'Raspberry Pi' || piMode()) ? 'Raspberry Pi' : '일반 기기';
+  let html = '';
+  html += '<div class="acc-profile"><div class="acc-avatar-lg">' + esc((account.name || 'U').trim().charAt(0).toUpperCase()) + '</div>' +
+    '<div><div class="acc-name">' + esc(account.name || '회원') + '</div><div class="acc-mode">' + esc(modeText) + '</div></div></div>';
+
+  if (isPi) {
+    html += '<button id="accWifiBtn" class="btn primary wide" type="button">Wi-Fi 연결 / 전환</button>';
+  }
+
+  html += '<div class="acc-block"><div class="acc-block-title">내 기기</div>' +
+    '<div class="acc-row"><span class="acc-k">기기 고유 ID</span><span class="acc-v" id="accDeviceId">' + esc(state.deviceId) + '</span>' +
+    '<button class="btn small ghost" id="accDeviceEditBtn" type="button">변경</button></div>' +
+    '<div id="accDeviceEditRow" class="row-input" hidden>' +
+    '<input id="accDeviceInput" class="input" type="text" maxlength="64" value="' + esc(state.deviceId) + '" aria-label="기기 고유 ID 변경">' +
+    '<button class="btn small primary" id="accDeviceSaveBtn" type="button">저장</button></div>' +
+    '<div class="acc-row"><span class="acc-k">기기 유형</span>' +
+    '<select id="accDeviceType" class="select" aria-label="기기 유형">' +
+      '<option value="일반 기기"' + (typeValue === '일반 기기' ? ' selected' : '') + '>일반 기기 (폰 · 태블릿 · PC)</option>' +
+      '<option value="Raspberry Pi"' + (typeValue === 'Raspberry Pi' ? ' selected' : '') + '>Raspberry Pi</option>' +
+    '</select></div>' +
+    (piMode() ? '' : '<p class="honest-note">Raspberry Pi로 등록하면 상단에 <b>Wi-Fi 연결</b> 창이 나타나요. (라즈베리파이 파이썬 에이전트는 실제 SSID 자동 감지)</p>') +
+    '</div>';
+
+  html += '<div class="acc-block"><div class="acc-block-title">저장된 통신코드 <span class="acc-count">' + entries.length + '개</span></div>' +
+    '<div id="accountCodes" class="acc-codes">';
+  if (!entries.length) {
+    html += '<p class="acc-empty">아직 발급된 통신코드가 없어요. 메인 화면에서 <b>통신코드 발급하기</b>를 눌러 보세요.</p>';
+  } else {
+    entries.forEach(function (c) {
+      const isCur = !!(currentEntry && currentEntry.key === c.key);
+      const renaming = renamingKey === c.key;
+      html += '<div class="acc-code-item" data-code="' + esc(c.code) + '" data-key="' + esc(c.key) + '" data-ssid="' + esc(c.ssid) + '">';
+      if (renaming) {
+        html += '<div class="acc-code-info"><div class="row-input">' +
+          '<input id="accRenameInput" class="input" type="text" maxlength="32" value="' + esc(c.ssid) + '" aria-label="와이파이 이름 변경">' +
+          '<button class="btn small primary acc-rename-save" data-key="' + esc(c.key) + '" type="button">저장</button>' +
+          '<button class="btn small ghost acc-rename-cancel" type="button">취소</button>' +
+          '</div></div>';
+      } else {
+        html += '<div class="acc-code-info">' +
+          '<div class="acc-code-wifi">' + esc(c.ssid) + '</div>' +
+          '<div class="acc-code-sub">기기 ' + esc(c.deviceId) + ' · 4자리 통신코드' + (isCur ? ' · 현재 사용 중' : '') + '</div>' +
+          '</div>';
+      }
+      html += '<span class="acc-code-badge">' + esc(c.code) + '</span>';
+      html += '<div class="acc-code-btns">' +
+        '<button class="btn small ghost acc-copy" data-key="' + esc(c.key) + '" type="button">복사</button>' +
+        '<button class="btn small ghost acc-rename" data-key="' + esc(c.key) + '" type="button">이름 변경</button>' +
+        '<button class="btn small ghost acc-del" data-key="' + esc(c.key) + '" type="button">삭제</button>' +
+        '</div></div>';
+    });
+  }
+  html += '</div></div>';
+
+  html += '<div class="acc-foot">' +
+    '<button id="accSignoutBtn" class="btn ghost" type="button">로그아웃</button>' +
+    '<button class="btn primary" data-close="accountModal" type="button">닫기</button>' +
+    '</div>';
+
+  $('accountBody').innerHTML = html;
+}
+function saveDeviceIdFromAccount() {
+  const v = ($('accDeviceInput').value || '').trim().slice(0, 64);
+  if (!v) { toast('기기 고유 ID를 입력해 주세요'); return; }
+  state.deviceId = v; saveState();
+  renamingKey = null;
+  refreshCurrentEntry().then(function () {
+    renderAll();
+    renderAccountModal();
+    toast('기기 고유 ID를 변경했어요 · ' + v);
+  });
+}
+function saveRenameCode(key) {
+  const entry = state.codes[key];
+  if (!entry) { renamingKey = null; renderAccountModal(); return; }
+  const newSsid = ($('accRenameInput').value || '').trim().slice(0, 32);
+  if (!newSsid) { toast('와이파이 이름을 입력해 주세요'); return; }
+  const uid = entry.ownerUid || accountUid();
+  const newKey = mkDeviceKey(uid, entry.deviceId, newSsid);
+  if (newKey !== key && state.codes[newKey]) { toast('이미 같은 이름의 와이파이 통신코드가 있어요'); return; }
+  const oldKey = key;
+  delete state.codes[oldKey];
+  entry.key = newKey; entry.ssid = newSsid;
+  state.codes[newKey] = entry;
+  if (currentEntry && currentEntry.code === entry.code && (currentEntry.key === oldKey || currentEntry.deviceId === entry.deviceId)) {
+    currentEntry = entry; state.ssid = newSsid;
+  }
+  if (!state.knownSsids.includes(newSsid)) state.knownSsids.push(newSsid);
+  saveState();
+  renamingKey = null;
+  if (isCloud()) {
+    try {
+      deleteDoc(doc(db, 'link_devices', oldKey)).catch(function () {});
+      setDoc(doc(db, 'link_devices', newKey), {
+        deviceKey: newKey, uid: uid, deviceId: entry.deviceId, ssid: newSsid, code: entry.code,
+        ownerName: entry.ownerName || (account && account.name) || '회원', createdAt: serverTimestamp()
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  renderAll();
+  renderAccountModal();
+  toast('와이파이 이름을 변경했어요 · ' + newSsid + ' (' + entry.code + ')');
+}
+function deleteCodeFromAccount(key) {
+  const entry = state.codes[key];
+  if (!entry) return;
+  delete state.codes[key];
+  if (currentEntry && currentEntry.code === entry.code && currentEntry.key === key) currentEntry = null;
+  saveState();
+  renamingKey = null;
+  if (isCloud()) {
+    try {
+      deleteDoc(doc(db, 'link_devices', key)).catch(function () {});
+      deleteDoc(doc(db, 'link_codes', entry.code)).catch(function () {});
+    } catch (e) {}
+  }
+  renderAll();
+  renderAccountModal();
+  toast('통신코드 ' + entry.code + '를 삭제했어요');
+}
+
+/* ══════════════════════════════════════════════════════════════
+   이벤트 바인딩
+   ══════════════════════════════════════════════════════════════ */
+function bindEvents() {
+  $('tokenConnectBtn').addEventListener('click', connectByToken);
+  $('tokenInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') connectByToken(); });
+  $('googleBtn').addEventListener('click', linkGoogle);
+  $('tabSignup').addEventListener('click', function () {
+    $('signupForm').hidden = false; $('loginForm').hidden = true;
+    $('tabSignup').classList.add('active'); $('tabLogin').classList.remove('active');
+    $('tabSignup').setAttribute('aria-selected', 'true'); $('tabLogin').setAttribute('aria-selected', 'false');
+    showAuthMsg('', '');
+  });
+  $('tabLogin').addEventListener('click', function () {
+    $('signupForm').hidden = true; $('loginForm').hidden = false;
+    $('tabLogin').classList.add('active'); $('tabSignup').classList.remove('active');
+    $('tabLogin').setAttribute('aria-selected', 'true'); $('tabSignup').setAttribute('aria-selected', 'false');
+    showAuthMsg('', '');
+  });
+  $('signupForm').addEventListener('submit', handleSignup);
+  $('loginForm').addEventListener('submit', handleLogin);
+
+  $('wifiConnectBtn').addEventListener('click', openWifiModal);
+  $('accountBtn').addEventListener('click', function () { if (!account) return; renderAccountModal(); openModal('accountModal'); });
+
+  $('bannerIssueBtn').addEventListener('click', issueCode);
+  $('codeMainBtn').addEventListener('click', function () {
+    if (currentEntry) lookupCode(); else issueCode();
+  });
+  $('copyCodeBtn').addEventListener('click', function () {
+    if (!currentEntry) return;
+    copyText(currentEntry.code);
+    toast('통신코드 ' + currentEntry.code + '를 복사했어요');
+  });
+  $('ssidSelect').addEventListener('change', function (e) {
+    const v = e.target.value;
+    switchSsid(v, { toastMsg: "'" + v + "'(으)로 전환했어요" });
+  });
+  $('ssidToggleBtn').addEventListener('click', function () {
+    $('ssidAddRow').hidden = !$('ssidAddRow').hidden;
+    if (!$('ssidAddRow').hidden) { try { $('ssidInput').focus(); } catch (e) {} }
+  });
+  $('ssidAddBtn').addEventListener('click', async function () {
+    const v = ($('ssidInput').value || '').trim().slice(0, 32);
+    if (!v) { toast('와이파이 이름을 입력해 주세요'); return; }
+    $('ssidInput').value = '';
+    $('ssidAddRow').hidden = true;
+    await switchSsid(v, { toastMsg: "'" + v + "'(으)로 전환했어요" });
+  });
+  $('ssidInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('ssidAddBtn').click(); });
+
+  $('addPeerBtn').addEventListener('click', openPeerModal);
+  $('peerSaveBtn').addEventListener('click', savePeerFromModal);
+  $('peerCodeInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('peerAliasInput').focus(); });
+  $('peerAliasInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') savePeerFromModal(); });
+
+  $('peerList').addEventListener('click', function (e) {
+    const edit = e.target.closest('.peer-edit');
+    const del = e.target.closest('.peer-del');
+    const item = e.target.closest('.peer-item');
+    if (edit) { e.stopPropagation(); openEditPeer(edit.getAttribute('data-code')); return; }
+    if (del) { e.stopPropagation(); deletePeer(del.getAttribute('data-code')); return; }
+    if (item) { state.selectedPeer = item.getAttribute('data-code'); saveState(); renderAll(); }
+  });
+  $('peerList').addEventListener('keydown', function (e) {
+    const item = e.target.closest('.peer-item');
+    if (item && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); state.selectedPeer = item.getAttribute('data-code'); saveState(); renderAll(); }
+  });
+  $('editPeerSaveBtn').addEventListener('click', saveEditPeer);
+  $('editPeerAliasInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') saveEditPeer(); });
+  $('editPeerBtn').addEventListener('click', function () { if (state.selectedPeer) openEditPeer(state.selectedPeer); });
+
+  $('msgInput').addEventListener('input', function () {
+    const inp = $('msgInput');
+    if (inp.value.length > 80) inp.value = inp.value.slice(0, 80);
+    $('charCount').textContent = inp.value.length + '/80';
+  });
+  $('msgInput').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (!$('sendBtn').disabled) sendMessage(); } });
+  $('sendBtn').addEventListener('click', sendMessage);
+  $('doodleToggleBtn').addEventListener('click', function () {
+    const panel = $('doodlePanel');
+    panel.hidden = !panel.hidden;
+    if (!panel.hidden) drawDoodle();
+  });
+  $('doodleCanvas').addEventListener('pointerdown', function (ev) {
+    ev.preventDefault();
+    drawingDoodle = true;
+    try { $('doodleCanvas').setPointerCapture(ev.pointerId); } catch (e) {}
+    paintCell(ev);
+  });
+  $('doodleCanvas').addEventListener('pointermove', function (ev) {
+    if (!drawingDoodle) return;
+    ev.preventDefault();
+    paintCell(ev);
+  });
+  window.addEventListener('pointerup', function () { drawingDoodle = false; });
+  $('palette').addEventListener('click', function (e) {
+    const sw = e.target.closest('.swatch');
+    if (!sw) return;
+    doodleColor = Number(sw.getAttribute('data-color')) || 0;
+    Array.prototype.forEach.call(document.querySelectorAll('#palette .swatch'), function (b) { b.classList.toggle('active', b === sw); });
+  });
+  document.querySelectorAll('.preset').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const name = btn.getAttribute('data-preset');
+      const str = PRESETS[name];
+      if (!str || str.length !== 256) return;
+      doodle = str.split('').map(function (ch) { return ch.charCodeAt(0) - 48; });
+      drawDoodle();
+    });
+  });
+  $('clearDoodleBtn').addEventListener('click', resetDoodle);
+
+  $('wifiSavedList').addEventListener('click', function (e) {
+    const it = e.target.closest('.wifi-item');
+    if (!it) return;
+    wifiModalSwitch(it.getAttribute('data-ssid'));
+  });
+  $('wifiNewConnectBtn').addEventListener('click', wifiModalConnectNew);
+  $('wifiNewInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') wifiModalConnectNew(); });
+
+  document.addEventListener('click', function (e) {
+    const closer = e.target.closest('[data-close]');
+    if (closer) closeModal(closer.getAttribute('data-close'));
+    const bd = e.target.classList && e.target.classList.contains('modal-backdrop') ? e.target : null;
+    if (bd) bd.hidden = true;
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    ['peerModal', 'editPeerModal', 'wifiModal', 'accountModal'].forEach(function (id) {
+      const el = $(id); if (el && !el.hidden) el.hidden = true;
+    });
+  });
+
+  $('accountBody').addEventListener('click', function (e) {
+    const t = e.target;
+    if (t.closest('#accSignoutBtn')) { signOutAccount(); return; }
+    if (t.closest('#accWifiBtn')) { closeModal('accountModal'); openWifiModal(); return; }
+    if (t.closest('#accDeviceEditBtn')) { const row = $('accDeviceEditRow'); if (row) row.hidden = !row.hidden; return; }
+    if (t.closest('#accDeviceSaveBtn')) { saveDeviceIdFromAccount(); return; }
+    const cp = t.closest('.acc-copy');
+    if (cp) {
+      const key = cp.getAttribute('data-key'); const en = state.codes[key];
+      if (en) { copyText(en.code); toast('통신코드 ' + en.code + '를 복사했어요'); }
+      return;
+    }
+    const rn = t.closest('.acc-rename');
+    if (rn) { renamingKey = rn.getAttribute('data-key'); renderAccountModal(); try { $('accRenameInput').focus(); } catch (err) {} return; }
+    const rs = t.closest('.acc-rename-save');
+    if (rs) { saveRenameCode(rs.getAttribute('data-key')); return; }
+    if (t.closest('.acc-rename-cancel')) { renamingKey = null; renderAccountModal(); return; }
+    const dl = t.closest('.acc-del');
+    if (dl) { deleteCodeFromAccount(dl.getAttribute('data-key')); return; }
+  });
+  $('accountBody').addEventListener('change', function (e) {
+    if (e.target && e.target.id === 'accDeviceType') {
+      state.deviceType = e.target.value === 'Raspberry Pi' ? 'Raspberry Pi' : '일반 기기';
+      saveState();
+      renderPiUi();
+      renderAccountModal();
+      toast(state.deviceType === 'Raspberry Pi' ? 'Raspberry Pi 기기로 등록했어요 · Wi-Fi 연결을 사용할 수 있어요' : '일반 기기로 변경했어요');
+    }
+  });
+  $('accountBody').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    if (e.target && e.target.id === 'accDeviceInput') { e.preventDefault(); saveDeviceIdFromAccount(); }
+    if (e.target && e.target.id === 'accRenameInput') { e.preventDefault(); const key = renamingKey; if (key) saveRenameCode(key); }
+  });
+
+  window.addEventListener('storage', function (ev) {
+    if (ev.key !== LS_KEY) return;
+    try {
+      const p = JSON.parse(ev.newValue || '{}');
+      if (p && p.v === 2) { state = Object.assign(defaultState(), p); if (account) { currentEntry = findLocalEntry(); renderAll(); } }
+    } catch (e) {}
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && account && isCloud()) syncMessages();
+  });
+}
+
+/* ══════════════════════════════════════════════════════════════
+   초기화
+   ══════════════════════════════════════════════════════════════ */
+function initUrl() {
+  const q = new URLSearchParams(location.search);
+  const d = (q.get('device') || '').trim();
+  if (d) { state.deviceId = d.slice(0, 64); if (d.toLowerCase().startsWith('pi')) piUrlMode = true; }
+  if ((q.get('mode') || '').toLowerCase() === 'pi') piUrlMode = true;
+  const s = (q.get('ssid') || '').trim();
+  if (s) {
+    // 첫 방문 기본 자리표시자('기본 네트워크')는 실제 SSID가 들어오면 정리
+    if (state.knownSsids.length === 1 && state.knownSsids[0] === '기본 네트워크' && state.ssid === '기본 네트워크') {
+      state.knownSsids = []; state.ssid = '';
+    }
+    addKnownSsid(s.slice(0, 32)); state.ssid = s.slice(0, 32);
+  }
+  if (!state.ssid) state.ssid = state.knownSsids[0] || '기본 네트워크';
+  if (!state.knownSsids.includes(state.ssid)) state.knownSsids.push(state.ssid);
+  saveState();
+}
+
+function initFirebase() {
+  try {
+    const app = initializeApp(firebaseConfig);
+    auth = getAuth(app);
+    db = getFirestore(app);
+    setPersistence(auth, browserLocalPersistence).catch(function () {});
+  } catch (e) {
+    console.warn('[M323. Link] Firebase 초기화 실패 — 로컬 모드로 동작해요', e && e.message);
+    auth = null; db = null;
+  }
+}
+
+function registerServiceWorker() {
+  try {
+    if (!('serviceWorker' in navigator)) return;
+    if (!(location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) return;
+    navigator.serviceWorker.register('/link/sw.js').catch(function () {});
+  } catch (e) {}
+}
+
+function init() {
+  loadState();
+  initUrl();
+  account = state.account || null;
+  bindEvents();
+  renderPiUi();
+  initFirebase();
+
+  if (auth) {
+    getRedirectResult(auth).catch(function () {});
+    onAuthStateChanged(auth, function (user) {
+      fbUser = user || null;
+      if (fbUser) {
+        const acc = firebaseAccountFromUser(fbUser, account && account.mode === 'firebase' ? account.name : undefined);
+        if (!mainReady || !account || account.mode !== 'firebase' || account.uid !== acc.uid) {
+          enterMain(acc);
+        } else {
+          account = acc; state.account = acc; saveState(); updateHeader();
+        }
+      } else {
+        if (state.account && state.account.mode === 'token') {
+          if (!mainReady) enterMain(state.account);
+        } else if (account && account.mode === 'firebase') {
+          account = null; state.account = null; saveState(); showAuthScreen();
+        } else if (!account) {
+          showAuthScreen();
+        } else if (account.mode === 'token') {
+          if (!mainReady) enterMain(account);
+        }
+      }
+    });
+  } else if (state.account && state.account.mode === 'token') {
+    enterMain(state.account);
+  } else {
+    showAuthScreen();
+  }
+
+  probePiAgent();
+  registerServiceWorker();
+  setTimeout(function () { if (!account) showAuthScreen(); }, 0);
+}
+
+init();
+</script>
+</body>
+</html>
